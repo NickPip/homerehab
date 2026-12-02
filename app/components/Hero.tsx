@@ -31,7 +31,7 @@ export default function Hero() {
         <Image
           src={coverImage}
           placeholder="blur"
-          alt="ფიზიკური თერაპევტი ატარებს სარეაბილიტაციო ვარჯიშს პაციენტთან სახლში"
+          alt={t("hero.imageAlt")}
           fill
           priority
           fetchPriority="high"
@@ -110,7 +110,7 @@ export default function Hero() {
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("hero")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#4A9D5F] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-[#3d8550] active:bg-[#357045] transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2 focus:ring-offset-transparent font-semibold text-sm sm:text-base w-full sm:w-auto min-h-[48px]"
+              className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#227243] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-[#1b6038] active:bg-[#174f30] transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 focus:ring-offset-transparent font-semibold text-sm sm:text-base w-full sm:w-auto min-h-[48px]"
             >
               <Phone className="w-5 h-5 sm:w-5 sm:h-5" aria-hidden="true" />
               <span>{t("hero.callButton")}</span>

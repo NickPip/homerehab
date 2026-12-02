@@ -157,7 +157,7 @@ export default function CallbackForm() {
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#25D366] px-6 py-3 font-semibold text-white shadow-md transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#25D366] focus:ring-offset-2 min-h-[48px]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e6f3c] px-6 py-3 font-semibold text-white shadow-md transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#1e6f3c] focus:ring-offset-2 min-h-[48px]"
             >
               <Send className="w-4 h-4" aria-hidden="true" />
               <span>{t("callback.submit")}</span>
@@ -168,7 +168,7 @@ export default function CallbackForm() {
             <a
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("callback_form")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#4A9D5F] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#3d8550] focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2 min-h-[48px]"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#1b6038] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 min-h-[48px]"
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>

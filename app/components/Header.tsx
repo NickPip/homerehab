@@ -248,7 +248,7 @@ export default function Header() {
             href={`tel:${PHONE_E164}`}
             onClick={() => trackCallClick("header")}
             aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-            className="flex items-center gap-1.5 sm:gap-2 bg-[#4A9D5F] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#3d8550] active:bg-[#357045] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2 text-sm sm:text-base"
+            className="flex items-center gap-1.5 sm:gap-2 bg-[#227243] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 text-sm sm:text-base"
           >
             <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" aria-hidden="true" />
             <span className="hidden xs:inline font-medium text-xs sm:text-sm">{PHONE_DISPLAY}</span>

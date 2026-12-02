@@ -8,7 +8,7 @@ Target queries: **რეაბილიტაცია სახლში** and 
 | --- | --- |
 | Crawling | `app/robots.ts`, `app/sitemap.ts`, canonical URL, apex→www redirect |
 | Metadata | Title, description, keywords, Open Graph (`ka_GE`), Twitter card, robots directives, theme colour |
-| Structured data | `app/components/StructuredData.tsx`: MedicalBusiness + PhysicalTherapy with geo, 12 districts, opening hours, 6 services, both therapists, ContactPoint, ReserveAction, WebSite, FAQPage |
+| Structured data | `app/components/StructuredData.tsx`: MedicalBusiness with Tbilisi and 12 districts, opening hours, a six-service catalog, both therapists, ContactPoint, CommunicateAction, WebSite, and FAQPage. The visit page adds breadcrumbs and visit-specific FAQs. |
 | Content | H1 carries both queries plus the city. New sections: Conditions (8 diagnoses), Process (4 steps + 9 methods), Coverage (12 districts), FAQ (12 questions), Callback form. Georgian body copy grew from 425 to ~2,900 words |
 | Rendering | No content ships at `opacity:0` any more. The whole header and every section used to be invisible until hydration |
 | Performance | `public/` shrank from 11.9 MB to 668 KB. Hero background is a prioritised WebP via `next/image` instead of a 2.3 MB CSS background. Georgian webfont via `next/font` |
@@ -20,23 +20,21 @@ Set these in Vercel under **Settings → Environment Variables**, then redeploy.
 
 | Variable | What it does |
 | --- | --- |
-| `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement ID. Already set |
-| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Search Console "HTML tag" token. No meta tag is emitted while empty |
+| `NEXT_PUBLIC_GA_ID` | Optional Google Analytics 4 measurement ID |
+| `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` | Optional override for the checked-in Search Console verification token |
 | `NEXT_PUBLIC_SAME_AS` | Comma-separated profile URLs (Google Business Profile, Facebook, Instagram) emitted as schema.org `sameAs` |
 | `NEXT_PUBLIC_GBP_REVIEW_URL` | Google Business Profile "write a review" short link. The footer review link is hidden while empty |
 
 ## What only you can do
 
-These matter more than anything left in the code. For these queries Google shows a local pack
-before it shows any website, and entry to that pack is driven by the Business Profile and its
-reviews, not by markup.
+The deployed site's coverage, selected canonicals, and traffic can be checked in the search and
+analytics properties. Business Profile details should reflect the actual service area.
 
-1. **Google Business Profile.** Create it at business.google.com as a *service-area business* with
-   the address hidden. Category "Physical therapist". Service area: Tbilisi. Same name, phone and
-   hours as the site, character for character. Then put the listing URL in `NEXT_PUBLIC_SAME_AS`.
-2. **Reviews.** Review count and how recently they arrived are the strongest local-pack factors.
-   Ask every patient who finishes a course. Ten to fifteen genuine reviews changes the ranking;
-   buying or writing them risks removal from the pack entirely.
+1. **Google Business Profile.** Confirm whether a profile already exists. Verify the category,
+   service area, and public name, phone, and hours. Use a service-area profile with a hidden
+   address if the business visits patients and lacks a customer-facing location. Add the verified
+   listing URL to `NEXT_PUBLIC_SAME_AS`.
+2. **Reviews.** Ask for genuine feedback and follow the platform's review policy.
 3. **Search Console.** Verify the site, submit `https://www.homerehab.ge/sitemap.xml`, then request
    indexing for the home page. It reports which Georgian queries you appear for and at what
    position.
@@ -52,7 +50,7 @@ reviews, not by markup.
 7. **Verify the numbers.** The two invented "94%" figures are gone. What remains is the therapists'
    own: 6+ and 4+ years, 500+ and 400+ patients, now shown as 10+ combined years and 900+ combined
    patients. Those four source figures came with the site and were not verified here. If any is
-   wrong, correct it in `app/contexts/LanguageContext.tsx` and the combined totals follow.
+   wrong, correct it and update the displayed totals in `app/contexts/LanguageContext.tsx`.
 
 ## Claims deliberately not made
 
@@ -77,15 +75,13 @@ here with the trade-off rather than chosen unilaterally.
   no address Google can index and no valid hreflang. Two ways out: publish it at `/en` and drive the
   language from the route, or drop the English version entirely. The target queries are Georgian, so
   neither affects the ranking goal. Say which you want.
-- **A page per condition.** Eight diagnoses now have their own headings on the home page. Giving
-  each its own URL would let it compete for its own query, but each needs 400 to 600 words of real
-  clinical copy. Thin pages would rank worse than the single page does today, and that copy has to
-  come from the therapists.
+- **A page per condition.** Consider a new URL only when it serves a distinct patient need and
+  the therapists can supply useful, reviewed clinical copy.
 - **Published prices.** Adding a real starting figure would let the pricing answer and the schema
   carry a number, which is what high-intent searches want. Nothing was invented.
 
-## Expected timeline
+## Measuring changes
 
-The Business Profile can appear in the local pack within days. Organic position on a head query
-like "რეაბილიტაცია სახლში" typically moves over two to six months, and depends mostly on reviews
-and inbound links rather than on further code changes.
+Confirm the live HTTP status, canonical, and indexing state for each landing page after release.
+Compare Search Console clicks and impressions by page and query over equivalent 28-day windows.
+Call and message clicks measure contact intent. Completed visits require a separate data source.

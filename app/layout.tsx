@@ -26,9 +26,9 @@ const GOOGLE_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
   "-Kv5Wu_wjrJnW6hK15dGVcL9usExsUHSln87btphi9U";
 
-const TITLE = "ფიზიოთერაპია და რეაბილიტაცია სახლში, ბინაზე გამოძახებით | თბილისი";
+const TITLE = "რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში | HomeRehab";
 const DESCRIPTION =
-  "ფიზიოთერაპევტის გამოძახება ბინაზე თბილისში. რეაბილიტაცია და ფიზიო თერაპია სახლში, ლიცენზირებული სპეციალისტით. დარეკეთ: +995 591 31 42 22";
+  "გაეცანით HomeRehab-ის რეაბილიტაციის სერვისებს სახლში და თბილისის დაფარვის ზონას. ვიზიტის დროსა და ღირებულებას დაჯავშნამდე შეგითანხმებთ.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -65,10 +65,6 @@ export const metadata: Metadata = {
   category: "Health",
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      ka: SITE_URL,
-      "x-default": SITE_URL,
-    },
   },
   openGraph: {
     type: "website",

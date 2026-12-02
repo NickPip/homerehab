@@ -1,4 +1,4 @@
-import type { Translations } from "../contexts/LanguageContext";
+import type { Translations } from "./home-translations";
 import { PHONE_DISPLAY } from "./site";
 
 export const FAQ_ITEMS_RU = [
@@ -234,6 +234,9 @@ export const russianHome: Translations = {
     title: "Связаться с HomeRehab",
     subtitle: "Форма подготовит сообщение в WhatsApp. Вы сможете проверить его и отправить самостоятельно. Также можно позвонить в рабочее время.",
     nameLabel: "Ваше имя",
+    nameError: "Введите ваше имя.",
+    phoneRequired: "Введите номер телефона.",
+    phoneError: "Введите номер телефона из 7–15 цифр.",
     namePlaceholder: "Например, Анна",
     phoneLabel: "Номер телефона",
     phonePlaceholder: "+995 5XX XX XX XX",

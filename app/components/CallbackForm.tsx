@@ -97,8 +97,7 @@ export default function CallbackForm() {
                 required
                 pattern={String.raw`.*\S.*`}
                 value={name}
-                onInvalid={siteLocale === "ru" ? (event) =>
-                  event.currentTarget.setCustomValidity("Введите ваше имя.") : undefined}
+                onInvalid={(event) => event.currentTarget.setCustomValidity(t("callback.nameError"))}
                 onChange={(event) => {
                   event.currentTarget.setCustomValidity("");
                   setName(event.currentTarget.value);
@@ -119,12 +118,12 @@ export default function CallbackForm() {
                 required
                 pattern={String.raw`\+?(?:[\s\(\)\-]*[0-9]){7,15}[\s\(\)\-]*`}
                 value={phone}
-                onInvalid={siteLocale === "ru" ? (event) => {
+                onInvalid={(event) => {
                   const field = event.currentTarget;
                   field.setCustomValidity(field.validity.valueMissing
-                    ? "Введите номер телефона."
-                    : "Введите номер телефона из 7–15 цифр.");
-                } : undefined}
+                    ? t("callback.phoneRequired")
+                    : t("callback.phoneError"));
+                }}
                 onChange={(event) => {
                   event.currentTarget.setCustomValidity("");
                   setPhone(event.currentTarget.value);

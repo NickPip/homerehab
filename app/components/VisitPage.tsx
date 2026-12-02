@@ -2,11 +2,14 @@ import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
 import TrackedContactLink from "./TrackedContactLink";
-import LocaleLink from "./LocaleLink";
+import LanguageSwitcher from "./LanguageSwitcher";
 import { georgianVisit } from "../lib/callout";
 import { russianVisit } from "../lib/callout-ru";
+import { englishVisit } from "../lib/callout-en";
 import { landingCopy, landingPaths, landingUrl, logoAlt, type SiteLocale } from "../lib/locales";
 import { PHONE_DISPLAY, SITE_URL } from "../lib/site";
+
+const visitCopy = { ka: georgianVisit, ru: russianVisit, en: englishVisit };
 
 const CALL_BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] font-semibold text-white transition-colors hover:bg-[#1b6038] active:bg-[#174f30] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2";
@@ -16,7 +19,7 @@ const CALL_BUTTON =
  * it, so Google sees one business with two pages instead of two competing entities.
  */
 function CalloutStructuredData({ locale }: { locale: SiteLocale }) {
-  const content = locale === "ru" ? russianVisit : georgianVisit;
+  const content = visitCopy[locale];
   const { title, description } = landingCopy(locale, "visit");
   const url = landingUrl(locale, "visit");
   const graph = {
@@ -61,7 +64,7 @@ function CalloutStructuredData({ locale }: { locale: SiteLocale }) {
 }
 
 export default function VisitPage({ locale }: { locale: SiteLocale }) {
-  const content = locale === "ru" ? russianVisit : georgianVisit;
+  const content = visitCopy[locale];
   const home = landingPaths.home[locale];
   return (
     <main lang={locale} className="min-h-screen w-full overflow-x-hidden bg-white">
@@ -80,7 +83,7 @@ export default function VisitPage({ locale }: { locale: SiteLocale }) {
             />
           </Link>
           <div className="flex items-center gap-2">
-            <LocaleLink locale={locale} page="visit" />
+            <LanguageSwitcher locale={locale} page="visit" />
             <TrackedContactLink
               channel="phone"
               location="visit_header"

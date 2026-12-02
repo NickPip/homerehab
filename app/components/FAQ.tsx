@@ -13,13 +13,13 @@ import { PHONE_E164 } from "../lib/site";
  * JSON-LD in StructuredData, which is what makes them eligible for rich results.
  */
 export default function FAQ() {
-  const { t, tList, language } = useLanguage();
+  const { t, tList } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
   const items = tList<{ question: string; answer: string }>("faq.items");
 
   return (
-    <section id="faq" className="bg-white py-20 sm:py-24 px-4" key={language}>
+    <section id="faq" className="bg-white py-20 sm:py-24 px-4">
       <div className="max-w-4xl mx-auto">
         <m.div
           className="text-center mb-12 sm:mb-16"

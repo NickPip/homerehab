@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { SITE_URL } from "./site";
 
-export type SiteLocale = "ka" | "ru";
+export const siteLocales = ["ka", "ru", "en"] as const;
+export type SiteLocale = (typeof siteLocales)[number];
 export type LandingPage = "home" | "visit";
 
 export const landingPaths = {
-  home: { ka: "/", ru: "/ru" },
-  visit: { ka: "/gamodzaxeba", ru: "/ru/gamodzaxeba" },
+  home: { ka: "/", ru: "/ru", en: "/en" },
+  visit: { ka: "/gamodzaxeba", ru: "/ru/gamodzaxeba", en: "/en/gamodzaxeba" },
 } as const;
 
 const copy = {
@@ -30,6 +31,17 @@ const copy = {
     visit: {
       title: "Физиотерапевт на дом в Тбилиси — первый визит | HomeRehab",
       description: "Как вызвать физиотерапевта на дом в Тбилиси, что подготовить к первому визиту и как проходит оценка. Запись по телефону или через WhatsApp.",
+    },
+  },
+  en: {
+    logoAlt: "HomeRehab — physiotherapy and rehabilitation at home in Tbilisi",
+    home: {
+      title: "Physiotherapy and Rehabilitation at Home in Tbilisi | HomeRehab",
+      description: "Book home physiotherapy and rehabilitation in Tbilisi with HomeRehab. Explore the services and districts covered, then agree on the price and time before booking.",
+    },
+    visit: {
+      title: "Physiotherapist Home Visit in Tbilisi — What to Expect | HomeRehab",
+      description: "Find out what to prepare, what your first home physiotherapy visit in Tbilisi includes, and how to book with HomeRehab by phone or WhatsApp.",
     },
   },
 } satisfies Record<SiteLocale, Record<LandingPage, { title: string; description: string }> & { logoAlt: string }>;
@@ -56,11 +68,11 @@ export function landingMetadata(locale: SiteLocale, page: LandingPage): Metadata
     description,
     alternates: {
       canonical: url,
-      languages: { ka: landingUrl("ka", page), ru: landingUrl("ru", page) },
+      languages: Object.fromEntries(siteLocales.map((language) => [language, landingUrl(language, page)])),
     },
     openGraph: {
       type: page === "home" ? "website" : "article",
-      locale: locale === "ru" ? "ru_RU" : "ka_GE",
+      locale: { ka: "ka_GE", ru: "ru_RU", en: "en_US" }[locale],
       url,
       siteName: "HomeRehab",
       title,

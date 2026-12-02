@@ -12,13 +12,16 @@ import CallbackForm from "./CallbackForm";
 import Footer from "./Footer";
 import { Providers } from "../providers";
 import type { SiteLocale } from "../lib/locales";
+import { homeTranslations } from "../lib/home-translations";
 import { russianHome } from "../lib/home-ru";
 
 export default function HomePage({ locale }: { locale: SiteLocale }) {
+  const translations = locale === "ru" ? russianHome : homeTranslations[locale];
+
   return (
     <main className="min-h-screen w-full overflow-x-hidden">
-      <StructuredData locale={locale} />
-      <Providers russianTranslations={locale === "ru" ? russianHome : undefined}>
+      <StructuredData locale={locale} faqItems={translations.faq.items} />
+      <Providers locale={locale} translations={translations}>
         <Header />
         <Hero />
         <Services />

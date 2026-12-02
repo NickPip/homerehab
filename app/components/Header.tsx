@@ -9,7 +9,6 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
-import LocaleLink from "./LocaleLink";
 import { logoAlt } from "../lib/locales";
 import { useRef, useState } from "react";
 
@@ -38,7 +37,7 @@ export default function Header() {
         ease: "easeOut",
       }}
     >
-      <div className="mx-auto w-full max-w-7xl shrink-0 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
+      <div className="mx-auto w-full max-w-7xl shrink-0 px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
         {/* Logo/Brand - clickable to scroll to hero */}
         <m.a
           href="#home"
@@ -57,7 +56,7 @@ export default function Header() {
             alt={logoAlt(siteLocale)}
             width={540}
             height={229}
-            className="h-10 sm:h-12 md:h-14 w-auto object-contain"
+            className="h-8 sm:h-12 md:h-14 w-auto object-contain"
             sizes="(min-width: 768px) 132px, 94px"
           />
         </m.a>
@@ -231,7 +230,7 @@ export default function Header() {
 
         {/* Right side actions */}
         <m.div
-          className="flex items-center gap-2 sm:gap-3 z-50"
+          className="flex items-center gap-1 sm:gap-2 z-50"
           initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
           animate={{ y: 0 }}
           transition={{
@@ -240,20 +239,14 @@ export default function Header() {
             ease: "easeOut",
           }}
         >
-          {/* Language Switcher - hidden on very small screens */}
-          {siteLocale === "ka" && (
-            <div className="hidden sm:block">
-              <LanguageSwitcher />
-            </div>
-          )}
-          <LocaleLink locale={siteLocale} page="home" />
+          <LanguageSwitcher locale={siteLocale} page="home" />
 
           {/* Phone Number - always visible */}
           <a
             href={`tel:${PHONE_E164}`}
             onClick={() => trackCallClick("header")}
             aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-            className="flex items-center gap-1.5 sm:gap-2 bg-[#227243] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 text-sm sm:text-base"
+            className="flex items-center gap-1.5 sm:gap-2 bg-[#227243] text-white px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 text-sm sm:text-base"
           >
             <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" aria-hidden="true" />
             <span className="hidden xs:inline font-medium text-xs sm:text-sm">{PHONE_DISPLAY}</span>
@@ -264,7 +257,7 @@ export default function Header() {
           <button
             ref={menuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-2 text-gray-700 hover:text-[#2C6B8E] transition-colors"
+            className="lg:hidden p-1.5 sm:p-2 text-gray-700 hover:text-[#2C6B8E] transition-colors"
             aria-label={siteLocale === "ru" ? "Меню навигации" : "Toggle menu"}
             aria-expanded={mobileMenuOpen}
           >
@@ -365,11 +358,6 @@ export default function Header() {
               >
                 {t("nav.contact")}
               </a>
-              {siteLocale === "ka" && (
-                <div className="pt-4 border-t border-gray-200 sm:hidden">
-                  <LanguageSwitcher />
-                </div>
-              )}
             </nav>
           </m.div>
         )}

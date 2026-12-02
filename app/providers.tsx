@@ -1,17 +1,21 @@
 "use client";
 
-import { LanguageProvider, type Translations } from "./contexts/LanguageContext";
+import { LanguageProvider } from "./contexts/LanguageContext";
+import type { Translations } from "./lib/home-translations";
+import type { SiteLocale } from "./lib/locales";
 import MotionProvider from "./components/MotionProvider";
 
 export function Providers({
   children,
-  russianTranslations,
+  locale,
+  translations,
 }: {
   children: React.ReactNode;
-  russianTranslations?: Translations;
+  locale: SiteLocale;
+  translations: Translations;
 }) {
   return (
-    <LanguageProvider russianTranslations={russianTranslations}>
+    <LanguageProvider locale={locale} translations={translations}>
       <MotionProvider>{children}</MotionProvider>
     </LanguageProvider>
   );

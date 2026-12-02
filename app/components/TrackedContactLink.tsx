@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import { trackCallClick, trackMessageClick } from "../lib/analytics";
+import type { SiteLocale } from "../lib/locales";
 import { PHONE_E164, whatsAppUrl } from "../lib/site";
 
 export default function TrackedContactLink({
@@ -12,7 +13,7 @@ export default function TrackedContactLink({
   children,
 }: {
   channel: "phone" | "whatsapp";
-  locale?: "ka" | "ru";
+  locale?: SiteLocale;
   location: string;
   className: string;
   children: ReactNode;

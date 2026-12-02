@@ -1,5 +1,4 @@
-import { FAQ_ITEMS_KA } from "../lib/faq";
-import { FAQ_ITEMS_RU } from "../lib/home-ru";
+import type { Translations } from "../lib/home-translations";
 import { landingCopy, landingUrl, type SiteLocale } from "../lib/locales";
 import { PHONE_E164, SITE_URL, TBILISI_DISTRICTS } from "../lib/site";
 
@@ -68,13 +67,19 @@ const THERAPISTS = [
 ];
 
 
-export function StructuredData({ locale }: { locale: SiteLocale }) {
-  const russian = locale === "ru";
+export function StructuredData({
+  locale,
+  faqItems,
+}: {
+  locale: SiteLocale;
+  faqItems: Translations["faq"]["items"];
+}) {
+  const isGeorgian = locale === "ka";
   const url = landingUrl(locale, "home");
   const faq = {
     "@type": "FAQPage",
-    "@id": `${russian ? url : `${SITE_URL}/`}#faq`,
-    mainEntity: (russian ? FAQ_ITEMS_RU : FAQ_ITEMS_KA).map((item) => ({
+    "@id": `${isGeorgian ? `${SITE_URL}/` : url}#faq`,
+    mainEntity: faqItems.map((item) => ({
       "@type": "Question",
       name: item.question,
       acceptedAnswer: {
@@ -86,7 +91,7 @@ export function StructuredData({ locale }: { locale: SiteLocale }) {
   const { title, description } = landingCopy(locale, "home");
   const graph = {
     "@context": "https://schema.org",
-    "@graph": russian ? [
+    "@graph": !isGeorgian ? [
       {
         "@type": "WebPage",
         "@id": `${url}#webpage`,

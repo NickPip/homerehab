@@ -1,3 +1,5 @@
+import type { SiteLocale } from "./locales";
+
 /** Canonical origin of the production site. Used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL = "https://www.homerehab.ge";
 
@@ -13,8 +15,6 @@ const FIRST_MESSAGE = "გამარჯობა, მაინტერეს�
 /** WhatsApp click-to-chat link. wa.me expects the number without "+" or separators. */
 /** Bare wa.me endpoint, for callers that compose their own message body. */
 export const WHATSAPP_BASE_URL = `https://wa.me/${PHONE_E164.replace("+", "")}`;
-
-export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(FIRST_MESSAGE)}`;
 
 /** Viber deep link. Viber is the most widely used messenger in Georgia after WhatsApp. */
 export const VIBER_URL = `viber://chat?number=${encodeURIComponent(PHONE_E164)}`;
@@ -59,12 +59,34 @@ const russianDistricts: Record<(typeof TBILISI_DISTRICTS)[number], string> = {
   ვარკეთილი: "Варкетили",
 };
 
-export function districtNames(locale: "ka" | "ru") {
-  return locale === "ru" ? TBILISI_DISTRICTS.map((name) => russianDistricts[name]) : TBILISI_DISTRICTS;
+const englishDistricts: Record<(typeof TBILISI_DISTRICTS)[number], string> = {
+  ვაკე: "Vake",
+  საბურთალო: "Saburtalo",
+  მთაწმინდა: "Mtatsminda",
+  ისანი: "Isani",
+  სამგორი: "Samgori",
+  გლდანი: "Gldani",
+  ნაძალადევი: "Nadzaladevi",
+  დიდუბე: "Didube",
+  ჩუღურეთი: "Chughureti",
+  კრწანისი: "Krtsanisi",
+  "დიდი დიღომი": "Didi Digomi",
+  ვარკეთილი: "Varketili",
+};
+
+const translatedDistrictNames = { en: englishDistricts, ru: russianDistricts };
+
+export function districtNames(locale: SiteLocale) {
+  if (locale === "ka") return TBILISI_DISTRICTS;
+  return TBILISI_DISTRICTS.map((name) => translatedDistrictNames[locale][name]);
 }
 
-export function whatsAppUrl(locale: "ka" | "ru") {
-  return locale === "ru"
-    ? `${WHATSAPP_BASE_URL}?text=${encodeURIComponent("Здравствуйте! Хочу узнать о реабилитации на дому в Тбилиси.")}`
-    : WHATSAPP_URL;
+const chatOpeners: Record<SiteLocale, string> = {
+  ka: FIRST_MESSAGE,
+  en: "Hello! I'd like to ask about home physiotherapy in Tbilisi.",
+  ru: "Здравствуйте! Хочу узнать о реабилитации на дому в Тбилиси.",
+};
+
+export function whatsAppUrl(locale: SiteLocale) {
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(chatOpeners[locale])}`;
 }

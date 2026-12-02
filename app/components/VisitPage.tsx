@@ -1,77 +1,53 @@
-import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
 import { CheckCircle2, MessageCircle, Phone } from "lucide-react";
-import TrackedContactLink from "../components/TrackedContactLink";
-import {
-  CALLOUT_CTA,
-  CALLOUT_FAQ,
-  CALLOUT_H1,
-  CALLOUT_INTRO,
-  CALLOUT_SCOPE,
-  CALLOUT_SECTIONS,
-} from "../lib/callout";
+import TrackedContactLink from "./TrackedContactLink";
+import LanguageSwitcher from "./LanguageSwitcher";
+import { georgianVisit } from "../lib/callout";
+import { russianVisit } from "../lib/callout-ru";
+import { englishVisit } from "../lib/callout-en";
+import { landingCopy, landingPaths, landingUrl, logoAlt, type SiteLocale } from "../lib/locales";
 import { PHONE_DISPLAY, SITE_URL } from "../lib/site";
 
-const PATH = "/gamodzaxeba";
-// The root layout appends "| HomeRehab" via its title template, so the brand is not repeated here.
-const TITLE = "ფიზიოთერაპევტის გამოძახება თბილისში — პირველი ვიზიტი";
-const SOCIAL_TITLE = `${TITLE} | HomeRehab`;
-const HOME_LABEL = "მთავარი";
-const VISIT_LABEL = "ფიზიოთერაპევტის გამოძახება ბინაზე";
+const visitCopy = { ka: georgianVisit, ru: russianVisit, en: englishVisit };
+
 const CALL_BUTTON =
   "inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] font-semibold text-white transition-colors hover:bg-[#1b6038] active:bg-[#174f30] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2";
-const DESCRIPTION =
-  "როგორ მიდის ფიზიოთერაპევტის ბინაზე გამოძახება თბილისში: ზარი, დროისა და რაიონის შეთანხმება, პირველი ვიზიტი, გეგმა და სეანსები. ორშ-შაბ 09:00-19:00.";
-
-export const metadata: Metadata = {
-  title: TITLE,
-  description: DESCRIPTION,
-  alternates: { canonical: `${SITE_URL}${PATH}` },
-  openGraph: {
-    type: "article",
-    locale: "ka_GE",
-    url: `${SITE_URL}${PATH}`,
-    siteName: "HomeRehab",
-    title: SOCIAL_TITLE,
-    description: DESCRIPTION,
-    images: [{ url: "/cover.jpg", width: 1600, height: 876, alt: CALLOUT_H1 }],
-  },
-  twitter: { card: "summary_large_image", title: SOCIAL_TITLE, description: DESCRIPTION },
-};
-
 /**
  * schema.org for this page only. The FAQPage node lists exactly the questions rendered below, and
  * the WebPage node points back at the business declared on the home page rather than redeclaring
  * it, so Google sees one business with two pages instead of two competing entities.
  */
-function CalloutStructuredData() {
+function CalloutStructuredData({ locale }: { locale: SiteLocale }) {
+  const content = visitCopy[locale];
+  const { title, description } = landingCopy(locale, "visit");
+  const url = landingUrl(locale, "visit");
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "WebPage",
-        "@id": `${SITE_URL}${PATH}#webpage`,
-        url: `${SITE_URL}${PATH}`,
-        name: SOCIAL_TITLE,
-        description: DESCRIPTION,
-        inLanguage: "ka-GE",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: locale,
         isPartOf: { "@id": `${SITE_URL}/#website` },
         about: { "@id": `${SITE_URL}/#business` },
-        breadcrumb: { "@id": `${SITE_URL}${PATH}#breadcrumb` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       {
         "@type": "BreadcrumbList",
-        "@id": `${SITE_URL}${PATH}#breadcrumb`,
+        "@id": `${url}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: HOME_LABEL, item: SITE_URL },
-          { "@type": "ListItem", position: 2, name: VISIT_LABEL, item: `${SITE_URL}${PATH}` },
+          { "@type": "ListItem", position: 1, name: content.homeLabel, item: landingUrl(locale, "home") },
+          { "@type": "ListItem", position: 2, name: content.visitLabel, item: url },
         ],
       },
       {
         "@type": "FAQPage",
-        "@id": `${SITE_URL}${PATH}#faq`,
-        mainEntity: CALLOUT_FAQ.map((item) => ({
+        "@id": `${url}#faq`,
+        mainEntity: content.faq.map((item) => ({
           "@type": "Question",
           name: item.question,
           acceptedAnswer: { "@type": "Answer", text: item.answer },
@@ -87,60 +63,65 @@ function CalloutStructuredData() {
   );
 }
 
-export default function CalloutPage() {
+export default function VisitPage({ locale }: { locale: SiteLocale }) {
+  const content = visitCopy[locale];
+  const home = landingPaths.home[locale];
   return (
-    <main lang="ka" className="min-h-screen w-full overflow-x-hidden bg-white">
-      <CalloutStructuredData />
+    <main lang={locale} className="min-h-screen w-full overflow-x-hidden bg-white">
+      <CalloutStructuredData locale={locale} />
 
       <header className="border-b border-gray-200 bg-white">
         <div className="mx-auto flex max-w-4xl items-center justify-between gap-4 px-4 py-4 sm:px-6">
-          <Link href="/" className="flex items-center" aria-label="HomeRehab">
+          <Link href={home} className="flex items-center" aria-label="HomeRehab">
             <Image
               src="/logo.png"
-              alt="HomeRehab — რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში"
+              alt={logoAlt(locale)}
               width={540}
               height={229}
               sizes="(min-width: 768px) 132px, 94px"
               className="h-9 w-auto object-contain sm:h-11"
             />
           </Link>
-          <TrackedContactLink
-            channel="phone"
-            location="visit_header"
-            className={`${CALL_BUTTON} min-h-[44px] px-4 py-2.5 text-sm`}
-          >
-            <Phone className="h-4 w-4" aria-hidden="true" />
-            <span>დარეკეთ</span>
-          </TrackedContactLink>
+          <div className="flex items-center gap-2">
+            <LanguageSwitcher locale={locale} page="visit" />
+            <TrackedContactLink
+              channel="phone"
+              location="visit_header"
+              className={`${CALL_BUTTON} min-h-[44px] px-3 py-2.5 text-sm sm:px-4`}
+            >
+              <Phone className="h-4 w-4" aria-hidden="true" />
+              <span>{content.callLabel}</span>
+            </TrackedContactLink>
+          </div>
         </div>
       </header>
 
       <article className="mx-auto max-w-3xl px-4 py-10 sm:px-6 sm:py-14">
-        <nav aria-label="გვერდის მდებარეობა" className="mb-6">
+        <nav aria-label={content.breadcrumbLabel} className="mb-6">
           <ol className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-sm text-gray-600">
             <li>
-              <Link href="/" className="font-semibold text-[#2C6B8E] hover:underline">
-                {HOME_LABEL}
+              <Link href={home} className="font-semibold text-[#2C6B8E] hover:underline">
+                {content.homeLabel}
               </Link>
             </li>
             <li aria-current="page">
               <span aria-hidden="true" className="mr-2">/</span>
-              {VISIT_LABEL}
+              {content.visitLabel}
             </li>
           </ol>
         </nav>
 
         <h1 className="mb-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
-          {CALLOUT_H1}
+          {content.heading}
         </h1>
         <p className="mb-4 text-base leading-relaxed text-gray-700 sm:text-lg">
-          {CALLOUT_INTRO}
+          {content.intro}
         </p>
         <p className="mb-10 text-base leading-relaxed text-gray-700">
-          {CALLOUT_SCOPE}
+          {content.scope}
         </p>
 
-        {CALLOUT_SECTIONS.map((section) => (
+        {content.sections.map((section) => (
           <section key={section.heading} className="mb-10">
             <h2 className="mb-3 text-xl font-bold text-gray-900 sm:text-2xl">
               {section.heading}
@@ -164,10 +145,10 @@ export default function CalloutPage() {
 
         <section className="mb-10">
           <h2 className="mb-4 text-xl font-bold text-gray-900 sm:text-2xl">
-            ხშირად დასმული კითხვები ბინაზე გამოძახებაზე
+            {content.faqHeading}
           </h2>
           <div className="space-y-3">
-            {CALLOUT_FAQ.map((item, index) => (
+            {content.faq.map((item, index) => (
               <details
                 key={item.question}
                 open={index === 0}
@@ -185,7 +166,7 @@ export default function CalloutPage() {
         </section>
 
         <section className="rounded-2xl border border-[#4A9D5F]/25 bg-[#4A9D5F]/5 p-6 sm:p-8">
-          <p className="mb-5 text-base leading-relaxed text-gray-800">{CALLOUT_CTA}</p>
+          <p className="mb-5 text-base leading-relaxed text-gray-800">{content.cta}</p>
           <div className="flex flex-wrap gap-3">
             <TrackedContactLink
               channel="phone"
@@ -197,6 +178,7 @@ export default function CalloutPage() {
             </TrackedContactLink>
             <TrackedContactLink
               channel="whatsapp"
+              locale={locale}
               location="visit_cta"
               className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#1e6f3c] px-6 py-3 font-semibold text-white shadow-md transition-colors hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#1e6f3c] focus:ring-offset-2"
             >
@@ -205,17 +187,17 @@ export default function CalloutPage() {
             </TrackedContactLink>
           </div>
           <p className="mt-3 text-sm text-gray-600">
-            WhatsApp-ში გაიხსნება საუბარი. შეტყობინებას თავად გაგზავნით.
+            {content.whatsappHint}
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold text-[#2C6B8E]">
             <li>
-              <Link href="/#services" className="hover:underline">რეაბილიტაციის სერვისები</Link>
+              <Link href={`${home}#services`} className="hover:underline">{content.servicesLink}</Link>
             </li>
             <li>
-              <Link href="/#conditions" className="hover:underline">მდგომარეობები, რომლებზეც ვმუშაობთ</Link>
+              <Link href={`${home}#conditions`} className="hover:underline">{content.conditionsLink}</Link>
             </li>
             <li>
-              <Link href="/#coverage" className="hover:underline">თბილისის რაიონები</Link>
+              <Link href={`${home}#coverage`} className="hover:underline">{content.coverageLink}</Link>
             </li>
           </ul>
         </section>

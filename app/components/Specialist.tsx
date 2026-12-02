@@ -15,7 +15,7 @@ import { m, AnimatePresence } from "motion/react";
 import Image from "next/image";
 
 export default function Specialist() {
-  const { t } = useLanguage();
+  const { t, tList } = useLanguage();
   const [activeDoctor, setActiveDoctor] = useState(0);
   const [direction, setDirection] = useState(0);
 
@@ -28,10 +28,7 @@ export default function Specialist() {
       description: t("specialist.doctors.0.description"),
       experience: t("specialist.doctors.0.experience"),
       patients: t("specialist.doctors.0.patients"),
-      education: [
-        t("specialist.doctors.0.education.0"),
-        t("specialist.doctors.0.education.1"),
-      ],
+      education: tList<string>("specialist.doctors.0.education"),
       image: "/doctor.jpeg",
     },
     {
@@ -42,10 +39,7 @@ export default function Specialist() {
       description: t("specialist.doctors.1.description"),
       experience: t("specialist.doctors.1.experience"),
       patients: t("specialist.doctors.1.patients"),
-      education: [
-        t("specialist.doctors.1.education.0"),
-        t("specialist.doctors.1.education.1"),
-      ],
+      education: tList<string>("specialist.doctors.1.education"),
       image: "/doctor2.jpeg",
     },
   ];
@@ -204,54 +198,58 @@ export default function Specialist() {
                   </div>
 
                   {/* Key Credentials */}
-                  <div className="grid grid-cols-2 gap-2.5 mb-2.5 flex-shrink-0">
-                    <div className="flex items-start gap-2">
-                      <div className="w-8 h-8 bg-[#2C6B8E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Award className="w-4 h-4 text-[#2C6B8E]" />
+                  {currentDoctor.experience && currentDoctor.patients && (
+                    <div className="grid grid-cols-2 gap-2.5 mb-2.5 flex-shrink-0">
+                      <div className="flex items-start gap-2">
+                        <div className="w-8 h-8 bg-[#2C6B8E]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Award className="w-4 h-4 text-[#2C6B8E]" />
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-0.5 font-semibold">
+                            {t("specialist.experienceLabel")}
+                          </p>
+                          <p className="text-gray-900 text-xs font-medium">
+                            {currentDoctor.experience}
+                          </p>
+                        </div>
                       </div>
-                      <div>
-                        <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-0.5 font-semibold">
-                          {t("specialist.experienceLabel")}
-                        </p>
-                        <p className="text-gray-900 text-xs font-medium">
-                          {currentDoctor.experience}
-                        </p>
+                      <div className="flex items-start gap-2">
+                        <div className="w-8 h-8 bg-[#4A9D5F]/10 rounded-lg flex items-center justify-center flex-shrink-0">
+                          <Users className="w-4 h-4 text-[#4A9D5F]" />
+                        </div>
+                        <div>
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-0.5 font-semibold">
+                            {t("specialist.patientsLabel")}
+                          </p>
+                          <p className="text-gray-900 text-xs font-medium">
+                            {currentDoctor.patients}
+                          </p>
+                        </div>
                       </div>
                     </div>
-                    <div className="flex items-start gap-2">
-                      <div className="w-8 h-8 bg-[#4A9D5F]/10 rounded-lg flex items-center justify-center flex-shrink-0">
-                        <Users className="w-4 h-4 text-[#4A9D5F]" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] text-gray-500 uppercase tracking-wide mb-0.5 font-semibold">
-                          {t("specialist.patientsLabel")}
-                        </p>
-                        <p className="text-gray-900 text-xs font-medium">
-                          {currentDoctor.patients}
-                        </p>
-                      </div>
-                    </div>
-                  </div>
+                  )}
 
                   {/* Education */}
-                  <div className="mb-2.5 pb-2.5 border-b border-gray-200 flex-shrink-0">
-                    <div className="flex items-center gap-2 mb-1.5">
-                      <GraduationCap className="w-3 h-3 text-[#2C6B8E]" />
-                      <p className="text-[10px] text-gray-500 uppercase tracking-wide font-semibold">
-                        {t("specialist.educationLabel")}
-                      </p>
-                    </div>
-                    <div className="space-y-1.5 min-h-[48px]">
-                      {currentDoctor.education.map((edu, index) => (
-                        <p
-                          key={index}
-                          className="text-gray-700 text-[11px] leading-relaxed pl-5"
-                        >
-                          • {edu}
+                  {currentDoctor.education.length > 0 && (
+                    <div className="mb-2.5 pb-2.5 border-b border-gray-200 flex-shrink-0">
+                      <div className="flex items-center gap-2 mb-1.5">
+                        <GraduationCap className="w-3 h-3 text-[#2C6B8E]" />
+                        <p className="text-[10px] text-gray-500 uppercase tracking-wide font-semibold">
+                          {t("specialist.educationLabel")}
                         </p>
-                      ))}
+                      </div>
+                      <div className="space-y-1.5 min-h-[48px]">
+                        {currentDoctor.education.map((edu, index) => (
+                          <p
+                            key={index}
+                            className="text-gray-700 text-[11px] leading-relaxed pl-5"
+                          >
+                            • {edu}
+                          </p>
+                        ))}
+                      </div>
                     </div>
-                  </div>
+                  )}
 
                   {/* Specializations */}
                   <div className="flex-shrink-0">

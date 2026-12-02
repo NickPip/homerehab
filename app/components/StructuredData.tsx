@@ -1,4 +1,5 @@
-import { FAQ_ITEMS_KA } from "../lib/faq";
+import type { Translations } from "../lib/home-translations";
+import { landingCopy, landingUrl, type SiteLocale } from "../lib/locales";
 import { PHONE_E164, SITE_URL, TBILISI_DISTRICTS } from "../lib/site";
 
 /**
@@ -66,10 +67,43 @@ const THERAPISTS = [
 ];
 
 
-export function StructuredData() {
+export function StructuredData({
+  locale,
+  faqItems,
+}: {
+  locale: SiteLocale;
+  faqItems: Translations["faq"]["items"];
+}) {
+  const isGeorgian = locale === "ka";
+  const url = landingUrl(locale, "home");
+  const faq = {
+    "@type": "FAQPage",
+    "@id": `${isGeorgian ? `${SITE_URL}/` : url}#faq`,
+    mainEntity: faqItems.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.answer,
+      },
+    })),
+  };
+  const { title, description } = landingCopy(locale, "home");
   const graph = {
     "@context": "https://schema.org",
-    "@graph": [
+    "@graph": !isGeorgian ? [
+      {
+        "@type": "WebPage",
+        "@id": `${url}#webpage`,
+        url,
+        name: title,
+        description,
+        inLanguage: locale,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#business` },
+      },
+      faq,
+    ] : [
       {
         "@type": "MedicalBusiness",
         "@id": `${SITE_URL}/#business`,
@@ -170,18 +204,7 @@ export function StructuredData() {
         inLanguage: "ka-GE",
         publisher: { "@id": `${SITE_URL}/#business` },
       },
-      {
-        "@type": "FAQPage",
-        "@id": `${SITE_URL}/#faq`,
-        mainEntity: FAQ_ITEMS_KA.map((item) => ({
-          "@type": "Question",
-          name: item.question,
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: item.answer,
-          },
-        })),
-      },
+      faq,
     ],
   };
 

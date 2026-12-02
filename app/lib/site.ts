@@ -1,3 +1,5 @@
+import type { SiteLocale } from "./locales";
+
 /** Canonical origin of the production site. Used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL = "https://www.homerehab.ge";
 
@@ -13,8 +15,6 @@ const FIRST_MESSAGE = "გამარჯობა, მაინტერეს�
 /** WhatsApp click-to-chat link. wa.me expects the number without "+" or separators. */
 /** Bare wa.me endpoint, for callers that compose their own message body. */
 export const WHATSAPP_BASE_URL = `https://wa.me/${PHONE_E164.replace("+", "")}`;
-
-export const WHATSAPP_URL = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(FIRST_MESSAGE)}`;
 
 /** Viber deep link. Viber is the most widely used messenger in Georgia after WhatsApp. */
 export const VIBER_URL = `viber://chat?number=${encodeURIComponent(PHONE_E164)}`;
@@ -43,3 +43,50 @@ export const TBILISI_DISTRICTS = [
  * hidden entirely while this is unset, so nothing broken ships before the listing exists.
  */
 export const GBP_REVIEW_URL = process.env.NEXT_PUBLIC_GBP_REVIEW_URL ?? "";
+
+const russianDistricts: Record<(typeof TBILISI_DISTRICTS)[number], string> = {
+  ვაკე: "Ваке",
+  საბურთალო: "Сабуртало",
+  მთაწმინდა: "Мтацминда",
+  ისანი: "Исани",
+  სამგორი: "Самгори",
+  გლდანი: "Глдани",
+  ნაძალადევი: "Надзаладеви",
+  დიდუბე: "Дидубе",
+  ჩუღურეთი: "Чугурети",
+  კრწანისი: "Крцаниси",
+  "დიდი დიღომი": "Диди Дигоми",
+  ვარკეთილი: "Варкетили",
+};
+
+const englishDistricts: Record<(typeof TBILISI_DISTRICTS)[number], string> = {
+  ვაკე: "Vake",
+  საბურთალო: "Saburtalo",
+  მთაწმინდა: "Mtatsminda",
+  ისანი: "Isani",
+  სამგორი: "Samgori",
+  გლდანი: "Gldani",
+  ნაძალადევი: "Nadzaladevi",
+  დიდუბე: "Didube",
+  ჩუღურეთი: "Chughureti",
+  კრწანისი: "Krtsanisi",
+  "დიდი დიღომი": "Didi Digomi",
+  ვარკეთილი: "Varketili",
+};
+
+const translatedDistrictNames = { en: englishDistricts, ru: russianDistricts };
+
+export function districtNames(locale: SiteLocale) {
+  if (locale === "ka") return TBILISI_DISTRICTS;
+  return TBILISI_DISTRICTS.map((name) => translatedDistrictNames[locale][name]);
+}
+
+const chatOpeners: Record<SiteLocale, string> = {
+  ka: FIRST_MESSAGE,
+  en: "Hello! I'd like to ask about home physiotherapy in Tbilisi.",
+  ru: "Здравствуйте! Хочу узнать о реабилитации на дому в Тбилиси.",
+};
+
+export function whatsAppUrl(locale: SiteLocale) {
+  return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(chatOpeners[locale])}`;
+}

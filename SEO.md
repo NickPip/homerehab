@@ -66,15 +66,14 @@ here so nobody puts them back by accident:
 - No street address or map coordinate. The therapists visit patients; they have no premises, and a
   fabricated address is what gets a Business Profile suspended.
 
-## Deliberately not built
+## Localized pages
 
-Three options came out of the audit that are product decisions, not code fixes. They are recorded
-here with the trade-off rather than chosen unilaterally.
+The Georgian, Russian, and English routes serve their language in the initial HTML. Each homepage
+and visit guide has its own canonical URL. Equivalent pages link to one another with reciprocal
+`ka`, `ru`, and `en` hreflang. All six landing pages are in the sitemap.
 
-- **A real URL for the English version.** English currently lives only in browser storage, so it has
-  no address Google can index and no valid hreflang. Two ways out: publish it at `/en` and drive the
-  language from the route, or drop the English version entirely. The target queries are Georgian, so
-  neither affects the ranking goal. Say which you want.
+## Editorial follow-up
+
 - **A page per condition.** Consider a new URL only when it serves a distinct patient need and
   the therapists can supply useful, reviewed clinical copy.
 - **Published prices.** Adding a real starting figure would let the pricing answer and the schema

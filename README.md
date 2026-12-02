@@ -4,7 +4,7 @@ A modern, responsive landing page for home-based physical rehabilitation service
 
 ## Features
 
-- 🌍 **Bilingual Support** - English and Georgian (ქართული)
+- 🌍 **Language Support** - Georgian (ქართული), Russian (Русский), and English
 - 📱 **Mobile-First Design** - Optimized for mobile devices (90% mobile users)
 - 🎨 **Modern UI** - Professional design with smooth animations
 - ⚡ **Performance** - Optimized with Next.js 14 App Router
@@ -89,11 +89,14 @@ homerehab/
 │   ├── hooks/           # Custom hooks
 │   │   ├── useActiveSection.ts
 │   │   └── useReducedMotion.ts
-│   ├── layout.tsx       # Root layout
-│   └── page.tsx         # Home page
+│   ├── (ka)/            # Georgian routes at the site root
+│   ├── (ru)/            # Russian routes under /ru
+│   ├── (en)/            # English routes under /en
+│   ├── lib/             # Locale paths, metadata, and page copy
+│   └── site-layout.tsx  # Shared document layout
 ├── public/              # Static assets
 │   ├── logo.png
-│   ├── cover.png
+│   ├── cover.webp
 │   ├── doctor.jpeg
 │   └── doctor2.jpeg
 └── package.json
@@ -109,11 +112,13 @@ homerehab/
 
 ## Language Support
 
-The site supports two languages:
-- English (EN)
-- Georgian (KA/ქართული)
+| Language | Homepage | Home-visit guide |
+| --- | --- | --- |
+| Georgian | `/` | `/gamodzaxeba` |
+| Russian | `/ru` | `/ru/gamodzaxeba` |
+| English | `/en` | `/en/gamodzaxeba` |
 
-Language preference is saved in localStorage and persists across sessions.
+Each URL serves its language in the initial HTML. The language switcher links to the equivalent page.
 
 ## Environment Variables
 

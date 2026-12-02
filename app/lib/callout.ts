@@ -87,3 +87,21 @@ export const CALLOUT_FAQ = [
 ];
 
 export const CALLOUT_CTA = "დაგვირეკეთ +995 591 31 42 22 — უფასო კონსულტაციაზე მოგისმენთ, გეტყვით, შეესაბამება თუ არა თქვენი შემთხვევა ბინაზე მომსახურებას, და ვიზიტის დღესა და საათს ერთად შევათანხმებთ. ვმუშაობთ ორშაბათიდან შაბათამდე, 09:00-დან 19:00-მდე.";
+
+export const georgianVisit = {
+  heading: CALLOUT_H1,
+  intro: CALLOUT_INTRO,
+  scope: CALLOUT_SCOPE,
+  sections: CALLOUT_SECTIONS,
+  faq: CALLOUT_FAQ,
+  cta: CALLOUT_CTA,
+  homeLabel: "მთავარი",
+  visitLabel: "ფიზიოთერაპევტის გამოძახება ბინაზე",
+  breadcrumbLabel: "გვერდის მდებარეობა",
+  callLabel: "დარეკეთ",
+  faqHeading: "ხშირად დასმული კითხვები ბინაზე გამოძახებაზე",
+  whatsappHint: "WhatsApp-ში გაიხსნება საუბარი. შეტყობინებას თავად გაგზავნით.",
+  servicesLink: "რეაბილიტაციის სერვისები",
+  conditionsLink: "მდგომარეობები, რომლებზეც ვმუშაობთ",
+  coverageLink: "თბილისის რაიონები",
+};

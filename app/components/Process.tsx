@@ -1,5 +1,6 @@
 "use client";
 
+import { landingPaths } from "../lib/locales";
 import { useLanguage } from "../contexts/LanguageContext";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -13,7 +14,7 @@ import ContactChannels from "./ContactChannels";
  * high-volume queries in their own right.
  */
 export default function Process() {
-  const { t, tList } = useLanguage();
+  const { t, tList, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
   const steps = tList<{ title: string; description: string }>("process.steps");
@@ -40,7 +41,7 @@ export default function Process() {
             {t("process.subtitle")}
           </p>
           <Link
-            href="/gamodzaxeba"
+            href={landingPaths.visit[siteLocale]}
             className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-[#2C6B8E] hover:underline"
           >
             {t("process.detailLink")}

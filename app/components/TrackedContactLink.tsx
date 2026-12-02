@@ -2,15 +2,18 @@
 
 import type { ReactNode } from "react";
 import { trackCallClick, trackMessageClick } from "../lib/analytics";
-import { PHONE_E164, WHATSAPP_URL } from "../lib/site";
+import type { SiteLocale } from "../lib/locales";
+import { PHONE_E164, whatsAppUrl } from "../lib/site";
 
 export default function TrackedContactLink({
   channel,
+  locale = "ka",
   location,
   className,
   children,
 }: {
   channel: "phone" | "whatsapp";
+  locale?: SiteLocale;
   location: string;
   className: string;
   children: ReactNode;
@@ -19,7 +22,7 @@ export default function TrackedContactLink({
 
   return (
     <a
-      href={isWhatsApp ? WHATSAPP_URL : `tel:${PHONE_E164}`}
+      href={isWhatsApp ? whatsAppUrl(locale) : `tel:${PHONE_E164}`}
       target={isWhatsApp ? "_blank" : undefined}
       rel={isWhatsApp ? "noopener noreferrer" : undefined}
       onClick={() =>

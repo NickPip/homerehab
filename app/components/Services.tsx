@@ -145,7 +145,7 @@ export default function Services() {
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("services_cta")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#4A9D5F] text-white rounded-xl font-semibold hover:bg-[#3d8550] active:bg-[#357045] transition-all shadow-md hover:shadow-lg whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2"
+              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#227243] text-white rounded-xl font-semibold hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2"
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
               <span>{t("services.cta.button")}</span>

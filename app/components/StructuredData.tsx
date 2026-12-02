@@ -13,9 +13,8 @@ const SAME_AS = (process.env.NEXT_PUBLIC_SAME_AS ?? "")
 /**
  * schema.org JSON-LD describing the business, its therapists and its services.
  *
- * Emitted server-side in <head> so Googlebot reads it without executing JavaScript. Georgian is the
- * primary language of the site, so names and descriptions are Georgian; `areaServed` and `geo` are what
- * make the business eligible for the Tbilisi local pack on queries like "რეაბილიტაცია სახლში".
+ * The server renders the graph with the initial page HTML. It describes the service area shown
+ * on the page and uses Georgian for names and descriptions.
  */
 
 const SERVICES = [
@@ -82,7 +81,6 @@ export function StructuredData() {
         telephone: PHONE_E164,
         image: `${SITE_URL}/cover.jpg`,
         logo: `${SITE_URL}/logo.png`,
-        medicalSpecialty: "Physiotherapy",
         address: {
           "@type": "PostalAddress",
           addressLocality: "თბილისი",
@@ -102,21 +100,7 @@ export function StructuredData() {
             name: district,
             containedInPlace: { "@type": "City", name: "თბილისი" },
           })),
-          {
-            "@type": "GeoCircle",
-            geoMidpoint: {
-              "@type": "GeoCoordinates",
-              latitude: 41.7151,
-              longitude: 44.8271,
-            },
-            geoRadius: 30000,
-          },
         ],
-        availableService: SERVICES.map((s) => ({
-          "@type": "MedicalTherapy",
-          name: s.name,
-          description: s.description,
-        })),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
           name: "ფიზიო თერაპია და რეაბილიტაცია ბინაზე გამოძახებით",

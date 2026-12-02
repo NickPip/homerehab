@@ -9,17 +9,24 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { useState } from "react";
+import { useRef, useState } from "react";
 
 export default function Header() {
   const { t } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
   const activeSection = useActiveSection();
 
   return (
     <m.header
-      className="fixed top-0 left-0 right-0 z-50 bg-white shadow-sm"
+      className="fixed top-0 left-0 right-0 z-50 flex max-h-[100dvh] flex-col bg-white shadow-sm"
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && mobileMenuOpen) {
+          setMobileMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}
       initial={
         prefersReducedMotion ? { y: 0 } : { y: -10 }
       }
@@ -29,7 +36,7 @@ export default function Header() {
         ease: "easeOut",
       }}
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
+      <div className="mx-auto w-full max-w-7xl shrink-0 px-4 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
         {/* Logo/Brand - clickable to scroll to hero */}
         <m.a
           href="#home"
@@ -241,7 +248,7 @@ export default function Header() {
             href={`tel:${PHONE_E164}`}
             onClick={() => trackCallClick("header")}
             aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-            className="flex items-center gap-1.5 sm:gap-2 bg-[#4A9D5F] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#3d8550] active:bg-[#357045] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2 text-sm sm:text-base"
+            className="flex items-center gap-1.5 sm:gap-2 bg-[#227243] text-white px-3 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 text-sm sm:text-base"
           >
             <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" aria-hidden="true" />
             <span className="hidden xs:inline font-medium text-xs sm:text-sm">{PHONE_DISPLAY}</span>
@@ -250,9 +257,11 @@ export default function Header() {
 
           {/* Mobile Menu Button */}
           <button
+            ref={menuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 text-gray-700 hover:text-[#2C6B8E] transition-colors"
             aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
               <X className="w-6 h-6" />
@@ -271,7 +280,7 @@ export default function Header() {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className="lg:hidden bg-white border-t border-gray-200 overflow-hidden"
+            className="lg:hidden min-h-0 overflow-y-auto border-t border-gray-200 bg-white"
           >
             <nav className="px-4 py-6 space-y-1">
               <a

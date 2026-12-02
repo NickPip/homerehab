@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Georgian } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Providers } from "./providers";
 import { GA_ID } from "./lib/analytics";
 import { SITE_URL } from "./lib/site";
 
@@ -26,9 +25,9 @@ const GOOGLE_SITE_VERIFICATION =
   process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION ??
   "-Kv5Wu_wjrJnW6hK15dGVcL9usExsUHSln87btphi9U";
 
-const TITLE = "ფიზიოთერაპია და რეაბილიტაცია სახლში, ბინაზე გამოძახებით | თბილისი";
+const TITLE = "რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში | HomeRehab";
 const DESCRIPTION =
-  "ფიზიოთერაპევტის გამოძახება ბინაზე თბილისში. რეაბილიტაცია და ფიზიო თერაპია სახლში, ლიცენზირებული სპეციალისტით. დარეკეთ: +995 591 31 42 22";
+  "გაეცანით HomeRehab-ის რეაბილიტაციის სერვისებს სახლში და თბილისის დაფარვის ზონას. ვიზიტის დროსა და ღირებულებას დაჯავშნამდე შეგითანხმებთ.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -65,10 +64,6 @@ export const metadata: Metadata = {
   category: "Health",
   alternates: {
     canonical: SITE_URL,
-    languages: {
-      ka: SITE_URL,
-      "x-default": SITE_URL,
-    },
   },
   openGraph: {
     type: "website",
@@ -129,7 +124,7 @@ export default function RootLayout({
         )}
       </head>
       <body className="antialiased">
-        <Providers>{children}</Providers>
+        {children}
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>

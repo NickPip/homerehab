@@ -10,22 +10,25 @@ import Coverage from "./components/Coverage";
 import FAQ from "./components/FAQ";
 import CallbackForm from "./components/CallbackForm";
 import Footer from "./components/Footer";
+import { Providers } from "./providers";
 
 export default function Home() {
   return (
     <main className="min-h-screen w-full overflow-x-hidden">
       <StructuredData />
-      <Header />
-      <Hero />
-      <Services />
-      <Conditions />
-      <Specialist />
-      <WhyUs />
-      <Process />
-      <Coverage />
-      <FAQ />
-      <CallbackForm />
-      <Footer />
+      <Providers>
+        <Header />
+        <Hero />
+        <Services />
+        <Conditions />
+        <Specialist />
+        <WhyUs />
+        <Process />
+        <Coverage />
+        <FAQ />
+        <CallbackForm />
+        <Footer />
+      </Providers>
     </main>
   );
 }

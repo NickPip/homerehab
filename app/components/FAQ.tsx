@@ -89,7 +89,7 @@ export default function FAQ() {
           <a
             href={`tel:${PHONE_E164}`}
             onClick={() => trackCallClick("faq")}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#4A9D5F] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#3d8550] hover:shadow-lg active:bg-[#357045] focus:outline-none focus:ring-2 focus:ring-[#4A9D5F] focus:ring-offset-2 min-h-[48px]"
+            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#1b6038] hover:shadow-lg active:bg-[#174f30] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 min-h-[48px]"
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
             <span>{t("faq.ctaButton")}</span>

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
  */
 export default function NotFound() {
   return (
-    <main className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-16">
+    <main lang="ka" className="min-h-screen flex items-center justify-center bg-gray-50 px-4 py-16">
       <div className="max-w-lg text-center">
         <p className="text-6xl font-bold text-[#2C6B8E] mb-4">404</p>
         <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-3">
@@ -38,7 +38,7 @@ export default function NotFound() {
           </Link>
           <a
             href={`tel:${PHONE_E164}`}
-            className="inline-flex items-center justify-center rounded-xl bg-[#4A9D5F] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#3d8550] min-h-[48px]"
+            className="inline-flex items-center justify-center rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1b6038] min-h-[48px]"
           >
             {PHONE_DISPLAY}
           </a>

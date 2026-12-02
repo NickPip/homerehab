@@ -79,6 +79,7 @@ interface Translations {
     title2: string;
     title3: string;
     description: string;
+    imageAlt: string;
     callButton: string;
     cta: string;
     trustBadge: string;
@@ -210,6 +211,7 @@ const translations: Record<string, Translations> = {
       title3: "at Home",
       description:
         "Physiotherapy and rehabilitation at home in Tbilisi. Regain your freedom of movement without visiting a clinic — a licensed physiotherapist comes to you and delivers the full course of treatment in your own home.",
+      imageAlt: "A physical therapist helps a patient with a rehabilitation exercise at home",
       callButton: "Call",
       cta: "Get a Free Consultation",
       trustBadge: "Call out a physiotherapist to your home — anywhere in Tbilisi",
@@ -431,7 +433,7 @@ const translations: Record<string, Translations> = {
       badge: "How It Works",
       title: "Rehabilitation at Home in Four Steps",
       subtitle: "From the first call to the end of your course, this is what happens.",
-      detailLink: "Read the full walkthrough of a home visit",
+      detailLink: "Read the home visit guide (in Georgian)",
       steps: [
         {
           title: "Call and free consultation",
@@ -596,9 +598,10 @@ const translations: Record<string, Translations> = {
       badge: "სერტიფიცირებული და ლიცენზირებული",
       title1: "რეაბილიტაცია",
       title2: "და ფიზიოთერაპია",
-      title3: "სახლში",
+      title3: "სახლში თბილისში",
       description:
-        "ფიზიოთერაპევტის გამოძახება ბინაზე თბილისში. დაიბრუნეთ მოძრაობის თავისუფლება კლინიკაში ვიზიტის გარეშე — ლიცენზირებული სპეციალისტი მოვა თქვენთან და სრულ სარეაბილიტაციო კურსს თქვენსავე სახლში ჩაგიტარებთ.",
+        "HomeRehab ატარებს ფიზიოთერაპიასა და რეაბილიტაციას პაციენტის სახლში, თბილისში. ვიზიტის ღირებულებასა და დროს დაჯავშნამდე შეგითანხმებთ. ახლომდებარე დასახლებისთვის დაგვიკავშირდით და გადაამოწმეთ, შესაძლებელია თუ არა ვიზიტი.",
+      imageAlt: "ფიზიკური თერაპევტი ატარებს სარეაბილიტაციო ვარჯიშს პაციენტთან სახლში",
       callButton: "დარეკეთ",
       cta: "მიიღეთ უფასო კონსულტაცია",
       trustBadge: "ფიზიოთერაპევტის გამოძახება ბინაზე — თბილისის ნებისმიერ რაიონში",
@@ -820,7 +823,7 @@ const translations: Record<string, Translations> = {
       badge: "როგორ ვმუშაობთ",
       title: "როგორ ხდება ფიზიოთერაპევტის ბინაზე გამოძახება — 4 ნაბიჯი",
       subtitle: "პირველი ზარიდან კურსის დასრულებამდე — აი, რა ხდება.",
-      detailLink: "ვრცლად: როგორ მიდის ფიზიოთერაპევტის ბინაზე გამოძახება",
+      detailLink: "როგორ დავჯავშნო ფიზიოთერაპევტის ვიზიტი და რა მოვამზადო?",
       steps: [
         {
           title: "ზარი და უფასო კონსულტაცია",
@@ -939,12 +942,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep the document language in sync so assistive tech and crawlers see the language actually
-  // being displayed, not just the server default.
+  // Restore the root layout's language when navigating to a Georgian-only page.
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = language;
-    }
+    const html = document.documentElement;
+    const previousLanguage = html.lang;
+    html.lang = language;
+    return () => {
+      html.lang = previousLanguage;
+    };
   }, [language]);
 
   // Save language to localStorage when it changes

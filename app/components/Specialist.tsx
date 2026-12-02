@@ -306,7 +306,7 @@ export default function Specialist() {
           {/* Next Button */}
           <button
             onClick={handleNext}
-            className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#4A9D5F] text-white hover:bg-[#3d8550] transition-all shadow-md hover:shadow-lg font-semibold text-sm sm:text-base min-h-[48px]"
+            className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#227243] text-white hover:bg-[#1b6038] transition-all shadow-md hover:shadow-lg font-semibold text-sm sm:text-base min-h-[48px]"
             aria-label={t("specialist.next")}
           >
             <span className="hidden sm:inline">{t("specialist.next")}</span>

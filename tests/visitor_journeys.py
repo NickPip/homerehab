@@ -213,6 +213,7 @@ def check_initial_search_markup(browser):
                 names = [item["name"] for item in breadcrumb["itemListElement"]]
                 expect(page.locator("article nav li a")).to_have_text(names[0])
                 expect(page.locator('article nav [aria-current="page"]')).to_contain_text(names[1])
+                expect(page.get_by_text("ბინაზე ფიზიოთერაპია გეგმური მომსახურებაა", exact=False)).to_contain_text("დარეკეთ 112-ზე")
                 expect(page.get_by_role("link", name="WhatsApp")).to_be_visible()
 
         sitemap = context.request.get(f"{BASE_URL}/sitemap.xml")

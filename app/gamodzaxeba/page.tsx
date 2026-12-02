@@ -8,6 +8,7 @@ import {
   CALLOUT_FAQ,
   CALLOUT_H1,
   CALLOUT_INTRO,
+  CALLOUT_SCOPE,
   CALLOUT_SECTIONS,
 } from "../lib/callout";
 import { PHONE_DISPLAY, SITE_URL } from "../lib/site";
@@ -132,8 +133,11 @@ export default function CalloutPage() {
         <h1 className="mb-5 text-3xl font-bold leading-tight text-gray-900 sm:text-4xl">
           {CALLOUT_H1}
         </h1>
-        <p className="mb-10 text-base leading-relaxed text-gray-700 sm:text-lg">
+        <p className="mb-4 text-base leading-relaxed text-gray-700 sm:text-lg">
           {CALLOUT_INTRO}
+        </p>
+        <p className="mb-10 text-base leading-relaxed text-gray-700">
+          {CALLOUT_SCOPE}
         </p>
 
         {CALLOUT_SECTIONS.map((section) => (

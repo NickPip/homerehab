@@ -148,6 +148,7 @@ def check_contact_contrast(controls):
 def check_visit_page(page):
     page.locator('a[href="/gamodzaxeba"]').click()
     expect(page).to_have_url(f"{BASE_URL}/gamodzaxeba")
+    expect(page.locator("html")).to_have_attribute("lang", "ka")
     expect(page.locator("main")).to_have_attribute("lang", "ka")
     assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
     expect(page.locator('nav [aria-current="page"]')).to_be_visible()
@@ -188,6 +189,7 @@ def check_visit_page(page):
 
 def check_recovery(page):
     visit(page, "/qa-page-does-not-exist", 404)
+    expect(page.locator("html")).to_have_attribute("lang", "ka")
     expect(page.locator("main")).to_have_attribute("lang", "ka")
     page.locator('main a[href="/"]').click()
     expect(page).to_have_url(f"{BASE_URL}/")

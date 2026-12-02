@@ -942,12 +942,14 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Keep the document language in sync so assistive tech and crawlers see the language actually
-  // being displayed, not just the server default.
+  // Restore the root layout's language when navigating to a Georgian-only page.
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = language;
-    }
+    const html = document.documentElement;
+    const previousLanguage = html.lang;
+    html.lang = language;
+    return () => {
+      html.lang = previousLanguage;
+    };
   }, [language]);
 
   // Save language to localStorage when it changes

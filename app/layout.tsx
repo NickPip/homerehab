@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import { Noto_Sans_Georgian } from "next/font/google";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
-import { Providers } from "./providers";
 import { GA_ID } from "./lib/analytics";
 import { SITE_URL } from "./lib/site";
 
@@ -125,7 +124,7 @@ export default function RootLayout({
         )}
       </head>
       <body className="antialiased">
-        <Providers>{children}</Providers>
+        {children}
         {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
       </body>
     </html>

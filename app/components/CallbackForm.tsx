@@ -75,6 +75,7 @@ export default function CallbackForm() {
 
         <m.form
           onSubmit={handleSubmit}
+          onChange={() => setComposedUrl(null)}
           action={WHATSAPP_URL}
           method="get"
           target="_blank"
@@ -94,6 +95,7 @@ export default function CallbackForm() {
                 type="text"
                 autoComplete="name"
                 required
+                pattern={String.raw`.*\S.*`}
                 value={name}
                 onChange={(event) => setName(event.target.value)}
                 placeholder={t("callback.namePlaceholder")}
@@ -110,6 +112,7 @@ export default function CallbackForm() {
                 inputMode="tel"
                 autoComplete="tel"
                 required
+                pattern={String.raw`\+?(?:[\s\(\)\-]*[0-9]){7,15}[\s\(\)\-]*`}
                 value={phone}
                 onChange={(event) => setPhone(event.target.value)}
                 placeholder={t("callback.phonePlaceholder")}

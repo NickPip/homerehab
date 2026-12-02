@@ -83,7 +83,7 @@ function CalloutStructuredData() {
 
 export default function CalloutPage() {
   return (
-    <main className="min-h-screen w-full overflow-x-hidden bg-white">
+    <main lang="ka" className="min-h-screen w-full overflow-x-hidden bg-white">
       <CalloutStructuredData />
 
       <header className="border-b border-gray-200 bg-white">

@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from "react";
 export default function LanguageSwitcher() {
   const { language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
 
   const languages = [
@@ -42,7 +43,22 @@ export default function LanguageSwitcher() {
   }, [isOpen]);
 
   return (
-    <div className="relative" ref={dropdownRef}>
+    <div
+      className="relative"
+      ref={dropdownRef}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isOpen) {
+          event.stopPropagation();
+          setIsOpen(false);
+          buttonRef.current?.focus();
+        }
+      }}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setIsOpen(false);
+        }
+      }}
+    >
       {/* Mobile: Toggle button (no dropdown) */}
       <button
         onClick={handleMobileToggle}
@@ -57,6 +73,7 @@ export default function LanguageSwitcher() {
 
       {/* Desktop: Dropdown button */}
       <button
+        ref={buttonRef}
         onClick={() => setIsOpen(!isOpen)}
         className="hidden lg:flex items-center gap-2 px-3 py-2 rounded-lg hover:bg-gray-100 transition-colors focus:outline-none focus:ring-2 focus:ring-[#2C6B8E] focus:ring-offset-2"
         aria-label="Change language"
@@ -81,9 +98,12 @@ export default function LanguageSwitcher() {
             {languages.map((lang) => (
               <button
                 key={lang.code}
+                lang={lang.code}
+                aria-pressed={language === lang.code}
                 onClick={() => {
                   setLanguage(lang.code);
                   setIsOpen(false);
+                  buttonRef.current?.focus();
                 }}
                 className={`w-full text-left px-4 py-2 text-sm transition-colors first:rounded-t-lg last:rounded-b-lg ${
                   language === lang.code

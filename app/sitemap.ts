@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
-import { SITE_URL } from "./lib/site";
+import { landingUrl } from "./lib/locales";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
-    { url: SITE_URL },
-    { url: `${SITE_URL}/gamodzaxeba` },
+    { url: landingUrl("ka", "home") },
+    { url: landingUrl("ka", "visit") },
+    { url: landingUrl("ru", "home") },
+    { url: landingUrl("ru", "visit") },
   ];
 }

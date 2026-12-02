@@ -195,26 +195,121 @@ def check_recovery(page):
     expect(page).to_have_url(f"{BASE_URL}/")
 
 
+def check_russian_journey(page):
+    page.locator('header a[hreflang="ru"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/ru")
+    expect(page.locator("html")).to_have_attribute("lang", "ru")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+
+    if CHECK_ANALYTICS:
+        page.wait_for_function(
+            "() => window.dataLayer?.some(entry => entry[0] === 'config' && entry[1] === 'G-TEST000001')"
+        )
+        page.locator('header a[href="tel:+995591314222"]').click()
+
+    expect(page.locator('#coverage a[aria-label="Viber"]')).to_have_attribute(
+        "href", "viber://chat?number=%2B995591314222"
+    )
+    form = page.locator("#callback form")
+    name = form.get_by_role("textbox", name="Ваше имя")
+    phone = form.get_by_role("textbox", name="Номер телефона")
+    submit = form.get_by_role("button", name="Открыть WhatsApp")
+    submit.click()
+    assert name.evaluate("field => field.validationMessage") == "Введите ваше имя."
+    name.fill("Анна")
+    submit.click()
+    assert phone.evaluate("field => field.validationMessage") == "Введите номер телефона."
+    phone.fill("123")
+    submit.click()
+    assert phone.evaluate("field => field.validationMessage") == "Введите номер телефона из 7–15 цифр."
+    phone.fill("+1 202 555 0100")
+    form.get_by_role("combobox", name="Район").select_option(label="Ваке")
+    submit.click()
+    handoff = page.evaluate("window.handoffs").pop()
+    assert urlsplit(handoff).netloc == "wa.me"
+    assert "Район: Ваке" in parse_qs(urlsplit(handoff).query)["text"][0]
+
+    page.locator('a[href="/ru/gamodzaxeba"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/ru/gamodzaxeba")
+    expect(page.locator("html")).to_have_attribute("lang", "ru")
+    assert page.evaluate("document.documentElement.scrollWidth === innerWidth")
+    expect(page.locator('a[href="/ru#coverage"]')).to_be_visible()
+    for call in page.locator('a[href="tel:+995591314222"]').all():
+        if CHECK_ANALYTICS:
+            call.click()
+        expect(call).to_be_visible()
+    with page.expect_popup() as popup:
+        page.get_by_role("link", name="WhatsApp", exact=True).click()
+    expect(popup.value.get_by_text("Simulated WhatsApp handoff")).to_be_visible()
+    assert "Здравствуйте" in parse_qs(urlsplit(popup.value.url).query)["text"][0]
+    popup.value.close()
+    if CHECK_ANALYTICS:
+        calls = page.evaluate(
+            """window.dataLayer.filter(entry => entry[0] === 'event' && entry[1] === 'call_click')
+                .map(entry => entry[2].location)"""
+        )
+        assert calls == ["header", "visit_header", "visit_cta"], calls
+
+    page.locator('header a[hreflang="ka"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/gamodzaxeba")
+    expect(page.locator("html")).to_have_attribute("lang", "ka")
+    page.locator('header a[hreflang="ru"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/ru/gamodzaxeba")
+    page.locator('article nav a[href="/ru"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/ru")
+    page.locator('header a[hreflang="ka"]').click()
+    expect(page).to_have_url(f"{BASE_URL}/")
+    expect(page.locator("html")).to_have_attribute("lang", "en")
+
+
 def check_initial_search_markup(browser):
     with browser.new_context(java_script_enabled=False) as context:
         page = context.new_page()
-        for path, canonical in (("/", CANONICAL_HOME), ("/gamodzaxeba", f"{CANONICAL_HOME}/gamodzaxeba")):
-            visit(page, path)
-            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", canonical)
-            nodes = json.loads(page.locator('script[type="application/ld+json"]').text_content())["@graph"]
-            if path == "/":
-                business = next(node for node in nodes if node["@type"] == "MedicalBusiness")
-                assert not {"availableService", "medicalSpecialty"} & business.keys()
-                assert all(area["@type"] in {"City", "Place"} for area in business["areaServed"])
-                expect(page.locator("#specialist ul li")).to_have_count(2)
-                expect(page.locator('a[href="/gamodzaxeba"]')).to_be_visible()
-            else:
-                breadcrumb = next(node for node in nodes if node["@type"] == "BreadcrumbList")
-                names = [item["name"] for item in breadcrumb["itemListElement"]]
-                expect(page.locator("article nav li a")).to_have_text(names[0])
-                expect(page.locator('article nav [aria-current="page"]')).to_contain_text(names[1])
-                expect(page.get_by_text("ბინაზე ფიზიოთერაპია გეგმური მომსახურებაა", exact=False)).to_contain_text("დარეკეთ 112-ზე")
-                expect(page.get_by_role("link", name="WhatsApp")).to_be_visible()
+        pairs = (("/", "/ru"), ("/gamodzaxeba", "/ru/gamodzaxeba"))
+        titles = set()
+        descriptions = set()
+        for georgian, russian in pairs:
+            urls = {"ka": f"{CANONICAL_HOME}{georgian.rstrip('/')}", "ru": f"{CANONICAL_HOME}{russian}"}
+            for locale, path in (("ka", georgian), ("ru", russian)):
+                visit(page, path)
+                expect(page.locator("html")).to_have_attribute("lang", locale)
+                expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", urls[locale])
+                for variant, url in urls.items():
+                    expect(page.locator(f'link[rel="alternate"][hreflang="{variant}"]')).to_have_attribute("href", url)
+                expect(page.locator('meta[name="robots"]')).not_to_have_attribute("content", re.compile("noindex"))
+                titles.add(page.title())
+                descriptions.add(page.locator('meta[name="description"]').get_attribute("content"))
+                nodes = json.loads(page.locator('script[type="application/ld+json"]').text_content())["@graph"]
+
+                if locale == "ru":
+                    phrase = (
+                        "Физиотерапия и реабилитация на дому в Тбилиси" if russian == "/ru"
+                        else "Физиотерапевт на дом в Тбилиси"
+                    )
+                    expect(page.locator("h1")).to_contain_text(phrase)
+                    assert phrase in page.title()
+                    assert not re.search("[ა-ჰ]", page.locator("main").inner_text())
+                    expect(page.locator('header a[hreflang="ka"]')).to_have_attribute("href", georgian)
+                else:
+                    expect(page.locator('header a[hreflang="ru"]')).to_have_attribute("href", russian)
+
+                if path == "/":
+                    business = next(node for node in nodes if node["@type"] == "MedicalBusiness")
+                    assert not {"availableService", "medicalSpecialty"} & business.keys()
+                    assert all(area["@type"] in {"City", "Place"} for area in business["areaServed"])
+                if path in {"/", "/ru"}:
+                    expect(page.locator("#specialist ul li")).to_have_count(2)
+                    prefix = "/ru" if locale == "ru" else ""
+                    expect(page.locator(f'a[href="{prefix}/gamodzaxeba"]')).to_be_visible()
+                else:
+                    breadcrumb = next(node for node in nodes if node["@type"] == "BreadcrumbList")
+                    names = [item["name"] for item in breadcrumb["itemListElement"]]
+                    expect(page.locator("article nav li a")).to_have_text(names[0])
+                    expect(page.locator('article nav [aria-current="page"]')).to_contain_text(names[1])
+                    expect(page.get_by_role("link", name="WhatsApp")).to_be_visible()
+                    if locale == "ka":
+                        expect(page.get_by_text("ბინაზე ფიზიოთერაპია გეგმური მომსახურებაა", exact=False)).to_contain_text("დარეკეთ 112-ზე")
+        assert len(titles) == len(descriptions) == 4
 
         sitemap = context.request.get(f"{BASE_URL}/sitemap.xml")
         assert sitemap.ok
@@ -222,6 +317,8 @@ def check_initial_search_markup(browser):
         assert [child.text for entry in entries for child in entry] == [
             CANONICAL_HOME,
             f"{CANONICAL_HOME}/gamodzaxeba",
+            f"{CANONICAL_HOME}/ru",
+            f"{CANONICAL_HOME}/ru/gamodzaxeba",
         ]
 
 
@@ -274,6 +371,7 @@ def main():
                 check_callback(page)
                 check_visit_page(page)
                 check_recovery(page)
+                check_russian_journey(page)
                 assert not errors, errors
                 print(f"Visitor journeys passed at {width}×{height}")
 

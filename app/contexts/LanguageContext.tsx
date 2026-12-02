@@ -4,7 +4,7 @@ import { createContext, useContext, useState, useEffect, ReactNode } from "react
 
 import { FAQ_ITEMS_KA } from "../lib/faq";
 
-interface Translations {
+export interface Translations {
   nav: {
     home: string;
     services: string;
@@ -916,6 +916,7 @@ const translations: Record<string, Translations> = {
 };
 
 interface LanguageContextType {
+  siteLocale: "ka" | "ru";
   language: string;
   setLanguage: (lang: string) => void;
   t: (key: string) => string;
@@ -926,12 +927,20 @@ const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined
 );
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [language, setLanguage] = useState("ka");
+export function LanguageProvider({
+  children,
+  russianTranslations,
+}: {
+  children: ReactNode;
+  russianTranslations?: Translations;
+}) {
+  const siteLocale = russianTranslations ? "ru" : "ka";
+  const [language, setLanguage] = useState<string>(siteLocale);
   const [mounted, setMounted] = useState(false);
 
   // Load language from localStorage on mount
   useEffect(() => {
+    if (siteLocale === "ru") return;
     setMounted(true);
     const savedLanguage = localStorage.getItem("language");
     if (savedLanguage && (savedLanguage === "en" || savedLanguage === "ka")) {
@@ -940,7 +949,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
       // Always default to Georgian
       setLanguage("ka");
     }
-  }, []);
+  }, [siteLocale]);
 
   // Restore the root layout's language when navigating to a Georgian-only page.
   useEffect(() => {
@@ -954,6 +963,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   // Save language to localStorage when it changes
   const handleSetLanguage = (lang: string) => {
+    if (siteLocale === "ru") return;
     setLanguage(lang);
     if (mounted) {
       localStorage.setItem("language", lang);
@@ -963,7 +973,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   function resolve(key: string): unknown {
     return key
       .split(".")
-      .reduce<any>((value, part) => value?.[part], translations[language]);
+      .reduce<any>((value, part) => value?.[part], russianTranslations ?? translations[language]);
   }
 
   function t(key: string): string {
@@ -983,7 +993,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider
-      value={{ language, setLanguage: handleSetLanguage, t, tList }}
+      value={{ siteLocale, language, setLanguage: handleSetLanguage, t, tList }}
     >
       {children}
     </LanguageContext.Provider>

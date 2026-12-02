@@ -3,10 +3,10 @@
 import { MessageCircle, Phone } from "lucide-react";
 import { trackCallClick, trackMessageClick } from "../lib/analytics";
 import { useLanguage } from "../contexts/LanguageContext";
-import { PHONE_DISPLAY, PHONE_E164, VIBER_URL, WHATSAPP_URL } from "../lib/site";
+import { PHONE_DISPLAY, PHONE_E164, VIBER_URL, whatsAppUrl } from "../lib/site";
 
 export default function ContactChannels({ location }: { location: string }) {
-  const { t } = useLanguage();
+  const { t, siteLocale } = useLanguage();
 
   return (
     <div className="flex flex-wrap items-center gap-2 sm:gap-3">
@@ -20,7 +20,7 @@ export default function ContactChannels({ location }: { location: string }) {
         <span>{t("contactChannels.call")}</span>
       </a>
       <a
-        href={WHATSAPP_URL}
+        href={whatsAppUrl(siteLocale)}
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackMessageClick("whatsapp", location)}

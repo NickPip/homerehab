@@ -5,7 +5,7 @@ import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { MapPin } from "lucide-react";
 import ContactChannels from "./ContactChannels";
-import { TBILISI_DISTRICTS } from "../lib/site";
+import { districtNames } from "../lib/site";
 
 /**
  * Service-area section. Naming the individual Tbilisi districts in body copy is what lets the page
@@ -13,11 +13,10 @@ import { TBILISI_DISTRICTS } from "../lib/site";
  * surrounding areas" wording could never rank for.
  */
 export default function Coverage() {
-  const { t } = useLanguage();
+  const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
-  // Georgian place names are what patients search with, so they stay Georgian in both languages.
-  const districts = TBILISI_DISTRICTS;
+  const districts = districtNames(siteLocale);
 
   return (
     <section id="coverage" className="bg-gray-50 py-20 sm:py-24 px-4">

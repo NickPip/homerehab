@@ -9,9 +9,9 @@ import { Phone, Send } from "lucide-react";
 import {
   PHONE_DISPLAY,
   PHONE_E164,
-  TBILISI_DISTRICTS,
+  districtNames,
   WHATSAPP_BASE_URL,
-  WHATSAPP_URL,
+  whatsAppUrl,
 } from "../lib/site";
 
 /**
@@ -21,7 +21,7 @@ import {
  * drop a lead the way an unwired form would.
  */
 export default function CallbackForm() {
-  const { t } = useLanguage();
+  const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -76,7 +76,7 @@ export default function CallbackForm() {
         <m.form
           onSubmit={handleSubmit}
           onChange={() => setComposedUrl(null)}
-          action={WHATSAPP_URL}
+          action={whatsAppUrl(siteLocale)}
           method="get"
           target="_blank"
           className="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-8 shadow-sm"
@@ -97,7 +97,12 @@ export default function CallbackForm() {
                 required
                 pattern={String.raw`.*\S.*`}
                 value={name}
-                onChange={(event) => setName(event.target.value)}
+                onInvalid={siteLocale === "ru" ? (event) =>
+                  event.currentTarget.setCustomValidity("Введите ваше имя.") : undefined}
+                onChange={(event) => {
+                  event.currentTarget.setCustomValidity("");
+                  setName(event.currentTarget.value);
+                }}
                 placeholder={t("callback.namePlaceholder")}
                 className={field}
               />
@@ -114,7 +119,16 @@ export default function CallbackForm() {
                 required
                 pattern={String.raw`\+?(?:[\s\(\)\-]*[0-9]){7,15}[\s\(\)\-]*`}
                 value={phone}
-                onChange={(event) => setPhone(event.target.value)}
+                onInvalid={siteLocale === "ru" ? (event) => {
+                  const field = event.currentTarget;
+                  field.setCustomValidity(field.validity.valueMissing
+                    ? "Введите номер телефона."
+                    : "Введите номер телефона из 7–15 цифр.");
+                } : undefined}
+                onChange={(event) => {
+                  event.currentTarget.setCustomValidity("");
+                  setPhone(event.currentTarget.value);
+                }}
                 placeholder={t("callback.phonePlaceholder")}
                 className={field}
               />
@@ -132,7 +146,7 @@ export default function CallbackForm() {
               className={field}
             >
               <option value="">{t("callback.districtPlaceholder")}</option>
-              {TBILISI_DISTRICTS.map((item) => (
+              {districtNames(siteLocale).map((item) => (
                 <option key={item} value={item}>
                   {item}
                 </option>

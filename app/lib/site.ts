@@ -43,3 +43,28 @@ export const TBILISI_DISTRICTS = [
  * hidden entirely while this is unset, so nothing broken ships before the listing exists.
  */
 export const GBP_REVIEW_URL = process.env.NEXT_PUBLIC_GBP_REVIEW_URL ?? "";
+
+const russianDistricts: Record<(typeof TBILISI_DISTRICTS)[number], string> = {
+  ვაკე: "Ваке",
+  საბურთალო: "Сабуртало",
+  მთაწმინდა: "Мтацминда",
+  ისანი: "Исани",
+  სამგორი: "Самгори",
+  გლდანი: "Глдани",
+  ნაძალადევი: "Надзаладеви",
+  დიდუბე: "Дидубе",
+  ჩუღურეთი: "Чугурети",
+  კრწანისი: "Крцаниси",
+  "დიდი დიღომი": "Диди Дигоми",
+  ვარკეთილი: "Варкетили",
+};
+
+export function districtNames(locale: "ka" | "ru") {
+  return locale === "ru" ? TBILISI_DISTRICTS.map((name) => russianDistricts[name]) : TBILISI_DISTRICTS;
+}
+
+export function whatsAppUrl(locale: "ka" | "ru") {
+  return locale === "ru"
+    ? `${WHATSAPP_BASE_URL}?text=${encodeURIComponent("Здравствуйте! Хочу узнать о реабилитации на дому в Тбилиси.")}`
+    : WHATSAPP_URL;
+}

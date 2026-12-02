@@ -9,10 +9,12 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
+import LocaleLink from "./LocaleLink";
+import { logoAlt } from "../lib/locales";
 import { useRef, useState } from "react";
 
 export default function Header() {
-  const { t } = useLanguage();
+  const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -52,7 +54,7 @@ export default function Header() {
         >
           <Image
             src="/logo.png"
-            alt="HomeRehab — რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში"
+            alt={logoAlt(siteLocale)}
             width={540}
             height={229}
             className="h-10 sm:h-12 md:h-14 w-auto object-contain"
@@ -62,7 +64,7 @@ export default function Header() {
 
         {/* Desktop Navigation Menu - centered */}
         <m.nav
-          className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-7 px-4"
+          className="hidden lg:flex flex-1 items-center justify-center gap-2.5 xl:gap-7 px-3"
           initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
           animate={{ y: 0 }}
           transition={{
@@ -239,9 +241,12 @@ export default function Header() {
           }}
         >
           {/* Language Switcher - hidden on very small screens */}
-          <div className="hidden sm:block">
-            <LanguageSwitcher />
-          </div>
+          {siteLocale === "ka" && (
+            <div className="hidden sm:block">
+              <LanguageSwitcher />
+            </div>
+          )}
+          <LocaleLink locale={siteLocale} page="home" />
 
           {/* Phone Number - always visible */}
           <a
@@ -260,7 +265,7 @@ export default function Header() {
             ref={menuButtonRef}
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="lg:hidden p-2 text-gray-700 hover:text-[#2C6B8E] transition-colors"
-            aria-label="Toggle menu"
+            aria-label={siteLocale === "ru" ? "Меню навигации" : "Toggle menu"}
             aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? (
@@ -360,11 +365,11 @@ export default function Header() {
               >
                 {t("nav.contact")}
               </a>
-              <div className="pt-4 border-t border-gray-200">
-                <div className="sm:hidden">
+              {siteLocale === "ka" && (
+                <div className="pt-4 border-t border-gray-200 sm:hidden">
                   <LanguageSwitcher />
                 </div>
-              </div>
+              )}
             </nav>
           </m.div>
         )}

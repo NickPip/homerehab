@@ -1,6 +1,7 @@
 "use client";
 
 import { Phone, MapPin, Mail, Clock, Star } from "lucide-react";
+import { logoAlt } from "../lib/locales";
 import { useLanguage } from "../contexts/LanguageContext";
 import ContactChannels from "./ContactChannels";
 import { GBP_REVIEW_URL, PHONE_DISPLAY, PHONE_E164 } from "../lib/site";
@@ -9,7 +10,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 export default function Footer() {
-  const { t } = useLanguage();
+  const { t, siteLocale } = useLanguage();
 
   return (
     <footer id="contact" className="bg-[#2C6B8E] text-white">
@@ -20,7 +21,7 @@ export default function Footer() {
             <Link href="#home" className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
               <Image
                 src="/logo.png"
-                alt="HomeRehab — რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში"
+                alt={logoAlt(siteLocale)}
                 width={270}
                 height={115}
                 className="h-8 sm:h-10 w-auto object-contain brightness-0 invert"

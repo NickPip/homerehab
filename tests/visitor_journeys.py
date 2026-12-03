@@ -328,6 +328,8 @@ def check_initial_search_markup(browser):
             f"{CANONICAL_HOME}/ru/gamodzaxeba",
             f"{CANONICAL_HOME}/en",
             f"{CANONICAL_HOME}/en/gamodzaxeba",
+            f"{CANONICAL_HOME}/rehabilitacia/insultis-shemdeg",
+            f"{CANONICAL_HOME}/rehabilitacia/endoprotezirebis-shemdeg",
         ]
 
 

@@ -1,5 +1,7 @@
 "use client";
 
+import Link from "next/link";
+import { rehabilitationPages, rehabilitationPath } from "../lib/rehabilitation";
 import { useLanguage } from "../contexts/LanguageContext";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -11,7 +13,7 @@ import { Stethoscope } from "lucide-react";
  * სახლში" matchable at all.
  */
 export default function Conditions() {
-  const { t, tList } = useLanguage();
+  const { siteLocale, t, tList } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
 
   const items = tList<{ title: string; description: string }>("conditions.items");
@@ -39,23 +41,33 @@ export default function Conditions() {
         </m.div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-          {items.map((item, index) => (
-            <m.article
-              key={item.title}
-              className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 transition-colors hover:border-[#4A9D5F]/40 hover:bg-white"
-              initial={prefersReducedMotion ? { y: 0 } : { y: 20 }}
-              whileInView={prefersReducedMotion ? {} : { y: 0 }}
-              viewport={{ once: true, margin: "-40px" }}
-              transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05 }}
-            >
-              <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug">
-                {item.title}
-              </h3>
-              <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
-                {item.description}
-              </p>
-            </m.article>
-          ))}
+          {items.map((item, index) => {
+            const page = siteLocale === "ka"
+              ? rehabilitationPages.find(({ conditionTitle }) => conditionTitle === item.title)
+              : undefined;
+
+            return (
+              <m.article
+                key={item.title}
+                className="rounded-2xl border border-gray-200 bg-gray-50/60 p-6 transition-colors hover:border-[#4A9D5F]/40 hover:bg-white"
+                initial={prefersReducedMotion ? { y: 0 } : { y: 20 }}
+                whileInView={prefersReducedMotion ? {} : { y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.4, delay: Math.min(index, 5) * 0.05 }}
+              >
+                <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug">
+                  {page ? (
+                    <Link href={rehabilitationPath(page.slug)} className="text-[#2C6B8E] underline">
+                      {item.title}
+                    </Link>
+                  ) : item.title}
+                </h3>
+                <p className="text-sm sm:text-base text-gray-600 leading-relaxed">
+                  {item.description}
+                </p>
+              </m.article>
+            );
+          })}
         </div>
       </div>
     </section>

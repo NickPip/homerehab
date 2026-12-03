@@ -1,7 +1,7 @@
 "use client";
 
 import { Phone, MapPin, Mail, Clock, Star } from "lucide-react";
-import { logoAlt } from "../lib/locales";
+import { landingPaths, logoAlt } from "../lib/locales";
 import { useLanguage } from "../contexts/LanguageContext";
 import ContactChannels from "./ContactChannels";
 import { GBP_REVIEW_URL, PHONE_DISPLAY, PHONE_E164 } from "../lib/site";
@@ -9,8 +9,9 @@ import { trackCallClick } from "../lib/analytics";
 import Image from "next/image";
 import Link from "next/link";
 
-export default function Footer() {
+export default function Footer({ onHomePage = true }: { onHomePage?: boolean }) {
   const { t, siteLocale } = useLanguage();
+  const homePath = onHomePage ? "" : landingPaths.home[siteLocale];
 
   return (
     <footer id="contact" className="bg-[#2C6B8E] text-white">
@@ -18,7 +19,7 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 md:gap-12 mb-8 sm:mb-10 md:mb-12">
           {/* Brand Section */}
           <div className="lg:col-span-1">
-            <Link href="#home" className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
+            <Link href={homePath + "#home"} className="flex items-center gap-2 sm:gap-3 mb-4 sm:mb-6">
               <Image
                 src="/logo.png"
                 alt={logoAlt(siteLocale)}
@@ -62,7 +63,7 @@ export default function Footer() {
             <ul className="space-y-2 sm:space-y-3">
               <li>
                 <Link
-                  href="#home"
+                  href={homePath + "#home"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.home")}
@@ -70,7 +71,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#services"
+                  href={homePath + "#services"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.services")}
@@ -78,7 +79,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#specialist"
+                  href={homePath + "#specialist"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.specialist")}
@@ -86,7 +87,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#why-us"
+                  href={homePath + "#why-us"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.whyUs")}
@@ -94,7 +95,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#coverage"
+                  href={homePath + "#coverage"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.coverage")}
@@ -102,7 +103,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link
-                  href="#faq"
+                  href={homePath + "#faq"}
                   className="text-white/80 hover:text-[#4A9D5F] transition-colors text-xs sm:text-sm block py-1"
                 >
                   {t("nav.faq")}

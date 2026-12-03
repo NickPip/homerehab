@@ -9,19 +9,21 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { logoAlt } from "../lib/locales";
+import { landingPaths, logoAlt } from "../lib/locales";
 import { useRef, useState } from "react";
 
-export default function Header() {
+export default function Header({ onHomePage = true }: { onHomePage?: boolean }) {
   const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const activeSection = useActiveSection();
+  const visibleSection = useActiveSection();
+  const activeSection = onHomePage ? visibleSection : null;
+  const homePath = onHomePage ? "" : landingPaths.home[siteLocale];
 
   return (
     <m.header
-      className="fixed top-0 left-0 right-0 z-50 flex max-h-[100dvh] flex-col bg-white shadow-sm"
+      className={`${onHomePage ? "fixed" : "sticky"} top-0 left-0 right-0 z-50 flex max-h-[100dvh] flex-col bg-white shadow-sm`}
       onKeyDown={(event) => {
         if (event.key === "Escape" && mobileMenuOpen) {
           setMobileMenuOpen(false);
@@ -40,7 +42,7 @@ export default function Header() {
       <div className="mx-auto w-full max-w-7xl shrink-0 px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
         {/* Logo/Brand - clickable to scroll to hero */}
         <m.a
-          href="#home"
+          href={homePath + "#home"}
           className="flex items-center z-50"
           initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
           animate={{ y: 0 }}
@@ -73,7 +75,7 @@ export default function Header() {
           }}
         >
           <a
-            href="#home"
+            href={homePath + "#home"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "home"
                 ? "text-[#2C6B8E]"
@@ -95,7 +97,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#services"
+            href={homePath + "#services"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "services"
                 ? "text-[#2C6B8E]"
@@ -117,7 +119,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#specialist"
+            href={homePath + "#specialist"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "specialist"
                 ? "text-[#2C6B8E]"
@@ -139,7 +141,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#why-us"
+            href={homePath + "#why-us"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "why-us"
                 ? "text-[#2C6B8E]"
@@ -161,7 +163,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#coverage"
+            href={homePath + "#coverage"}
             className={`relative hidden whitespace-nowrap xl:inline-block text-sm font-medium transition-colors ${
               activeSection === "coverage"
                 ? "text-[#2C6B8E]"
@@ -183,7 +185,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#faq"
+            href={homePath + "#faq"}
             className={`relative hidden whitespace-nowrap xl:inline-block text-sm font-medium transition-colors ${
               activeSection === "faq"
                 ? "text-[#2C6B8E]"
@@ -205,7 +207,7 @@ export default function Header() {
             )}
           </a>
           <a
-            href="#contact"
+            href={homePath + "#contact"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "contact"
                 ? "text-[#2C6B8E]"
@@ -282,7 +284,7 @@ export default function Header() {
           >
             <nav className="px-4 py-6 space-y-1">
               <a
-                href="#home"
+                href={homePath + "#home"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "home"
@@ -293,7 +295,7 @@ export default function Header() {
                 {t("nav.home")}
               </a>
               <a
-                href="#services"
+                href={homePath + "#services"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "services"
@@ -304,7 +306,7 @@ export default function Header() {
                 {t("nav.services")}
               </a>
               <a
-                href="#specialist"
+                href={homePath + "#specialist"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "specialist"
@@ -315,7 +317,7 @@ export default function Header() {
                 {t("nav.specialist")}
               </a>
               <a
-                href="#why-us"
+                href={homePath + "#why-us"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "why-us"
@@ -326,7 +328,7 @@ export default function Header() {
                 {t("nav.whyUs")}
               </a>
               <a
-                href="#coverage"
+                href={homePath + "#coverage"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "coverage"
@@ -337,7 +339,7 @@ export default function Header() {
                 {t("nav.coverage")}
               </a>
               <a
-                href="#faq"
+                href={homePath + "#faq"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "faq"
@@ -348,7 +350,7 @@ export default function Header() {
                 {t("nav.faq")}
               </a>
               <a
-                href="#contact"
+                href={homePath + "#contact"}
                 onClick={() => setMobileMenuOpen(false)}
                 className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
                   activeSection === "contact"

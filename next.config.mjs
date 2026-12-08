@@ -1,5 +1,9 @@
+import { withPayload } from "@payloadcms/next/withPayload";
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  // Emit a self-contained server in .next/standalone for the Docker image. Vercel ignores this.
+  output: "standalone",
   // Serve modern formats for the next/image-optimized assets.
   images: {
     formats: ["image/avif", "image/webp"],
@@ -33,4 +37,4 @@ const nextConfig = {
   },
 };
 
-export default nextConfig;
+export default withPayload(nextConfig, { devBundleServerPackages: false });

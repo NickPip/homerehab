@@ -3,13 +3,21 @@ import { landingPaths, siteLocales, type LandingPage, type SiteLocale } from "..
 const languageNames = { ka: "ქართული", ru: "Русский", en: "English" };
 const navigationLabels = { ka: "ენის არჩევა", ru: "Выбор языка", en: "Choose language" };
 
-export default function LanguageSwitcher({ locale, page }: { locale: SiteLocale; page: LandingPage }) {
+export default function LanguageSwitcher({
+  locale,
+  page,
+  hrefs,
+}: {
+  locale: SiteLocale;
+  page: LandingPage;
+  hrefs?: Partial<Record<SiteLocale, string>>;
+}) {
   return (
     <nav aria-label={navigationLabels[locale]} className="flex shrink-0 items-center">
       {siteLocales.filter((language) => language !== locale).map((language) => (
         <a
           key={language}
-          href={landingPaths[page][language]}
+          href={hrefs?.[language] ?? landingPaths[page][language]}
           hrefLang={language}
           lang={language}
           aria-label={languageNames[language]}

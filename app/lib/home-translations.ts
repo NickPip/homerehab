@@ -8,6 +8,7 @@ export interface Translations {
     specialist: string;
     coverage: string;
     faq: string;
+    blog: string;
     contact: string;
   };
   contactChannels: {
@@ -201,6 +202,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       specialist: "Specialist",
       coverage: "Areas",
       faq: "FAQ",
+      blog: "Blog",
       contact: "Contact",
     },
     hero: {
@@ -588,6 +590,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       specialist: "სპეციალისტი",
       coverage: "რაიონები",
       faq: "კითხვები",
+      blog: "ბლოგი",
       contact: "კონტაქტი",
     },
     hero: {

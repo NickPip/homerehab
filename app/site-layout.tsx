@@ -58,17 +58,17 @@ export default function SiteLayout({
   return (
     <html lang={locale} className={fontVariable}>
       <head>
-        {GA_ID && (
+        {GA_ID ? (
           <link
             rel="preconnect"
             href="https://www.googletagmanager.com"
             crossOrigin=""
           />
-        )}
+        ) : null}
       </head>
       <body className="antialiased">
         {children}
-        {GA_ID && <GoogleAnalytics gaId={GA_ID} />}
+        {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>
     </html>
   );

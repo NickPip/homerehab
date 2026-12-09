@@ -1,4 +1,9 @@
-"""Run with Python Playwright against npm run dev on port 3000.
+"""Run with Python Playwright against a production build on port 3000 (CI does this on every PR).
+
+The app needs a migrated database (DATABASE_URL, PAYLOAD_SECRET) and ALLOW_INDEXING=true at
+both build and start, because the tests check the production search markup:
+
+    npx payload migrate && ALLOW_INDEXING=true npm run build && ALLOW_INDEXING=true npm start
 
 Set CHROMIUM_EXECUTABLE to use a system Chromium, or install Playwright Chromium.
 To check analytics, start the app with NEXT_PUBLIC_GA_ID=G-TEST000001 and
@@ -344,16 +349,26 @@ def check_initial_search_markup(browser):
         sitemap = context.request.get(f"{BASE_URL}/sitemap.xml")
         assert sitemap.ok
         entries = ElementTree.fromstring(sitemap.text())
-        assert [child.text for entry in entries for child in entry] == [
+        namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        locations = [entry.findtext(f"{namespace}loc") for entry in entries]
+        static_pages = [
             CANONICAL_HOME,
             f"{CANONICAL_HOME}/gamodzaxeba",
+            f"{CANONICAL_HOME}/blog",
             f"{CANONICAL_HOME}/ru",
             f"{CANONICAL_HOME}/ru/gamodzaxeba",
+            f"{CANONICAL_HOME}/ru/blog",
             f"{CANONICAL_HOME}/en",
             f"{CANONICAL_HOME}/en/gamodzaxeba",
+            f"{CANONICAL_HOME}/en/blog",
             f"{CANONICAL_HOME}/rehabilitacia/insultis-shemdeg",
             f"{CANONICAL_HOME}/rehabilitacia/endoprotezirebis-shemdeg",
         ]
+        assert locations[: len(static_pages)] == static_pages, locations
+        # Published blog posts follow the static pages; how many depends on the database.
+        for location in locations[len(static_pages) :]:
+            assert re.match(rf"{re.escape(CANONICAL_HOME)}(/ru|/en)?/blog/[^/]+$", location), location
+        assert len(set(locations)) == len(locations)
 
 
 def main():

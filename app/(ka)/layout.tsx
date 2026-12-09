@@ -1,12 +1,5 @@
-import { Noto_Sans_Georgian } from "next/font/google";
+import { firagoGeorgian as font } from "../fonts";
 import SiteLayout, { siteMetadata, siteViewport } from "../site-layout";
-
-const font = Noto_Sans_Georgian({
-  subsets: ["georgian", "latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  display: "swap",
-  variable: "--font-georgian",
-});
 
 export const metadata = { ...siteMetadata, keywords: [
     "რეაბილიტაცია სახლში",

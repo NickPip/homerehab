@@ -13,7 +13,10 @@ A modern, responsive landing page for home-based physical rehabilitation service
 
 ## Tech Stack
 
-- **Next.js 14** - React framework with App Router
+- **Next.js 16** - React framework with App Router
+- **Payload CMS 3** - admin panel at `/admin`, blog, products and orders, stored in **PostgreSQL**
+- **Docker** - `docker compose up` runs the site and the database; see [DOCKER.md](DOCKER.md)
+- **Staging and production** on Vercel - `staging` branch → staging.homerehab.ge, `main` → www.homerehab.ge; see [DEPLOYMENT.md](DEPLOYMENT.md)
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first CSS framework
 - **Framer Motion** - Smooth animations
@@ -28,13 +31,22 @@ A modern, responsive landing page for home-based physical rehabilitation service
 
 ### Installation
 
-```bash
-# Install dependencies
-npm install
+With Docker (recommended, see [DOCKER.md](DOCKER.md)):
 
-# Run development server
+```bash
+docker compose up
+```
+
+Or directly on your machine, with only the database in Docker:
+
+```bash
+cp .env.example .env.local   # then set PAYLOAD_SECRET
+npm install
+docker compose up -d db
 npm run dev
 ```
+
+The admin panel is at http://localhost:3000/admin; the first account you create there becomes the admin.
 
 Open [http://localhost:3000](http://localhost:3000) to view the site.
 

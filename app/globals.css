@@ -12,7 +12,9 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  /* clip, not hidden: hidden turns html/body into scroll containers, which silently breaks
+     position: sticky (the header on inner pages, the blog's table of contents). */
+  overflow-x: clip;
   /* The header is fixed, so an anchor jump would otherwise land with the section heading hidden
      underneath it. Reserve the header's height plus a little breathing room. */
   scroll-padding-top: 5.5rem;
@@ -34,8 +36,8 @@ html {
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-georgian), "Noto Sans Georgian", "BPG Arial", Arial, Helvetica, sans-serif;
-  overflow-x: hidden;
+  font-family: var(--font-sans), "BPG Arial", Arial, Helvetica, sans-serif;
+  overflow-x: clip;
   width: 100%;
   position: relative;
 }
@@ -47,3 +49,36 @@ body {
 }
 
 
+
+/* Blog post body (rendered from the Payload rich-text editor). Sized for long reading:
+   18px text, ~65 characters a line, generous line height, clear heading rhythm. */
+.blog-content { @apply text-[1.0625rem] leading-[1.85] text-slate-700 sm:text-lg; }
+.blog-content > * + * { @apply mt-6; }
+.blog-content > p:first-child { @apply text-xl leading-relaxed text-slate-800; }
+.blog-content h2 {
+  @apply mt-14 scroll-mt-6 text-2xl font-bold leading-snug text-slate-900 sm:text-[1.75rem];
+}
+.blog-content h2::before {
+  content: "";
+  @apply mb-4 block h-1 w-12 rounded-full bg-[#4A9D5F];
+}
+.blog-content h3 { @apply mt-10 scroll-mt-6 text-xl font-bold text-slate-900; }
+.blog-content strong { @apply font-semibold text-slate-900; }
+.blog-content ul,
+.blog-content ol { @apply space-y-3 pl-0; }
+.blog-content ul > li { @apply relative list-none pl-8; }
+.blog-content ul > li::before {
+  content: "";
+  @apply absolute left-1.5 top-[0.7em] h-2.5 w-2.5 rounded-full bg-[#4A9D5F];
+}
+.blog-content ol { counter-reset: blog-ol; }
+.blog-content ol > li { @apply relative list-none pl-10; counter-increment: blog-ol; }
+.blog-content ol > li::before {
+  content: counter(blog-ol);
+  @apply absolute left-0 top-0.5 inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#2C6B8E]/10 text-sm font-bold text-[#2C6B8E];
+}
+.blog-content a { @apply font-semibold text-[#2C6B8E] underline decoration-[#2C6B8E]/30 underline-offset-4 hover:decoration-[#2C6B8E]; }
+.blog-content blockquote {
+  @apply rounded-2xl border-l-4 border-[#4A9D5F] bg-[#4A9D5F]/[0.07] px-6 py-5 text-lg not-italic text-slate-800;
+}
+.blog-content hr { @apply my-12 border-slate-200; }

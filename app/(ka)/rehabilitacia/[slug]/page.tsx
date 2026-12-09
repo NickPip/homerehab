@@ -9,7 +9,7 @@ import TrackedContactLink from "../../../components/TrackedContactLink";
 import { rehabilitationPages, rehabilitationPath } from "../../../lib/rehabilitation";
 import { SITE_URL } from "../../../lib/site";
 
-type PageProps = { params: { slug: string } };
+type PageProps = { params: Promise<{ slug: string }> };
 
 export const dynamicParams = false;
 
@@ -17,8 +17,9 @@ export function generateStaticParams() {
   return rehabilitationPages.map(({ slug }) => ({ slug }));
 }
 
-export function generateMetadata({ params }: PageProps): Metadata {
-  const page = rehabilitationPages.find(({ slug }) => slug === params.slug);
+export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+  const { slug: requested } = await params;
+  const page = rehabilitationPages.find(({ slug }) => slug === requested);
   if (!page) notFound();
 
   return {
@@ -28,8 +29,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   };
 }
 
-export default function RehabilitationPage({ params }: PageProps) {
-  const page = rehabilitationPages.find(({ slug }) => slug === params.slug);
+export default async function RehabilitationPage({ params }: PageProps) {
+  const { slug: requested } = await params;
+  const page = rehabilitationPages.find(({ slug }) => slug === requested);
   if (!page) notFound();
 
   const contactClass = "inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#227243] px-5 py-3 font-semibold text-white hover:bg-[#1b6038] focus-visible:ring-2 focus-visible:ring-[#227243] focus-visible:ring-offset-2";

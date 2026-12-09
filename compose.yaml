@@ -1,0 +1,78 @@
+# Docker Compose describes the containers that make up the project, so one command starts them all.
+#
+#   docker compose up                    → Postgres + dev server with hot reload on http://localhost:3000
+#                                          (admin panel: http://localhost:3000/admin)
+#   docker compose up db                 → only Postgres, if you'd rather run `npm run dev` on your Mac
+#   docker compose --profile prod up --build web-prod
+#                                        → production build on http://localhost:3001
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: homerehab
+      POSTGRES_PASSWORD: homerehab        # local development only
+      POSTGRES_DB: homerehab
+    ports:
+      - "5433:5432"                       # 5433 on your Mac, so it can't clash with another Postgres
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # the data survives `docker compose down`
+      - ./docker/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:                          # lets the app wait until the database accepts connections
+      test: ["CMD-SHELL", "pg_isready -U homerehab"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+
+  web:
+    build:
+      context: .
+      target: dev            # stop at the `dev` stage of the Dockerfile
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "3000:3000"          # <your Mac's port>:<container's port>
+    env_file:
+      - path: .env.local
+        required: false
+    environment:
+      # Inside Docker the database host is the service name `db`, not localhost.
+      # These override the values in .env.local, which are for running Next directly on your Mac.
+      DATABASE_URL: postgres://homerehab:homerehab@db:5432/homerehab
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-dev-only-secret-not-for-production}
+      # Docker Desktop doesn't always forward file-change events from macOS, so poll for changes.
+      WATCHPACK_POLLING: "true"
+    volumes:
+      # Mount your source code into the container: edit on your Mac, the container sees it instantly.
+      # Uploaded images land in ./media in the project folder (ignored by git).
+      - .:/app
+      # ...but keep the container's own node_modules and .next. Without these two lines the mount
+      # above would hide them behind your Mac's copies, which are built for a different platform.
+      - /app/node_modules
+      - /app/.next
+
+  web-prod:
+    profiles: ["prod"]       # only started when you ask for the "prod" profile
+    build:
+      context: .
+      target: runner
+      args:
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        NEXT_PUBLIC_GBP_REVIEW_URL: ${NEXT_PUBLIC_GBP_REVIEW_URL:-}
+        NEXT_PUBLIC_SAME_AS: ${NEXT_PUBLIC_SAME_AS:-}
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgres://homerehab:homerehab@db:5432/homerehab_prod
+      PAYLOAD_SECRET: ${PAYLOAD_SECRET:-local-prod-test-secret-change-me}
+    ports:
+      - "3001:3000"
+    volumes:
+      - media:/app/media
+
+# Named volumes: storage managed by Docker that outlives containers.
+volumes:
+  pgdata:
+  media:

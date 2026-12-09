@@ -3,6 +3,15 @@ import type { SiteLocale } from "./locales";
 /** Canonical origin of the production site. Used for metadata, sitemap, robots and JSON-LD. */
 export const SITE_URL = "https://www.homerehab.ge";
 
+/**
+ * Whether search engines may index this deployment. Only the live site: Vercel sets VERCEL_ENV to
+ * "production" for main, and "preview" for staging and feature branches, which must stay out of
+ * Google (they would compete with homerehab.ge as duplicate content). A production server outside
+ * Vercel (e.g. the Docker image) opts in with ALLOW_INDEXING=true.
+ */
+export const IS_INDEXABLE =
+  process.env.VERCEL_ENV === "production" || process.env.ALLOW_INDEXING === "true";
+
 /** Business phone in E.164, for tel: links and structured data. */
 export const PHONE_E164 = "+995591314222";
 

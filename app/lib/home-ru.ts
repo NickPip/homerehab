@@ -60,6 +60,7 @@ export const russianHome: Translations = {
     specialist: "Специалисты",
     coverage: "Районы",
     faq: "Вопросы",
+    blog: "Блог",
     contact: "Контакты",
   },
   contactChannels: {

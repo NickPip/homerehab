@@ -46,6 +46,12 @@ const copy = {
   },
 } satisfies Record<SiteLocale, Record<LandingPage, { title: string; description: string }> & { logoAlt: string }>;
 
+/** Blog index path, or a post's path when a slug is given: /blog/x, /ru/blog/x, /en/blog/x. */
+export function blogPath(locale: SiteLocale, slug?: string) {
+  const base = locale === "ka" ? "/blog" : `/${locale}/blog`;
+  return slug ? `${base}/${slug}` : base;
+}
+
 export function landingUrl(locale: SiteLocale, page: LandingPage) {
   const path = landingPaths[page][locale];
   return path === "/" ? SITE_URL : `${SITE_URL}${path}`;

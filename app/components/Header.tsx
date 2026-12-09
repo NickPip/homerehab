@@ -9,10 +9,17 @@ import { useReducedMotion } from "../hooks/useReducedMotion";
 import { useActiveSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
-import { landingPaths, logoAlt } from "../lib/locales";
+import { blogPath, landingPaths, logoAlt, type SiteLocale } from "../lib/locales";
 import { useRef, useState } from "react";
 
-export default function Header({ onHomePage = true }: { onHomePage?: boolean }) {
+export default function Header({
+  onHomePage = true,
+  languageLinks,
+}: {
+  onHomePage?: boolean;
+  /** Where the language switcher should send each language, e.g. the same blog post translated. */
+  languageLinks?: Partial<Record<SiteLocale, string>>;
+}) {
   const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -207,6 +214,12 @@ export default function Header({ onHomePage = true }: { onHomePage?: boolean }) 
             )}
           </a>
           <a
+            href={blogPath(siteLocale)}
+            className="relative whitespace-nowrap text-sm font-medium text-gray-700 transition-colors hover:text-[#2C6B8E]"
+          >
+            {t("nav.blog")}
+          </a>
+          <a
             href={homePath + "#contact"}
             className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
               activeSection === "contact"
@@ -241,7 +254,7 @@ export default function Header({ onHomePage = true }: { onHomePage?: boolean }) 
             ease: "easeOut",
           }}
         >
-          <LanguageSwitcher locale={siteLocale} page="home" />
+          <LanguageSwitcher locale={siteLocale} page="home" hrefs={languageLinks} />
 
           {/* Phone Number - always visible */}
           <a
@@ -348,6 +361,13 @@ export default function Header({ onHomePage = true }: { onHomePage?: boolean }) 
                 }`}
               >
                 {t("nav.faq")}
+              </a>
+              <a
+                href={blogPath(siteLocale)}
+                onClick={() => setMobileMenuOpen(false)}
+                className="block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
+              >
+                {t("nav.blog")}
               </a>
               <a
                 href={homePath + "#contact"}

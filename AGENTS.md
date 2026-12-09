@@ -89,7 +89,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-09 (second session of the day)_
+_Last updated: 2026-12-09 (third session of the day)_
 
 **State**
 - `staging` has PRs 10–13 and 15–18 merged: Payload CMS + blog, CI, callback requests saved in the
@@ -103,6 +103,12 @@ _Last updated: 2026-12-09 (second session of the day)_
 - staging.homerehab.ge is behind Vercel Authentication. Agents can check it only through Vercel
   (deployments, build logs, runtime errors), not by opening pages.
 - Runtime errors on staging, last 7 days: only the pg `sslmode` warning, fixed in PR 17.
+- Header redesign on branch `claude/gallant-heisenberg-4366eg` (not yet in `staging`): 5 menu
+  links (services, specialists, areas, FAQ, blog; the logo goes home, the call button replaces
+  "contact"), language switcher `ქარ | Рус | Eng` with the current language highlighted and not a
+  link, phone number shown in the call button from 768px, header shrinks on scroll, mobile menu
+  has a backdrop and Call / WhatsApp / Viber buttons. Header and footer moved out of `<main>` on
+  the home and visit pages. Based on NN/g and language-selector research (no flags, native names).
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
   Agents can't change branch protection: the session's GitHub proxy refuses that API path.
 

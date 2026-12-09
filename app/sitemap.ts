@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { blogPath, landingUrl, siteLocales } from "./lib/locales";
 import { listPosts, postUrl } from "./lib/blog";
-import { rehabilitationPages, rehabilitationPath } from "./lib/rehabilitation";
+import { rehabilitationPages, rehabilitationUrl } from "./lib/rehabilitation";
 import { SITE_URL } from "./lib/site";
 
 // Built on request (not at build time) because blog posts come from the database.
@@ -14,7 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       { url: landingUrl(locale, "visit") },
       { url: `${SITE_URL}${blogPath(locale)}` },
     ]),
-    ...rehabilitationPages.map(({ slug }) => ({ url: `${SITE_URL}${rehabilitationPath(slug)}` })),
+    ...siteLocales.flatMap((locale) =>
+      rehabilitationPages.map(({ slug }) => ({ url: rehabilitationUrl(slug, locale) })),
+    ),
   ];
 
   try {

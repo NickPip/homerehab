@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { rehabilitationPages, rehabilitationPath } from "../lib/rehabilitation";
+import { rehabilitationPageForCondition, rehabilitationPath } from "../lib/rehabilitation";
 import { useLanguage } from "../contexts/LanguageContext";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
@@ -42,9 +42,7 @@ export default function Conditions() {
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
           {items.map((item, index) => {
-            const page = siteLocale === "ka"
-              ? rehabilitationPages.find(({ conditionTitle }) => conditionTitle === item.title)
-              : undefined;
+            const page = rehabilitationPageForCondition(siteLocale, item.title);
 
             return (
               <m.article
@@ -57,7 +55,7 @@ export default function Conditions() {
               >
                 <h3 className="text-lg font-bold text-gray-900 mb-2 leading-snug">
                   {page ? (
-                    <Link href={rehabilitationPath(page.slug)} className="text-[#2C6B8E] underline">
+                    <Link href={rehabilitationPath(page.slug, siteLocale)} className="text-[#2C6B8E] underline">
                       {item.title}
                     </Link>
                   ) : item.title}

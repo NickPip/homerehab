@@ -20,6 +20,7 @@ export type LeadSummary = {
   message?: string | null;
   locale: string;
   page?: string | null;
+  source?: string | null;
 };
 
 export type NotifyResult = { channels: string[]; errors: string[] };
@@ -38,13 +39,13 @@ function adminUrl(id: LeadSummary["id"]) {
 }
 
 function textLines(lead: LeadSummary) {
-  const env = process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" ? ` [${process.env.VERCEL_ENV}]` : "";
   return [
-    `New callback request${env}`,
+    `New callback request${environmentTag()}`,
     `Name: ${lead.name}`,
     `Phone: ${lead.phone}`,
     lead.district ? `District: ${lead.district}` : "",
     lead.message ? `Problem: ${lead.message}` : "",
+    lead.source ? `Came from: ${lead.source}` : "",
     `Language: ${lead.locale}`,
     adminUrl(lead.id),
   ].filter(Boolean);
@@ -62,15 +63,25 @@ async function post(url: string, init: RequestInit) {
   }
 }
 
-async function sendTelegram(lead: LeadSummary) {
+/** Sends a plain-text Telegram message to the owner. Returns false when Telegram isn't configured. */
+export async function sendTelegramText(text: string) {
   const token = process.env.TELEGRAM_BOT_TOKEN;
   const chatId = process.env.TELEGRAM_CHAT_ID;
   if (!token || !chatId) return false;
   await post(`https://api.telegram.org/bot${token}/sendMessage`, {
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ chat_id: chatId, text: textLines(lead).join("\n"), disable_web_page_preview: true }),
+    body: JSON.stringify({ chat_id: chatId, text, disable_web_page_preview: true }),
   });
   return true;
+}
+
+/** " [preview]" on staging and feature previews, so test alerts are told apart from real ones. */
+export function environmentTag() {
+  return process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" ? ` [${process.env.VERCEL_ENV}]` : "";
+}
+
+function sendTelegram(lead: LeadSummary) {
+  return sendTelegramText(textLines(lead).join("\n"));
 }
 
 async function sendEmail(lead: LeadSummary) {

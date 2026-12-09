@@ -12,7 +12,7 @@ export const Leads: CollectionConfig = {
   admin: {
     useAsTitle: "name",
     group: "Patients",
-    defaultColumns: ["name", "phone", "district", "status", "createdAt"],
+    defaultColumns: ["name", "phone", "district", "source", "status", "createdAt"],
     description: "Requests from the callback form. Call the patient back, then set the status.",
   },
   access: { read: isAdmin, create: isAdmin, update: isAdmin, delete: isAdmin },
@@ -51,6 +51,15 @@ export const Leads: CollectionConfig = {
       admin: { position: "sidebar", readOnly: true, description: "Language of the page the form was sent from" },
     },
     { name: "page", type: "text", admin: { position: "sidebar", readOnly: true } },
+    {
+      name: "source",
+      type: "text",
+      admin: {
+        position: "sidebar",
+        readOnly: true,
+        description: "Where the visitor came from: Google search, Google Maps, an ad, Facebook, direct...",
+      },
+    },
     {
       name: "notification",
       type: "group",

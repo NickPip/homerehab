@@ -12,6 +12,7 @@ import LanguageSwitcher from "./LanguageSwitcher";
 import ContactChannels from "./ContactChannels";
 import { blogPath, landingPaths, logoAlt, type SiteLocale } from "../lib/locales";
 import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "./ui/button";
 
 const sectionLabels: Record<NavSection, string> = {
   services: "nav.services",
@@ -144,7 +145,7 @@ export default function Header({
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("header")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#227243] px-2.5 py-1.5 text-white shadow-sm transition-colors hover:bg-[#1b6038] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 active:bg-[#174f30] sm:gap-2 sm:px-4"
+              className={buttonClass("primary", "sm", "gap-1.5 px-2.5 py-1.5 sm:gap-2 sm:px-4")}
             >
               <Phone className="h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
               {/* The number itself from tablet width up: desktop visitors can't tap to call. */}

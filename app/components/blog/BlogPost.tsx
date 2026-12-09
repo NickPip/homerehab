@@ -25,6 +25,7 @@ import {
 import { headingsOf, readingMinutes } from "../../lib/blog-content";
 import { blogPath, landingPaths, type SiteLocale } from "../../lib/locales";
 import { PHONE_E164, SITE_URL } from "../../lib/site";
+import { buttonClass } from "../ui/button";
 
 export async function blogPostMetadata(locale: SiteLocale, slug: string): Promise<Metadata> {
   const post = await getPost(locale, slug);
@@ -266,7 +267,7 @@ export default async function BlogPost({ locale, slug }: { locale: SiteLocale; s
                 <p className="font-semibold leading-snug text-slate-900">{copy.ctaTitle}</p>
                 <a
                   href={`tel:${PHONE_E164}`}
-                  className="mt-4 inline-flex w-full items-center justify-center rounded-xl bg-[#227243] px-4 py-3 text-sm font-semibold text-white hover:bg-[#1b6038]"
+                  className={buttonClass("primary", "md", "mt-4 w-full px-4")}
                 >
                   {copy.ctaCall}
                 </a>

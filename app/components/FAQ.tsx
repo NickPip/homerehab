@@ -6,6 +6,7 @@ import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { ChevronDown, HelpCircle, Phone } from "lucide-react";
 import { PHONE_E164 } from "../lib/site";
+import { buttonClass } from "./ui/button";
 
 /**
  * Frequently asked questions, rendered as native <details> so the answers are present in the
@@ -89,7 +90,7 @@ export default function FAQ() {
           <a
             href={`tel:${PHONE_E164}`}
             onClick={() => trackCallClick("faq")}
-            className="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#1b6038] hover:shadow-lg active:bg-[#174f30] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 min-h-[48px]"
+            className={buttonClass("primary", "md", "whitespace-nowrap")}
           >
             <Phone className="w-5 h-5" aria-hidden="true" />
             <span>{t("faq.ctaButton")}</span>

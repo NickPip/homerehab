@@ -93,7 +93,8 @@ export interface Translations {
     badge: string;
     title: string;
     subtitle: string;
-    learnMore: string;
+    /** Card link to the callback form: says where it goes, unlike a bare "Learn more". */
+    requestVisit: string;
     orthopedic: {
       title: string;
       description: string;
@@ -227,7 +228,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "Rehabilitation and Physiotherapy Services at Home",
       subtitle:
         "The physiotherapy and rehabilitation programs we deliver at home in Tbilisi, matched to your diagnosis and needs",
-      learnMore: "Learn More",
+      requestVisit: "Request a home visit",
       orthopedic: {
         title: "Orthopedic Rehabilitation at Home",
         description:
@@ -619,7 +620,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "ფიზიო თერაპია და რეაბილიტაცია ბინაზე გამოძახებით",
       subtitle:
         "პროგრამები, რომლებსაც ბინაზე გამოძახებით ვატარებთ თბილისში — თქვენი დიაგნოზისა და საჭიროებების მიხედვით",
-      learnMore: "გაიგეთ მეტი",
+      requestVisit: "მოითხოვეთ ვიზიტი",
       orthopedic: {
         title: "ორთოპედიული რეაბილიტაცია სახლში",
         description:

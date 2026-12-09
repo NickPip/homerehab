@@ -15,6 +15,7 @@ import {
   ArrowRight,
   Phone,
 } from "lucide-react";
+import { buttonClass } from "./ui/button";
 
 export default function Services() {
   const { t } = useLanguage();
@@ -115,10 +116,10 @@ export default function Services() {
 
                 {/* Learn More Link */}
                 <a
-                  href="#contact"
+                  href="#callback"
                   className="inline-flex items-center gap-2 text-[#4A9D5F] font-semibold group-hover:gap-3 transition-all"
                 >
-                  <span>{t("services.learnMore")}</span>
+                  <span>{t("services.requestVisit")}</span>
                   <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
               </m.div>
@@ -145,7 +146,7 @@ export default function Services() {
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("services_cta")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 bg-[#227243] text-white rounded-xl font-semibold hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg whitespace-nowrap focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2"
+              className={buttonClass("primary", "lg", "whitespace-nowrap")}
             >
               <Phone className="w-5 h-5" aria-hidden="true" />
               <span>{t("services.cta.button")}</span>

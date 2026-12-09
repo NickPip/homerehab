@@ -85,6 +85,11 @@ migrations. Always commit the migration together with the collection change.
 - Keep PRs focused on one change; other work may be in flight on other branches.
 - Blog posts are medical content: posts marked "Written by AI" can't be published without a
   specialist set in "Reviewed by specialist" (enforced in `cms/collections/Posts.ts`).
+- **Buttons:** take classes from `buttonClass(variant, size)` in `app/components/ui/button.ts`,
+  never hand-written ones. One `primary` (green, usually "call") per screen area, `secondary`
+  (white face, border) next to it, `secondaryOnDark` on photos and dark panels. No thin-outline
+  "ghost" buttons, 16px labels, 44px+ height, labels that say where they go. Rules and sources
+  are in the file's header comment.
 - Don't remove the Next.js blocks below: `next dev` re-adds them.
 
 ## Where we left off / სად გავჩერდით
@@ -109,6 +114,10 @@ _Last updated: 2026-12-09 (third session of the day)_
   link, phone number shown in the call button from 768px, header shrinks on scroll, mobile menu
   has a backdrop and Call / WhatsApp / Viber buttons. Header and footer moved out of `<main>` on
   the home and visit pages. Based on NN/g and language-selector research (no flags, native names).
+- Same branch: one button system for the whole site (`app/components/ui/button.ts`, see
+  Conventions). The hero "free consultation" and Services card links now go to the callback form
+  (`#callback`); they pointed at the footer (`#contact`). The cards say "მოითხოვეთ ვიზიტი" /
+  "Заказать визит" / "Request a home visit" instead of "Learn more".
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
   Agents can't change branch protection: the session's GitHub proxy refuses that API path.
 

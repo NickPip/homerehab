@@ -8,11 +8,10 @@ import { russianVisit } from "../lib/callout-ru";
 import { englishVisit } from "../lib/callout-en";
 import { landingCopy, landingPaths, landingUrl, logoAlt, type SiteLocale } from "../lib/locales";
 import { PHONE_DISPLAY, SITE_URL } from "../lib/site";
+import { buttonClass, messengerIconClass } from "./ui/button";
 
 const visitCopy = { ka: georgianVisit, ru: russianVisit, en: englishVisit };
 
-const CALL_BUTTON =
-  "inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] font-semibold text-white transition-colors hover:bg-[#1b6038] active:bg-[#174f30] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2";
 /**
  * schema.org for this page only. The FAQPage node lists exactly the questions rendered below, and
  * the WebPage node points back at the business declared on the home page rather than redeclaring
@@ -88,7 +87,7 @@ export default function VisitPage({ locale }: { locale: SiteLocale }) {
             <TrackedContactLink
               channel="phone"
               location="visit_header"
-              className={`${CALL_BUTTON} min-h-[44px] px-3 py-2.5 text-sm sm:px-4`}
+              className={buttonClass("primary", "sm", "px-3 sm:px-4")}
             >
               <Phone className="h-4 w-4" aria-hidden="true" />
               <span>{content.callLabel}</span>
@@ -173,7 +172,7 @@ export default function VisitPage({ locale }: { locale: SiteLocale }) {
               <TrackedContactLink
                 channel="phone"
                 location="visit_cta"
-                className={`${CALL_BUTTON} min-h-[48px] px-6 py-3 shadow-md`}
+                className={buttonClass("primary")}
               >
                 <Phone className="h-5 w-5" aria-hidden="true" />
                 <span>{PHONE_DISPLAY}</span>
@@ -182,9 +181,9 @@ export default function VisitPage({ locale }: { locale: SiteLocale }) {
                 channel="whatsapp"
                 locale={locale}
                 location="visit_cta"
-                className="inline-flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-[#1e6f3c] px-6 py-3 font-semibold text-white shadow-md transition-colors hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#1e6f3c] focus:ring-offset-2"
+                className={buttonClass("secondary")}
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <MessageCircle className={`h-5 w-5 ${messengerIconClass.whatsapp}`} aria-hidden="true" />
                 <span>WhatsApp</span>
               </TrackedContactLink>
             </div>

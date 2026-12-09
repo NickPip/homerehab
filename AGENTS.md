@@ -110,6 +110,14 @@ _Last updated: 2026-12-09_
 - [ ] Rename the "admin" user (shown as post author and reviewer) to the real name, under
       Settings → Users.
 
+**Next session**
+- [ ] Turn on GitHub branch protection for `main`: changes only through a PR, with green CI
+      required. The owner changes this setting.
+- [ ] The owner creates a Vercel "Protection Bypass for Automation" key and enters it where agents
+      can use it, so agents can test staging themselves.
+- [ ] Fix the Playwright tests in `tests/` (sitemap, noindex and specialist photo failures) and run
+      them in CI.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

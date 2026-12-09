@@ -94,7 +94,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-09 (third session of the day)_
+_Last updated: 2026-12-09 (fourth session of the day)_
 
 **State**
 - `staging` has PRs 10–13 and 15–18 merged: Payload CMS + blog, CI, callback requests saved in the
@@ -108,7 +108,7 @@ _Last updated: 2026-12-09 (third session of the day)_
 - staging.homerehab.ge is behind Vercel Authentication. Agents can check it only through Vercel
   (deployments, build logs, runtime errors), not by opening pages.
 - Runtime errors on staging, last 7 days: only the pg `sslmode` warning, fixed in PR 17.
-- Header redesign on branch `claude/gallant-heisenberg-4366eg` (not yet in `staging`): 5 menu
+- Header redesign (from branch `claude/gallant-heisenberg-4366eg`, merged with the PR below): 5 menu
   links (services, specialists, areas, FAQ, blog; the logo goes home, the call button replaces
   "contact"), language switcher `ქარ | Рус | Eng` with the current language highlighted and not a
   link, phone number shown in the call button from 768px, header shrinks on scroll, mobile menu
@@ -118,6 +118,20 @@ _Last updated: 2026-12-09 (third session of the day)_
   Conventions). The hero "free consultation" and Services card links now go to the callback form
   (`#callback`); they pointed at the footer (`#contact`). The cards say "მოითხოვეთ ვიზიტი" /
   "Заказать визит" / "Request a home visit" instead of "Learn more".
+- Branch `feat/conditions-section` (PR into `staging` with the header work above):
+  - Conditions section (`app/components/Conditions.tsx`): diagnoses grouped (neurological, after
+    surgery or injury, spine and joints, children and teenagers) as list rows instead of cards,
+    jump links to each group on top, a row with its own page is clickable as a whole, and a
+    "Don't see your diagnosis?" block with Call / Request a visit at the end. Groups come from
+    `group` on each item in `conditions.items` (`CONDITION_GROUPS` in `home-translations.ts`).
+  - New items "children's physiotherapy" and "flat feet in children" (copy based on the two local
+    blog posts); "after a fracture or sports injury" was removed; posture/scoliosis moved to the
+    children group. No links to the blog posts yet: they aren't on production.
+  - Services section: two brand tints instead of six rainbow gradients, left-aligned header, no
+    per-card "Request a visit" link (it was the same link six times), one call / request-visit
+    band at the end.
+  - `scripts/copy-posts-to-staging.mjs`: copies local blog posts, photos and categories to
+    staging; asks for logins in the terminal, refuses production.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
   Agents can't change branch protection: the session's GitHub proxy refuses that API path.
 
@@ -129,6 +143,8 @@ _Last updated: 2026-12-09 (third session of the day)_
 
 **To-dos for the owner (only they can do these)**
 - [ ] Have the specialists read the Russian and English condition page copy once (PR 18).
+- [ ] Have the specialists read the new home-page condition copy (children's physiotherapy,
+      flat feet) in all 3 languages.
 - [ ] Test the Telegram click alert on staging (tap call / WhatsApp / Viber, check the message).
 - [ ] Right after go-live (PR 14 merged): create the production admin at
       www.homerehab.ge/admin immediately. The first account on an empty database becomes admin.

@@ -52,7 +52,7 @@ export default buildConfig({
   editor: lexicalEditor(),
 
   db: postgresAdapter({
-    pool: { connectionString: process.env.DATABASE_URL || "" },
+    pool: { connectionString: explicitSslMode(process.env.DATABASE_URL || "") },
     // In development Payload syncs the database schema automatically ("push"). In production the
     // committed migrations in cms/migrations are applied instead:
     // - on Vercel, during the build (`npm run vercel-build`), once per deployment;
@@ -92,3 +92,12 @@ export default buildConfig({
     }),
   ],
 });
+
+/**
+ * Neon's connection strings say `sslmode=require`, which node-postgres already treats as
+ * `verify-full` and warns about on every cold start. Spelling out `verify-full` keeps today's
+ * behaviour (certificate and host are verified) and silences the warning.
+ */
+function explicitSslMode(url: string) {
+  return url.replace(/([?&]sslmode=)(prefer|require|verify-ca)(?=&|$)/, "$1verify-full");
+}

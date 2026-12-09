@@ -2,6 +2,7 @@ import { getPayload } from "payload";
 import config from "@payload-config";
 import { siteLocales, type SiteLocale } from "../../lib/locales";
 import { notifyOwner } from "../../lib/lead-notify";
+import { describeVisitSource } from "../../lib/visit-source";
 
 /**
  * Receives the callback form. Saves the request in the database first, then tells the owner by
@@ -41,6 +42,7 @@ export async function POST(request: Request) {
   const district = text(body.district, 100);
   const message = text(body.message, 2000);
   const page = text(body.page, 300);
+  const source = describeVisitSource(body.source).slice(0, 120);
   const locale: SiteLocale = siteLocales.includes(body.locale as SiteLocale) ? (body.locale as SiteLocale) : "ka";
 
   if (!name) return json({ ok: false, error: "name_required" }, 422);
@@ -65,7 +67,7 @@ export async function POST(request: Request) {
   const lead = await payload.create({
     collection: "leads",
     overrideAccess: true,
-    data: { name, phone, district, message, locale, page, status: "new" },
+    data: { name, phone, district, message, locale, page, source, status: "new" },
   });
 
   const { channels, errors } = await notifyOwner({ ...lead, locale });

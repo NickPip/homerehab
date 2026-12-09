@@ -153,6 +153,10 @@ export interface Lead {
   locale?: ('ka' | 'ru' | 'en') | null;
   page?: string | null;
   /**
+   * Where the visitor came from: Google search, Google Maps, an ad, Facebook, direct...
+   */
+  source?: string | null;
+  /**
    * Whether the owner was told about this request by Telegram or email.
    */
   notification?: {
@@ -518,6 +522,7 @@ export interface LeadsSelect<T extends boolean = true> {
   notes?: T;
   locale?: T;
   page?: T;
+  source?: T;
   notification?:
     | T
     | {

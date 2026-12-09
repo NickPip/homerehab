@@ -103,6 +103,8 @@ _Last updated: 2026-12-09 (second session of the day)_
 - staging.homerehab.ge is behind Vercel Authentication. Agents can check it only through Vercel
   (deployments, build logs, runtime errors), not by opening pages.
 - Runtime errors on staging, last 7 days: only the pg `sslmode` warning, fixed in PR 17.
+- `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
+  Agents can't change branch protection: the session's GitHub proxy refuses that API path.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):
 `apt-get install -y postgresql`, start it, create database `homerehab`, put `DATABASE_URL` and
@@ -126,8 +128,6 @@ _Last updated: 2026-12-09 (second session of the day)_
       so agents can test staging pages themselves.
 
 **Next for an agent**
-- [ ] GitHub branch protection for `main` (PR only, green CI required): ask the owner for an
-      explicit OK, then it can be set with `gh api -X PUT repos/NickPip/homerehab/branches/main/protection`.
 - [ ] After PR 14 goes live: check the production deploy and runtime errors on Vercel.
 - [ ] More condition pages (hip fracture, back pain, Parkinson's…) only when the specialists
       supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3 languages.

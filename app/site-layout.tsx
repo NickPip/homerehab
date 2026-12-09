@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GA_ID } from "./lib/analytics";
-import { SITE_URL } from "./lib/site";
+import { IS_INDEXABLE, SITE_URL } from "./lib/site";
 import type { SiteLocale } from "./lib/locales";
 
 /**
@@ -26,17 +26,19 @@ export const siteMetadata: Metadata = {
   creator: "HomeRehab",
   publisher: "HomeRehab",
   category: "Health",
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-      "max-video-preview": -1,
-    },
-  },
+  robots: IS_INDEXABLE
+    ? {
+        index: true,
+        follow: true,
+        googleBot: {
+          index: true,
+          follow: true,
+          "max-image-preview": "large",
+          "max-snippet": -1,
+          "max-video-preview": -1,
+        },
+      }
+    : { index: false, follow: false },
   verification: { google: GOOGLE_SITE_VERIFICATION },
 };
 

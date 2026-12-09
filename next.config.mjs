@@ -24,6 +24,10 @@ const nextConfig = {
     ];
   },
   async headers() {
+    // Same rule as IS_INDEXABLE in app/lib/site.ts: only the live site may be indexed. The header
+    // also covers responses without HTML <meta> tags (images, API, admin) on staging and previews.
+    const indexable =
+      process.env.VERCEL_ENV === "production" || process.env.ALLOW_INDEXING === "true";
     return [
       {
         source: "/:path*",
@@ -31,6 +35,7 @@ const nextConfig = {
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
           { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          ...(indexable ? [] : [{ key: "X-Robots-Tag", value: "noindex, nofollow" }]),
         ],
       },
     ];

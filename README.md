@@ -16,6 +16,7 @@ A modern, responsive landing page for home-based physical rehabilitation service
 - **Next.js 16** - React framework with App Router
 - **Payload CMS 3** - admin panel at `/admin`, blog, products and orders, stored in **PostgreSQL**
 - **Docker** - `docker compose up` runs the site and the database; see [DOCKER.md](DOCKER.md)
+- **Staging and production** on Vercel - `staging` branch → staging.homerehab.ge, `main` → www.homerehab.ge; see [DEPLOYMENT.md](DEPLOYMENT.md)
 - **TypeScript** - Type safety
 - **Tailwind CSS** - Utility-first CSS framework
 - **Framer Motion** - Smooth animations

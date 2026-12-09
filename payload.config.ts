@@ -4,6 +4,7 @@ import { buildConfig } from "payload";
 import { postgresAdapter } from "@payloadcms/db-postgres";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import { seoPlugin } from "@payloadcms/plugin-seo";
+import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { en } from "@payloadcms/translations/languages/en";
 import { ru } from "@payloadcms/translations/languages/ru";
 import sharp from "sharp";
@@ -51,9 +52,11 @@ export default buildConfig({
 
   db: postgresAdapter({
     pool: { connectionString: process.env.DATABASE_URL || "" },
-    // In development Payload syncs the database schema automatically ("push").
-    // In production it runs the committed migrations in cms/migrations on startup instead.
-    prodMigrations: migrations,
+    // In development Payload syncs the database schema automatically ("push"). In production the
+    // committed migrations in cms/migrations are applied instead:
+    // - on Vercel, during the build (`npm run vercel-build`), once per deployment;
+    // - elsewhere (the Docker image), when the server starts.
+    prodMigrations: process.env.VERCEL ? undefined : migrations,
     migrationDir: path.resolve(dirname, "cms/migrations"),
   }),
 
@@ -62,6 +65,18 @@ export default buildConfig({
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
 
   plugins: [
+    // Uploaded images go to Vercel Blob when BLOB_READ_WRITE_TOKEN is set (staging, production),
+    // because Vercel deployments have no lasting disk. Without it they stay in ./media (local, Docker).
+    vercelBlobStorage({
+      enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
+      token: process.env.BLOB_READ_WRITE_TOKEN,
+      collections: { media: true },
+      // Same database columns whether the plugin is on or off, so one set of migrations fits all.
+      alwaysInsertFields: true,
+      // Upload straight from the browser to Blob: Vercel functions reject request bodies over 4.5 MB,
+      // which full-size phone photos often exceed.
+      clientUploads: true,
+    }),
     seoPlugin({
       collections: ["posts", "products"],
       uploadsCollection: "media",

@@ -18,6 +18,9 @@ Humans: see [README.md](README.md), [DEPLOYMENT.md](DEPLOYMENT.md) and [DOCKER.m
    store from a script. Content for production is entered in the production admin.
 6. Reply to the owner in the language they write in. Keep reports short: what was done, how it was
    verified, what is left for them.
+7. **This file is the handoff doc.** Read "Where we left off" below before starting. At the end of
+   every session, update that section (date, state, open PRs, to-dos) in the same PR as your work,
+   or in a small docs PR into `staging`.
 
 ## Stack
 
@@ -83,6 +86,37 @@ migrations. Always commit the migration together with the collection change.
 - Blog posts are medical content: posts marked "Written by AI" can't be published without a
   specialist set in "Reviewed by specialist" (enforced in `cms/collections/Posts.ts`).
 - Don't remove the Next.js blocks below: `next dev` re-adds them.
+
+## Where we left off / სად გავჩერდით
+
+_Last updated: 2026-12-09_
+
+**State**
+- `staging` has PRs 10, 11, 12, 13 and 15 merged: Payload CMS + blog, CI (lint, typecheck, build),
+  callback requests saved in the CMS ("Callback requests") with a Telegram alert, Telegram alerts
+  when visitors tap call / WhatsApp / Viber (with traffic source), and this AGENTS.md.
+- PR 14 (`staging` → `main`) is open and waits for the owner's OK. Nothing of the above is live on
+  www.homerehab.ge yet.
+- staging.homerehab.ge is behind Vercel Authentication. Automated checks need the owner's
+  "Protection Bypass for Automation" secret (owner enters it; never paste it in chat).
+- The staging admin account exists. The 3 blog posts (babies, flat feet, teens) and their 13 photos
+  were copied from local to staging and are published there (Georgian only).
+
+**To-dos**
+- [ ] Test the Telegram click alert on staging (tap call / WhatsApp / Viber, check the message).
+- [ ] Right after go-live (PR 14 merged): create the production admin at
+      www.homerehab.ge/admin immediately. The first account on an empty database becomes admin.
+- [ ] Add `?utm_source=gbp` to the website link in the Google Business Profile.
+- [ ] Rename the "admin" user (shown as post author and reviewer) to the real name, under
+      Settings → Users.
+
+**Next session**
+- [ ] Turn on GitHub branch protection for `main`: changes only through a PR, with green CI
+      required. The owner changes this setting.
+- [ ] The owner creates a Vercel "Protection Bypass for Automation" key and enters it where agents
+      can use it, so agents can test staging themselves.
+- [ ] Fix the Playwright tests in `tests/` (sitemap, noindex and specialist photo failures) and run
+      them in CI.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

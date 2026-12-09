@@ -6,11 +6,24 @@ import { trackCallClick } from "../lib/analytics";
 import { PHONE_DISPLAY, PHONE_E164 } from "../lib/site";
 import { m, AnimatePresence } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { useActiveSection } from "../hooks/useActiveSection";
+import { useActiveSection, NAV_SECTIONS, type NavSection } from "../hooks/useActiveSection";
 import Image from "next/image";
 import LanguageSwitcher from "./LanguageSwitcher";
+import ContactChannels from "./ContactChannels";
 import { blogPath, landingPaths, logoAlt, type SiteLocale } from "../lib/locales";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { buttonClass } from "./ui/button";
+
+const sectionLabels: Record<NavSection, string> = {
+  services: "nav.services",
+  specialist: "nav.specialist",
+  coverage: "nav.coverage",
+  faq: "nav.faq",
+};
+
+/** Past this many pixels the header shrinks; it grows back only near the top, so it can't flicker. */
+const SHRINK_AT = 48;
+const GROW_AT = 8;
 
 export default function Header({
   onHomePage = true,
@@ -23,367 +36,173 @@ export default function Header({
   const { t, siteLocale } = useLanguage();
   const prefersReducedMotion = useReducedMotion();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
   const visibleSection = useActiveSection();
   const activeSection = onHomePage ? visibleSection : null;
   const homePath = onHomePage ? "" : landingPaths.home[siteLocale];
 
+  useEffect(() => {
+    const update = () =>
+      setCompact((current) => (current ? window.scrollY > GROW_AT : window.scrollY > SHRINK_AT));
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+
+  const closeMenu = () => setMobileMenuOpen(false);
+
+  const links = [
+    ...NAV_SECTIONS.map((section) => ({
+      key: section,
+      href: `${homePath}#${section}`,
+      label: t(sectionLabels[section]),
+      active: activeSection === section,
+    })),
+    { key: "blog", href: blogPath(siteLocale), label: t("nav.blog"), active: false },
+  ];
+
   return (
-    <m.header
-      className={`${onHomePage ? "fixed" : "sticky"} top-0 left-0 right-0 z-50 flex max-h-[100dvh] flex-col bg-white shadow-sm`}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && mobileMenuOpen) {
-          setMobileMenuOpen(false);
-          menuButtonRef.current?.focus();
-        }
-      }}
-      initial={
-        prefersReducedMotion ? { y: 0 } : { y: -10 }
-      }
-      animate={{ y: 0 }}
-      transition={{
-        duration: prefersReducedMotion ? 0 : 0.5,
-        ease: "easeOut",
-      }}
-    >
-      <div className="mx-auto w-full max-w-7xl shrink-0 px-3 sm:px-6 py-3 sm:py-4 flex items-center justify-between lg:px-12">
-        {/* Logo/Brand - clickable to scroll to hero */}
-        <m.a
-          href={homePath + "#home"}
-          className="flex items-center z-50"
-          initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
-          animate={{ y: 0 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.5,
-            delay: prefersReducedMotion ? 0 : 0.1,
-            ease: "easeOut",
-          }}
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          <Image
-            src="/logo.png"
-            alt={logoAlt(siteLocale)}
-            width={540}
-            height={229}
-            className="h-8 sm:h-12 md:h-14 w-auto object-contain"
-            sizes="(min-width: 768px) 132px, 94px"
-          />
-        </m.a>
-
-        {/* Desktop Navigation Menu - centered */}
-        <m.nav
-          className="hidden lg:flex flex-1 items-center justify-center gap-2.5 xl:gap-7 px-3"
-          initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
-          animate={{ y: 0 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.5,
-            delay: prefersReducedMotion ? 0 : 0.15,
-            ease: "easeOut",
-          }}
-        >
-          <a
-            href={homePath + "#home"}
-            className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
-              activeSection === "home"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.home")}
-            {activeSection === "home" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={homePath + "#services"}
-            className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
-              activeSection === "services"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.services")}
-            {activeSection === "services" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={homePath + "#specialist"}
-            className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
-              activeSection === "specialist"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.specialist")}
-            {activeSection === "specialist" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={homePath + "#why-us"}
-            className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
-              activeSection === "why-us"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.whyUs")}
-            {activeSection === "why-us" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={homePath + "#coverage"}
-            className={`relative hidden whitespace-nowrap xl:inline-block text-sm font-medium transition-colors ${
-              activeSection === "coverage"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.coverage")}
-            {activeSection === "coverage" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={homePath + "#faq"}
-            className={`relative hidden whitespace-nowrap xl:inline-block text-sm font-medium transition-colors ${
-              activeSection === "faq"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.faq")}
-            {activeSection === "faq" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-          <a
-            href={blogPath(siteLocale)}
-            className="relative whitespace-nowrap text-sm font-medium text-gray-700 transition-colors hover:text-[#2C6B8E]"
-          >
-            {t("nav.blog")}
-          </a>
-          <a
-            href={homePath + "#contact"}
-            className={`relative whitespace-nowrap text-sm font-medium transition-colors ${
-              activeSection === "contact"
-                ? "text-[#2C6B8E]"
-                : "text-gray-700 hover:text-[#2C6B8E]"
-            }`}
-          >
-            {t("nav.contact")}
-            {activeSection === "contact" && (
-              <m.span
-                className="absolute bottom-0 left-0 right-0 h-0.5 bg-[#4A9D5F]"
-                layoutId="activeSection"
-                initial={false}
-                transition={{
-                  type: "spring",
-                  stiffness: 380,
-                  damping: 30,
-                }}
-              />
-            )}
-          </a>
-        </m.nav>
-
-        {/* Right side actions */}
-        <m.div
-          className="flex items-center gap-1 sm:gap-2 z-50"
-          initial={prefersReducedMotion ? { y: 0 } : { y: 12 }}
-          animate={{ y: 0 }}
-          transition={{
-            duration: prefersReducedMotion ? 0 : 0.5,
-            delay: prefersReducedMotion ? 0 : 0.2,
-            ease: "easeOut",
-          }}
-        >
-          <LanguageSwitcher locale={siteLocale} page="home" hrefs={languageLinks} />
-
-          {/* Phone Number - always visible */}
-          <a
-            href={`tel:${PHONE_E164}`}
-            onClick={() => trackCallClick("header")}
-            aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-            className="flex items-center gap-1.5 sm:gap-2 bg-[#227243] text-white px-2 sm:px-4 py-2 sm:py-2.5 rounded-lg hover:bg-[#1b6038] active:bg-[#174f30] transition-all shadow-md hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 text-sm sm:text-base"
-          >
-            <Phone className="w-4 h-4 sm:w-5 sm:h-5 flex-shrink-0" aria-hidden="true" />
-            <span className="hidden xs:inline font-medium text-xs sm:text-sm">{PHONE_DISPLAY}</span>
-            <span className="xs:hidden font-medium">{t("hero.callButton")}</span>
-          </a>
-
-          {/* Mobile Menu Button */}
-          <button
-            ref={menuButtonRef}
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 sm:p-2 text-gray-700 hover:text-[#2C6B8E] transition-colors"
-            aria-label={siteLocale === "ru" ? "Меню навигации" : "Toggle menu"}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
-        </m.div>
-      </div>
-
-      {/* Mobile Menu */}
+    <>
+      {/* Dims the page under the open mobile menu; tapping it closes the menu. */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <m.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3 }}
-            className="lg:hidden min-h-0 overflow-y-auto border-t border-gray-200 bg-white"
-          >
-            <nav className="px-4 py-6 space-y-1">
-              <a
-                href={homePath + "#home"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "home"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.home")}
-              </a>
-              <a
-                href={homePath + "#services"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "services"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.services")}
-              </a>
-              <a
-                href={homePath + "#specialist"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "specialist"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.specialist")}
-              </a>
-              <a
-                href={homePath + "#why-us"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "why-us"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.whyUs")}
-              </a>
-              <a
-                href={homePath + "#coverage"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "coverage"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.coverage")}
-              </a>
-              <a
-                href={homePath + "#faq"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "faq"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.faq")}
-              </a>
-              <a
-                href={blogPath(siteLocale)}
-                onClick={() => setMobileMenuOpen(false)}
-                className="block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-              >
-                {t("nav.blog")}
-              </a>
-              <a
-                href={homePath + "#contact"}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block py-3 px-2 rounded-lg transition-colors font-medium text-base border-b border-gray-100 ${
-                  activeSection === "contact"
-                    ? "text-[#2C6B8E] bg-[#2C6B8E]/5"
-                    : "text-gray-700 hover:text-[#2C6B8E] hover:bg-gray-50"
-                }`}
-              >
-                {t("nav.contact")}
-              </a>
-            </nav>
-          </m.div>
+            aria-hidden="true"
+            className="fixed inset-0 z-40 bg-slate-900/40 lg:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: prefersReducedMotion ? 0 : 0.2 }}
+            onClick={closeMenu}
+          />
         )}
       </AnimatePresence>
-    </m.header>
+
+      <m.header
+        className={`${onHomePage ? "fixed" : "sticky"} top-0 left-0 right-0 z-50 flex max-h-[100dvh] flex-col bg-white transition-shadow duration-300 ${
+          compact || mobileMenuOpen ? "shadow-md" : "shadow-sm"
+        }`}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && mobileMenuOpen) {
+            closeMenu();
+            menuButtonRef.current?.focus();
+          }
+        }}
+        initial={prefersReducedMotion ? { y: 0 } : { y: -10 }}
+        animate={{ y: 0 }}
+        transition={{ duration: prefersReducedMotion ? 0 : 0.5, ease: "easeOut" }}
+      >
+        <div
+          className={`mx-auto flex w-full max-w-7xl shrink-0 items-center justify-between gap-2 px-3 transition-[padding] duration-300 sm:px-6 lg:px-12 ${
+            compact ? "py-2" : "py-3 sm:py-4"
+          }`}
+        >
+          {/* Logo: also the way back to the top, so the menu needs no "Home" item */}
+          <a href={homePath + "#home"} className="z-50 flex shrink-0 items-center" onClick={closeMenu}>
+            <Image
+              src="/logo.png"
+              alt={logoAlt(siteLocale)}
+              width={540}
+              height={229}
+              priority
+              className={`w-auto object-contain transition-[height] duration-300 ${
+                compact ? "h-9 sm:h-10" : "h-10 sm:h-12 md:h-14"
+              }`}
+              sizes="(min-width: 768px) 132px, 100px"
+            />
+          </a>
+
+          {/* Desktop navigation */}
+          <nav className="hidden flex-1 items-center justify-center gap-6 px-4 lg:flex xl:gap-9">
+            {links.map((link) => (
+              <a
+                key={link.key}
+                href={link.href}
+                aria-current={link.active ? "location" : undefined}
+                className={`relative whitespace-nowrap py-1.5 text-sm font-medium transition-colors xl:text-[15px] ${
+                  link.active ? "text-[#2C6B8E]" : "text-gray-700 hover:text-[#2C6B8E]"
+                }`}
+              >
+                {link.label}
+                {link.active && (
+                  <m.span
+                    className="absolute -bottom-1 left-0 right-0 h-0.5 rounded-full bg-[#4A9D5F]"
+                    layoutId="activeSection"
+                    initial={false}
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                  />
+                )}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right side: language, call (always visible), mobile menu toggle */}
+          <div className="z-50 flex shrink-0 items-center gap-1.5 sm:gap-3">
+            <LanguageSwitcher locale={siteLocale} page="home" hrefs={languageLinks} />
+
+            <a
+              href={`tel:${PHONE_E164}`}
+              onClick={() => trackCallClick("header")}
+              aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
+              className={buttonClass("primary", "sm", "gap-1.5 px-2.5 sm:gap-2 sm:px-4")}
+            >
+              <Phone className="h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
+              {/* The number itself from tablet width up: desktop visitors can't tap to call. */}
+              <span className="hidden whitespace-nowrap text-sm font-semibold md:inline">{PHONE_DISPLAY}</span>
+              {/* Below 360px only the icon fits next to the logo, languages and menu button. */}
+              <span className="hidden text-xs font-medium min-[360px]:inline sm:text-sm md:hidden">
+                {t("hero.callButton")}
+              </span>
+            </a>
+
+            <button
+              ref={menuButtonRef}
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="p-1.5 text-gray-700 transition-colors hover:text-[#2C6B8E] sm:p-2 lg:hidden"
+              aria-label={siteLocale === "ru" ? "Меню навигации" : "Toggle menu"}
+              aria-expanded={mobileMenuOpen}
+            >
+              {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile menu */}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <m.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: prefersReducedMotion ? 0 : 0.3 }}
+              className="min-h-0 overflow-y-auto border-t border-gray-200 bg-white lg:hidden"
+            >
+              <nav className="space-y-1 px-4 pt-4">
+                {links.map((link) => (
+                  <a
+                    key={link.key}
+                    href={link.href}
+                    onClick={closeMenu}
+                    aria-current={link.active ? "location" : undefined}
+                    className={`block rounded-lg border-b border-gray-100 px-2 py-3 text-base font-medium transition-colors ${
+                      link.active
+                        ? "bg-[#2C6B8E]/5 text-[#2C6B8E]"
+                        : "text-gray-700 hover:bg-gray-50 hover:text-[#2C6B8E]"
+                    }`}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </nav>
+              <div className="px-4 pb-6 pt-5">
+                {/* The call button is already in the header above, so the menu adds the messengers. */}
+                <ContactChannels location="mobile_menu" showCall={false} />
+              </div>
+            </m.div>
+          )}
+        </AnimatePresence>
+      </m.header>
+    </>
   );
 }

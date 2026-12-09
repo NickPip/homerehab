@@ -14,6 +14,7 @@ import {
   WHATSAPP_BASE_URL,
   whatsAppUrl,
 } from "../lib/site";
+import { buttonClass } from "./ui/button";
 
 /**
  * Callback request form. Submissions go to /api/callback, which stores the request in the CMS and
@@ -228,7 +229,7 @@ export default function CallbackForm() {
               type="submit"
               disabled={status === "sending"}
               aria-busy={status === "sending"}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e6f3c] px-6 py-3 font-semibold text-white shadow-md transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#1e6f3c] focus:ring-offset-2 disabled:cursor-wait disabled:opacity-70 min-h-[48px]"
+              className={buttonClass("primary", "md")}
             >
               {status === "sending" ? (
                 <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
@@ -243,7 +244,7 @@ export default function CallbackForm() {
             <a
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("callback_form")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#1b6038] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 min-h-[48px]"
+              className={buttonClass("secondary", "md")}
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>

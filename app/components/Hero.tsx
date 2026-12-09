@@ -8,6 +8,7 @@ import { trackCallClick } from "../lib/analytics";
 import { PHONE_DISPLAY, PHONE_E164 } from "../lib/site";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
+import { buttonClass } from "./ui/button";
 
 export default function Hero() {
   const { t } = useLanguage();
@@ -110,7 +111,7 @@ export default function Hero() {
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("hero")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-[#227243] text-white px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-[#1b6038] active:bg-[#174f30] transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 focus:ring-offset-transparent font-semibold text-sm sm:text-base w-full sm:w-auto min-h-[48px]"
+              className={buttonClass("primary", "lg", "w-full sm:w-auto")}
             >
               <Phone className="w-5 h-5 sm:w-5 sm:h-5" aria-hidden="true" />
               <span>{t("hero.callButton")}</span>
@@ -118,11 +119,11 @@ export default function Hero() {
 
             {/* Secondary CTA */}
             <a
-              href="#contact"
-              className="group inline-flex items-center justify-center gap-2 sm:gap-3 bg-white/10 backdrop-blur-md text-white border-2 border-white/30 px-6 sm:px-8 py-3.5 sm:py-4 rounded-xl hover:bg-white/20 hover:border-white/50 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-[1.02] focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-transparent font-semibold text-sm sm:text-base w-full sm:w-auto min-h-[48px]"
+              href="#callback"
+              className={buttonClass("secondaryOnDark", "lg", "group w-full sm:w-auto")}
             >
               <span>{t("hero.cta")}</span>
-              <ArrowRight className="w-4 h-4 sm:w-5 sm:h-5 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
+              <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
             </a>
           </m.div>
 

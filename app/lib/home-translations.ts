@@ -1,5 +1,8 @@
 import { FAQ_ITEMS_KA } from "./faq";
 
+export const CONDITION_GROUPS = ["neuro", "surgery", "spine", "kids"] as const;
+export type ConditionGroup = (typeof CONDITION_GROUPS)[number];
+
 export interface Translations {
   nav: {
     home: string;
@@ -18,7 +21,13 @@ export interface Translations {
     badge: string;
     title: string;
     subtitle: string;
-    items: Array<{ title: string; description: string }>;
+    /** Section groups, in display order. Each item names its group. */
+    groups: Record<ConditionGroup, string>;
+    /** Link label on a card that has its own page. */
+    detailLink: string;
+    /** Closing block for visitors whose diagnosis isn't listed. */
+    notListed: { title: string; text: string };
+    items: Array<{ group: ConditionGroup; title: string; description: string }>;
   };
   methods: {
     badge: string;
@@ -93,7 +102,8 @@ export interface Translations {
     badge: string;
     title: string;
     subtitle: string;
-    learnMore: string;
+    /** Card link to the callback form: says where it goes, unlike a bare "Learn more". */
+    requestVisit: string;
     orthopedic: {
       title: string;
       description: string;
@@ -227,7 +237,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "Rehabilitation and Physiotherapy Services at Home",
       subtitle:
         "The physiotherapy and rehabilitation programs we deliver at home in Tbilisi, matched to your diagnosis and needs",
-      learnMore: "Learn More",
+      requestVisit: "Request a home visit",
       orthopedic: {
         title: "Orthopedic Rehabilitation at Home",
         description:
@@ -368,43 +378,68 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "Rehabilitation at Home by Diagnosis",
       subtitle:
         "The conditions our physiotherapists most often treat in patients' homes across Tbilisi.",
+      groups: {
+        neuro: "Neurological conditions",
+        surgery: "After surgery or injury",
+        spine: "Spine and joints",
+        kids: "Children and teenagers",
+      },
+      detailLink: "Read more",
+      notListed: {
+        title: "Don't see your diagnosis?",
+        text: "Call us or leave your number: we'll tell you whether we can help and how the visit would work.",
+      },
       items: [
         {
+          group: "neuro",
           title: "Rehabilitation after a stroke",
           description:
             "Restoring movement, muscle strength, balance and self-care skills after a stroke. Agree on when to start with the treating doctor.",
         },
         {
+          group: "surgery",
           title: "Rehabilitation after knee or hip replacement",
           description:
             "A staged program after joint replacement: safe loading of the operated limb, range of motion, walking retraining, and returning to everyday activity.",
         },
         {
+          group: "surgery",
           title: "Rehabilitation after a hip fracture",
           description:
             "For older patients we work on rebuilding walking in stages, on safe movement around the home and on preventing falls, within the limits the treating doctor sets.",
         },
         {
+          group: "spine",
           title: "Spinal disc herniation and back pain",
           description:
             "Reducing pain from a herniated disc, sciatica or chronic back pain, strengthening the deep stabilising muscles, and correcting the movement patterns that may be aggravating the symptoms.",
         },
         {
+          group: "spine",
           title: "Arthrosis and joint pain",
           description:
             "Managing arthrosis of the knee, hip and shoulder: exercises that ease pain, maintain joint mobility and make everyday activity easier.",
         },
         {
+          group: "neuro",
           title: "Parkinson's disease and neurological conditions",
           description:
             "Exercise therapy for Parkinson's disease, multiple sclerosis and other neurological conditions, focused on balance, gait and preventing falls.",
         },
         {
-          title: "Rehabilitation after a fracture or sports injury",
+          group: "kids",
+          title: "Physiotherapy for babies and children at home",
           description:
-            "Restoring function after a fracture, ligament rupture or sprain, from the immobilization period through to full return to sport.",
+            "Exercise that supports a baby's or young child's movement development: head control, rolling, sitting, crawling and first steps. Sessions are play-based and follow the paediatrician's recommendations, and we show parents how to help between visits.",
         },
         {
+          group: "kids",
+          title: "Flat feet in children",
+          description:
+            "Play-based work to strengthen the muscles of the foot and lower leg, improve balance and build a good walking habit: sensory paths, foot massage and exercises. An orthopaedist or paediatrician makes the diagnosis; we work from their recommendations.",
+        },
+        {
+          group: "kids",
           title: "Posture problems and scoliosis",
           description:
             "Corrective exercise for postural problems and scoliosis in teenagers and adults, together with the daily habits that hold the correction in place.",
@@ -619,7 +654,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "ფიზიო თერაპია და რეაბილიტაცია ბინაზე გამოძახებით",
       subtitle:
         "პროგრამები, რომლებსაც ბინაზე გამოძახებით ვატარებთ თბილისში — თქვენი დიაგნოზისა და საჭიროებების მიხედვით",
-      learnMore: "გაიგეთ მეტი",
+      requestVisit: "მოითხოვეთ ვიზიტი",
       orthopedic: {
         title: "ორთოპედიული რეაბილიტაცია სახლში",
         description:
@@ -766,43 +801,68 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       title: "რეაბილიტაცია სახლში დიაგნოზის მიხედვით",
       subtitle:
         "მდგომარეობები, რომლებზეც ჩვენი ფიზიოთერაპევტები ყველაზე ხშირად მუშაობენ თბილისში პაციენტის სახლში.",
+      groups: {
+        neuro: "ნევროლოგიური მდგომარეობები",
+        surgery: "ოპერაციისა და ტრავმის შემდეგ",
+        spine: "ხერხემალი და სახსრები",
+        kids: "ბავშვები და მოზარდები",
+      },
+      detailLink: "დეტალურად",
+      notListed: {
+        title: "თქვენი დიაგნოზი სიაში არ არის?",
+        text: "დაგვირეკეთ ან დაგვიტოვეთ ნომერი: გეტყვით, შეგვიძლია თუ არა დახმარება და როგორ იქნება ორგანიზებული ვიზიტი.",
+      },
       items: [
         {
+          group: "neuro",
           title: "ინსულტის შემდგომი რეაბილიტაცია სახლში",
           description:
             "მოძრაობის, კუნთების ძალის, წონასწორობისა და თვითმოვლის უნარების აღდგენა ინსულტის შემდეგ. მუშაობა ადრეულ პერიოდში იწყება და სახლში გრძელდება იმდენ ხანს, რამდენიც აღდგენას სჭირდება.",
         },
         {
+          group: "surgery",
           title: "მუხლისა და მენჯ-ბარძაყის სახსრის ენდოპროთეზირების შემდგომი რეაბილიტაცია",
           description:
             "სახსრის ენდოპროთეზირების შემდეგ ეტაპობრივი პროგრამა: ოპერირებული კიდურის უსაფრთხო დატვირთვა, მოძრაობის მოცულობის აღდგენა, სიარულის ხელახალი სწავლება და ყოველდღიურ აქტივობაში დაბრუნება.",
         },
         {
+          group: "surgery",
           title: "ბარძაყის ყელის მოტეხილობის შემდგომი რეაბილიტაცია",
           description:
             "ხანდაზმული პაციენტებისთვის ვმუშაობთ სიარულის ეტაპობრივ აღდგენაზე, გადაადგილების უსაფრთხოებასა და დაცემის პრევენციაზე — მკურნალი ექიმის მითითებების ფარგლებში.",
         },
         {
+          group: "spine",
           title: "ხერხემლის თიაქარი და ზურგის ტკივილი",
           description:
             "ხერხემლის თიაქრით, რადიკულიტითა და ქრონიკული ზურგის ტკივილით გამოწვეული სიმპტომების შემცირება, ღრმა სტაბილიზატორი კუნთების გაძლიერება და იმ მოძრაობითი ჩვევების კორექცია, რომლებმაც შესაძლოა სიმპტომები გაამწვავოს.",
         },
         {
+          group: "spine",
           title: "ართროზი და სახსრების ტკივილი",
           description:
             "მუხლის, მენჯ-ბარძაყისა და მხრის სახსრების ართროზის მართვა: ვარჯიშები, რომლებიც ამსუბუქებს ტკივილს, ინარჩუნებს სახსრის მოძრაობას და აადვილებს ყოველდღიურ აქტივობას.",
         },
         {
+          group: "neuro",
           title: "პარკინსონის დაავადება და ნევროლოგიური დაავადებები",
           description:
             "სამკურნალო ვარჯიშები პარკინსონის დაავადების, გაფანტული სკლეროზისა და სხვა ნევროლოგიური მდგომარეობებისას — აქცენტით წონასწორობაზე, სიარულსა და დაცემის პრევენციაზე.",
         },
         {
-          title: "მოტეხილობისა და სპორტული ტრავმის შემდგომი აღდგენა",
+          group: "kids",
+          title: "ბავშვის ფიზიოთერაპია სახლში",
           description:
-            "ფუნქციის აღდგენა მოტეხილობის, იოგის გახევის ან დაჭიმვის შემდეგ — იმობილიზაციის პერიოდიდან სპორტში სრულ დაბრუნებამდე.",
+            "ვარჯიშები ჩვილებსა და პატარა ბავშვებში მოძრაობის განვითარების მხარდასაჭერად: თავის დაჭერა, გადაბრუნება, ჯდომა, ცოცვა და პირველი ნაბიჯები. ვარჯიში თამაშის ფორმით მიმდინარეობს, პედიატრის რეკომენდაციების გათვალისწინებით, და მშობელს ვასწავლით, როგორ დაეხმაროს ბავშვს სეანსებს შორის.",
         },
         {
+          group: "kids",
+          title: "ბრტყელტერფიანობა ბავშვებში",
+          description:
+            "ტერფისა და წვივის კუნთების გაძლიერება, წონასწორობის გაუმჯობესება და სწორი სიარულის ჩვევის ჩამოყალიბება თამაშის ფორმით: სენსორული ბილიკები, ტერფის მასაჟი და ვარჯიშები. დიაგნოზს ორთოპედი ან პედიატრი სვამს, ჩვენ კი მის რეკომენდაციებზე დაყრდნობით ვმუშაობთ.",
+        },
+        {
+          group: "kids",
           title: "ტანადობის დარღვევა და სკოლიოზი",
           description:
             "მაკორექტირებელი ვარჯიშები მოზარდებსა და ზრდასრულებში ტანადობის დარღვევისა და სკოლიოზის დროს, იმ ყოველდღიურ ჩვევებთან ერთად, რომლებიც შედეგს ინარჩუნებს.",

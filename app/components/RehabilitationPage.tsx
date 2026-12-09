@@ -13,9 +13,8 @@ import {
   rehabilitationPath,
   type RehabilitationSlug,
 } from "../lib/rehabilitation";
+import { buttonClass } from "./ui/button";
 
-const contactClass =
-  "inline-flex min-h-[44px] items-center justify-center rounded-xl bg-[#227243] px-5 py-3 font-semibold text-white hover:bg-[#1b6038] focus-visible:ring-2 focus-visible:ring-[#227243] focus-visible:ring-offset-2";
 
 /** A condition page (stroke, joint replacement…) in one of the site languages. */
 export default function RehabilitationPage({ slug, locale }: { slug: RehabilitationSlug; locale: SiteLocale }) {
@@ -61,10 +60,10 @@ export default function RehabilitationPage({ slug, locale }: { slug: Rehabilitat
           <section className="mt-10 rounded-2xl border border-[#2C6B8E]/15 bg-[#2C6B8E]/5 p-5 sm:p-7">
             <h2 className="text-2xl font-bold">{labels.bookHeading}</h2>
             <div className="mt-4 flex flex-wrap gap-3">
-              <TrackedContactLink channel="phone" location={page.slug} className={contactClass}>
+              <TrackedContactLink channel="phone" location={page.slug} className={buttonClass("primary")}>
                 {labels.call}
               </TrackedContactLink>
-              <TrackedContactLink channel="whatsapp" location={page.slug} className={contactClass}>
+              <TrackedContactLink channel="whatsapp" location={page.slug} className={buttonClass("secondary")}>
                 WhatsApp
               </TrackedContactLink>
             </div>

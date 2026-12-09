@@ -22,7 +22,7 @@ posts, orders or photos.
 | | Production (`main`) | Staging (`staging` branch) | Other previews (`feat/...`) |
 | --- | --- | --- | --- |
 | Domain | www.homerehab.ge | staging.homerehab.ge | `*.vercel.app` |
-| Database | Neon branch `main` | Neon branch `staging` | Neon branch per preview (automatic) or the staging branch |
+| Database | Neon `homerehab-db`, branch `main` | its own Neon branch, copied from production (automatic) | same: one Neon branch per Git branch |
 | Images | Blob store `homerehab-production` | Blob store `homerehab-staging` | same as staging |
 | Search engines | indexed | blocked | blocked |
 
@@ -32,40 +32,36 @@ everything. See `IS_INDEXABLE` in `app/lib/site.ts`.
 
 ## One-time setup
 
-### 1. Database (Neon, Frankfurt)
+### 1. Database (Neon, Frankfurt) — done
 
-1. Vercel → your project → **Storage** → **Create Database** → **Neon**. Choose region
-   **Frankfurt (eu-central-1)**, the same region as the app (`fra1` in `vercel.json`).
-2. In the Neon console, open the project → **Branches** → **Create branch** named `staging`
-   from `main`. Copy its connection string.
-3. Optional but recommended: in the Neon integration settings on Vercel, turn on
-   **create a database branch for each preview deployment**. Feature branches then get their own
-   throwaway copy of the database, so their migrations never touch staging.
+- Vercel → **Storage** → Neon database **`homerehab-db`**, region **Frankfurt**, free plan.
+- Connected to the project for **Production** and **Preview**, with **Create database branch for
+  deployment → Preview** turned on. Every preview Git branch (`staging` included) gets its own Neon
+  branch, copied from production, and its `DATABASE_URL` points there. Production uses `main`.
 
-### 2. Image storage (Vercel Blob)
+### 2. Image storage (Vercel Blob, Frankfurt) — done
 
-Vercel → **Storage** → **Create** → **Blob**, twice: `homerehab-production` and
-`homerehab-staging`. Copy each store's `BLOB_READ_WRITE_TOKEN`.
+- **`homerehab-production`**: connected to **Production** only.
+- **`homerehab-staging`**: connected to **Preview** only.
+- Both public, both with a read-write token, so each environment gets its own
+  `BLOB_READ_WRITE_TOKEN`. Vercel suggests revoking the read-write token: **don't**, the Payload
+  storage plugin uses it.
 
 ### 3. Environment variables
 
-Vercel → project → **Settings** → **Environment Variables**.
+The database and Blob connections set their variables themselves. Add only:
 
-| Variable | Production | Preview, branch `staging` | Preview, all other branches |
-| --- | --- | --- | --- |
-| `DATABASE_URL` | Neon `main` | Neon `staging` | Neon preview branch (set by the integration) or Neon `staging` |
-| `PAYLOAD_SECRET` | its own random value | another random value | same as staging |
-| `BLOB_READ_WRITE_TOKEN` | production store | staging store | staging store |
-| `NEXT_PUBLIC_GA_ID` | your GA4 ID | leave empty | leave empty |
+| Variable | Production | Preview |
+| --- | --- | --- |
+| `PAYLOAD_SECRET` | a random value | a **different** random value |
+| `NEXT_PUBLIC_GA_ID` | your GA4 ID (optional) | leave unset |
 
-When adding a variable for **Preview**, Vercel asks which Git branch: choose `staging` for the
-staging values. Generate secrets with `openssl rand -hex 32`. Never reuse the production secret.
+Generate each secret with `openssl rand -hex 32`. Never reuse the production secret.
 
-### 4. Staging domain
+### 4. Staging domain — done
 
-1. Vercel → **Settings** → **Domains** → add `staging.homerehab.ge`.
-2. Edit it: environment **Preview**, Git branch **`staging`**.
-3. At your DNS provider, add the CNAME record Vercel shows.
+`staging.homerehab.ge` → environment **Preview**, Git branch **`staging`**. The DNS for
+homerehab.ge is managed by Vercel, so no DNS record was needed.
 
 ### 5. Keep staging private
 
@@ -94,8 +90,8 @@ Staging is for testing **code**. Write and publish blog posts in the **productio
 (`www.homerehab.ge/admin`). Drafts are invisible to visitors there, and AI-written posts can't be
 published without a specialist review.
 
-To give staging fresh real content: Neon console → branch `staging` → **Reset from parent**.
-That replaces the staging database with a copy of production. The photos are not copied: they live
+To give staging fresh real content: Neon console → the branch Neon created for `staging` (named after the Git branch) →
+**Reset from parent**. That replaces the staging database with a copy of production. The photos are not copied: they live
 in the production Blob store, which staging deliberately can't read, so on staging those posts show
 without their images. That's fine for checking code; upload a test image on staging if you need one.
 

@@ -16,3 +16,9 @@ export function trackMessageClick(channel: string, location: string) {
   if (!GA_ID) return;
   sendGAEvent("event", "message_click", { channel, location });
 }
+
+/** Reports a callback request saved through the form, as the GA4 `generate_lead` event. */
+export function trackCallbackRequest(language: string) {
+  if (!GA_ID) return;
+  sendGAEvent("event", "generate_lead", { method: "callback_form", language });
+}

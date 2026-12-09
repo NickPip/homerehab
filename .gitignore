@@ -38,3 +38,4 @@ next-env.d.ts
 
 # payload uploads (stored in a Docker volume / on the server, not in git)
 /media
+__pycache__/

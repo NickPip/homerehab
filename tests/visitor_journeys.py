@@ -22,6 +22,7 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:3000")
 CANONICAL_HOME = "https://www.homerehab.ge"
 CHECK_ANALYTICS = os.getenv("CHECK_ANALYTICS") == "1"
+REHABILITATION_SLUGS = ("insultis-shemdeg", "endoprotezirebis-shemdeg")
 # The callback API is intercepted so the journeys never write to the database or notify the owner.
 CALLBACK_API = {"fail": False, "requests": []}
 
@@ -361,14 +362,39 @@ def check_initial_search_markup(browser):
             f"{CANONICAL_HOME}/en",
             f"{CANONICAL_HOME}/en/gamodzaxeba",
             f"{CANONICAL_HOME}/en/blog",
-            f"{CANONICAL_HOME}/rehabilitacia/insultis-shemdeg",
-            f"{CANONICAL_HOME}/rehabilitacia/endoprotezirebis-shemdeg",
+            *[
+                f"{CANONICAL_HOME}{prefix}/rehabilitacia/{slug}"
+                for prefix in ("", "/ru", "/en")
+                for slug in REHABILITATION_SLUGS
+            ],
         ]
         assert locations[: len(static_pages)] == static_pages, locations
         # Published blog posts follow the static pages; how many depends on the database.
         for location in locations[len(static_pages) :]:
             assert re.match(rf"{re.escape(CANONICAL_HOME)}(/ru|/en)?/blog/[^/]+$", location), location
         assert len(set(locations)) == len(locations)
+
+
+def check_rehabilitation_pages(page):
+    """Each condition page exists in all three languages and they point at one another."""
+    for slug in REHABILITATION_SLUGS:
+        paths = {"ka": f"/rehabilitacia/{slug}", "ru": f"/ru/rehabilitacia/{slug}", "en": f"/en/rehabilitacia/{slug}"}
+        for locale, path in paths.items():
+            visit(page, path)
+            expect(page.locator("html")).to_have_attribute("lang", locale)
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", f"{CANONICAL_HOME}{path}")
+            for variant, variant_path in paths.items():
+                expect(page.locator(f'link[rel="alternate"][hreflang="{variant}"]')).to_have_attribute(
+                    "href", f"{CANONICAL_HOME}{variant_path}"
+                )
+            expect(page.locator("h1")).to_have_count(1)
+            expect(page.locator('a[href^="tel:"]').first).to_be_visible()
+
+    # The homepage Conditions section links to the condition pages in its own language.
+    for home, prefix in (("/", ""), ("/ru", "/ru"), ("/en", "/en")):
+        visit(page, home)
+        for slug in REHABILITATION_SLUGS:
+            expect(page.locator(f'#conditions a[href="{prefix}/rehabilitacia/{slug}"]')).to_have_count(1)
 
 
 def main():
@@ -378,6 +404,8 @@ def main():
             args=["--no-sandbox"],
         )
         check_initial_search_markup(browser)
+        with browser.new_context() as context:
+            check_rehabilitation_pages(context.new_page())
         for width, height in ((1440, 900), (390, 844), (320, 568)):
             with browser.new_context(
                 viewport={"width": width, "height": height},

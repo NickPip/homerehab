@@ -1,0 +1,22 @@
+# Files Docker should never send into the build. Like .gitignore, but for `docker build`.
+
+# Installed inside the image for Linux; your Mac's copy would be the wrong platform.
+node_modules
+.next
+out
+
+# Never bake local secrets or uploaded files into an image.
+.env*.local
+.env
+media
+
+.git
+.DS_Store
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts
+.vercel
+tests
+Dockerfile
+compose.yaml
+.dockerignore

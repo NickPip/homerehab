@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { PHONE_DISPLAY, PHONE_E164 } from "../lib/site";
+import { buttonClass } from "../components/ui/button";
 
 export const metadata: Metadata = {
   title: "გვერდი ვერ მოიძებნა",
@@ -28,13 +29,13 @@ export default function NotFound() {
         <div className="flex flex-col sm:flex-row gap-3 justify-center">
           <Link
             href="/"
-            className="inline-flex items-center justify-center rounded-xl bg-[#2C6B8E] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#245a78] min-h-[48px]"
+            className={buttonClass("secondary")}
           >
             მთავარ გვერდზე დაბრუნება
           </Link>
           <a
             href={`tel:${PHONE_E164}`}
-            className="inline-flex items-center justify-center rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white transition-colors hover:bg-[#1b6038] min-h-[48px]"
+            className={buttonClass("primary")}
           >
             {PHONE_DISPLAY}
           </a>

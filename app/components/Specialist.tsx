@@ -13,6 +13,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { useState } from "react";
 import { m, AnimatePresence } from "motion/react";
 import Image from "next/image";
+import { buttonClass } from "./ui/button";
 
 export default function Specialist() {
   const { t, tList } = useLanguage();
@@ -278,7 +279,7 @@ export default function Specialist() {
           {/* Previous Button */}
           <button
             onClick={handlePrevious}
-            className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-white border-2 border-[#2C6B8E] text-[#2C6B8E] hover:bg-[#2C6B8E] hover:text-white transition-all shadow-md hover:shadow-lg font-semibold text-sm sm:text-base min-h-[48px]"
+            className={buttonClass("secondary", "md", "px-4 sm:px-6")}
             aria-label={t("specialist.previous")}
           >
             <ChevronLeft className="w-5 h-5" />
@@ -304,7 +305,7 @@ export default function Specialist() {
           {/* Next Button */}
           <button
             onClick={handleNext}
-            className="flex items-center gap-1 sm:gap-2 px-4 sm:px-6 py-2.5 sm:py-3 rounded-xl bg-[#227243] text-white hover:bg-[#1b6038] transition-all shadow-md hover:shadow-lg font-semibold text-sm sm:text-base min-h-[48px]"
+            className={buttonClass("secondary", "md", "px-4 sm:px-6")}
             aria-label={t("specialist.next")}
           >
             <span className="hidden sm:inline">{t("specialist.next")}</span>

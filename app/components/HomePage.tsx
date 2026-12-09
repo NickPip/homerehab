@@ -19,10 +19,11 @@ export default function HomePage({ locale }: { locale: SiteLocale }) {
   const translations = locale === "ru" ? russianHome : homeTranslations[locale];
 
   return (
-    <main className="min-h-screen w-full overflow-x-hidden">
+    <Providers locale={locale} translations={translations}>
       <StructuredData locale={locale} faqItems={translations.faq.items} />
-      <Providers locale={locale} translations={translations}>
-        <Header />
+      {/* Header and footer stay outside <main>: it holds only this page's own content. */}
+      <Header />
+      <main className="min-h-screen w-full overflow-x-hidden">
         <Hero />
         <Services />
         <Conditions />
@@ -32,8 +33,8 @@ export default function HomePage({ locale }: { locale: SiteLocale }) {
         <Coverage />
         <FAQ />
         <CallbackForm />
-        <Footer />
-      </Providers>
-    </main>
+      </main>
+      <Footer />
+    </Providers>
   );
 }

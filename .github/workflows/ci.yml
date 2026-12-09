@@ -1,0 +1,113 @@
+# Checks every pull request before it can be merged.
+#   feature branch ──PR──▶ staging ──PR──▶ main
+# so this runs on PRs into both staging and main (see DEPLOYMENT.md).
+#
+# It never touches a database: no `payload migrate`, no DATABASE_URL. Vercel still runs the
+# migrations itself when it deploys (`npm run vercel-build`).
+name: CI
+
+on:
+  pull_request:
+    branches: [staging, main]
+  # Lets you run it by hand from the Actions tab.
+  workflow_dispatch:
+
+# A new push to the same PR cancels the run that is still going for the old commit.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+
+jobs:
+  checks:
+    name: Lint, typecheck and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          # Same major version as the Dockerfile (NODE_VERSION=22).
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        run: npm run build
+        env:
+          # Payload refuses to start without a secret. This one only exists inside the CI run;
+          # nothing is deployed from here.
+          PAYLOAD_SECRET: ci-build-only-not-a-real-secret
+
+  journeys:
+    name: Visitor journeys (Playwright)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    # A throwaway Postgres that only lives inside this run. Blog pages and the sitemap read from
+    # it; it starts empty, so no blog posts are listed.
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: homerehab
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgres://postgres:postgres@localhost:5432/homerehab
+      PAYLOAD_SECRET: ci-build-only-not-a-real-secret
+      # The tests check the production search markup (index, follow), which every non-production
+      # deployment turns off.
+      ALLOW_INDEXING: "true"
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+
+      - name: Install dependencies
+        run: |
+          npm ci
+          pip install playwright==1.65.3
+          python -m playwright install --with-deps chromium
+
+      - name: Apply migrations to the throwaway database
+        run: npx payload migrate
+
+      - name: Build
+        run: npm run build
+
+      - name: Run visitor journeys
+        run: |
+          npx next start -p 3000 > next.log 2>&1 &
+          for i in $(seq 1 60); do curl -sf -o /dev/null http://127.0.0.1:3000/ && break; sleep 1; done
+          python tests/visitor_journeys.py
+
+      - name: Server log
+        if: failure()
+        run: cat next.log

@@ -1,4 +1,9 @@
-"""Run with Python Playwright against npm run dev on port 3000.
+"""Run with Python Playwright against a production build on port 3000 (CI does this on every PR).
+
+The app needs a migrated database (DATABASE_URL, PAYLOAD_SECRET) and ALLOW_INDEXING=true at
+both build and start, because the tests check the production search markup:
+
+    npx payload migrate && ALLOW_INDEXING=true npm run build && ALLOW_INDEXING=true npm start
 
 Set CHROMIUM_EXECUTABLE to use a system Chromium, or install Playwright Chromium.
 To check analytics, start the app with NEXT_PUBLIC_GA_ID=G-TEST000001 and
@@ -17,6 +22,17 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:3000")
 CANONICAL_HOME = "https://www.homerehab.ge"
 CHECK_ANALYTICS = os.getenv("CHECK_ANALYTICS") == "1"
+REHABILITATION_SLUGS = ("insultis-shemdeg", "endoprotezirebis-shemdeg")
+# The callback API is intercepted so the journeys never write to the database or notify the owner.
+CALLBACK_API = {"fail": False, "requests": []}
+
+
+def fulfill_callback(route):
+    if CALLBACK_API["fail"]:
+        route.fulfill(status=503, json={"ok": False})
+        return
+    CALLBACK_API["requests"].append(route.request.post_data_json)
+    route.fulfill(json={"ok": True})
 
 
 def visit(page, path, status=200):
@@ -78,6 +94,7 @@ def check_callback(page):
     submit = form.get_by_role("button")
     name = form.get_by_role("textbox", name="Your name")
     phone = form.get_by_role("textbox", name="Phone number")
+    sent = len(CALLBACK_API["requests"])
     submit.click()
     expect(name).to_be_focused()
     name.fill("   ")
@@ -88,24 +105,25 @@ def check_callback(page):
         phone.fill(invalid)
         submit.click()
         expect(phone).to_be_focused()
-        assert page.evaluate("window.handoffs.length") == 0
+    assert len(CALLBACK_API["requests"]) == sent
 
+    # Saving fails: the request is offered through WhatsApp instead, already written.
+    CALLBACK_API["fail"] = True
     phone.fill("+1 (202) 555-0100")
     district = form.get_by_role("combobox")
     district.select_option(index=1)
     selected = district.input_value()
     form.locator("textarea").fill("Synthetic QA & recovery")
     submit.click()
-    handoffs = page.evaluate("window.handoffs")
-    assert len(handoffs) == 1
-    url = urlsplit(handoffs[0])
+    fallback = form.get_by_role("link", name="Open WhatsApp with my request")
+    expect(fallback).to_be_visible()
+    url = urlsplit(fallback.get_attribute("href"))
     assert url.scheme == "https" and url.netloc == "wa.me"
     draft = parse_qs(url.query)["text"][0]
     for detail in ("QA Visitor", "+1 (202) 555-0100", selected, "Synthetic QA & recovery"):
         assert detail in draft
+    assert page.evaluate("window.handoffs.length") == 0
 
-    fallback = form.get_by_role("link", name="WhatsApp did not open? Tap here.")
-    expect(fallback).to_have_attribute("href", handoffs[0])
     phone.fill("202 555 0101")
     expect(fallback).to_have_count(0)
     submit.click()
@@ -118,6 +136,17 @@ def check_callback(page):
     expect(popup.value.get_by_text("Simulated WhatsApp handoff")).to_be_visible()
     popup.value.close()
     expect(phone).to_have_value("202 555 0101")
+
+    # Saving works: the request reaches the server and the visitor sees a confirmation.
+    CALLBACK_API["fail"] = False
+    submit.click()
+    expect(form.get_by_role("status")).to_contain_text("your request has been received")
+    expect(fallback).to_have_count(0)
+    body = CALLBACK_API["requests"][-1]
+    assert body["name"] == "QA Visitor" and body["phone"] == "202 555 0101"
+    assert body["district"] == selected and body["message"] == "Synthetic QA & recovery"
+    assert body["website"] == ""
+    assert page.evaluate("window.handoffs.length") == 0
 
 
 def check_contact_contrast(controls):
@@ -213,7 +242,7 @@ def check_russian_journey(page):
     form = page.locator("#callback form")
     name = form.get_by_role("textbox", name="Ваше имя")
     phone = form.get_by_role("textbox", name="Номер телефона")
-    submit = form.get_by_role("button", name="Открыть WhatsApp")
+    submit = form.get_by_role("button", name="Заказать звонок")
     submit.click()
     assert name.evaluate("field => field.validationMessage") == "Введите ваше имя."
     name.fill("Анна")
@@ -225,9 +254,9 @@ def check_russian_journey(page):
     phone.fill("+1 202 555 0100")
     form.get_by_role("combobox", name="Район").select_option(label="Ваке")
     submit.click()
-    handoff = page.evaluate("window.handoffs").pop()
-    assert urlsplit(handoff).netloc == "wa.me"
-    assert "Район: Ваке" in parse_qs(urlsplit(handoff).query)["text"][0]
+    expect(form.get_by_role("status")).to_contain_text("Спасибо, ваша заявка получена.")
+    body = CALLBACK_API["requests"][-1]
+    assert body["district"] == "Ваке" and body["locale"] == "ru" and body["page"] == "/ru"
 
     page.locator('a[href="/ru/gamodzaxeba"]').click()
     expect(page).to_have_url(f"{BASE_URL}/ru/gamodzaxeba")
@@ -321,16 +350,51 @@ def check_initial_search_markup(browser):
         sitemap = context.request.get(f"{BASE_URL}/sitemap.xml")
         assert sitemap.ok
         entries = ElementTree.fromstring(sitemap.text())
-        assert [child.text for entry in entries for child in entry] == [
+        namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+        locations = [entry.findtext(f"{namespace}loc") for entry in entries]
+        static_pages = [
             CANONICAL_HOME,
             f"{CANONICAL_HOME}/gamodzaxeba",
+            f"{CANONICAL_HOME}/blog",
             f"{CANONICAL_HOME}/ru",
             f"{CANONICAL_HOME}/ru/gamodzaxeba",
+            f"{CANONICAL_HOME}/ru/blog",
             f"{CANONICAL_HOME}/en",
             f"{CANONICAL_HOME}/en/gamodzaxeba",
-            f"{CANONICAL_HOME}/rehabilitacia/insultis-shemdeg",
-            f"{CANONICAL_HOME}/rehabilitacia/endoprotezirebis-shemdeg",
+            f"{CANONICAL_HOME}/en/blog",
+            *[
+                f"{CANONICAL_HOME}{prefix}/rehabilitacia/{slug}"
+                for prefix in ("", "/ru", "/en")
+                for slug in REHABILITATION_SLUGS
+            ],
         ]
+        assert locations[: len(static_pages)] == static_pages, locations
+        # Published blog posts follow the static pages; how many depends on the database.
+        for location in locations[len(static_pages) :]:
+            assert re.match(rf"{re.escape(CANONICAL_HOME)}(/ru|/en)?/blog/[^/]+$", location), location
+        assert len(set(locations)) == len(locations)
+
+
+def check_rehabilitation_pages(page):
+    """Each condition page exists in all three languages and they point at one another."""
+    for slug in REHABILITATION_SLUGS:
+        paths = {"ka": f"/rehabilitacia/{slug}", "ru": f"/ru/rehabilitacia/{slug}", "en": f"/en/rehabilitacia/{slug}"}
+        for locale, path in paths.items():
+            visit(page, path)
+            expect(page.locator("html")).to_have_attribute("lang", locale)
+            expect(page.locator('link[rel="canonical"]')).to_have_attribute("href", f"{CANONICAL_HOME}{path}")
+            for variant, variant_path in paths.items():
+                expect(page.locator(f'link[rel="alternate"][hreflang="{variant}"]')).to_have_attribute(
+                    "href", f"{CANONICAL_HOME}{variant_path}"
+                )
+            expect(page.locator("h1")).to_have_count(1)
+            expect(page.locator('a[href^="tel:"]').first).to_be_visible()
+
+    # The homepage Conditions section links to the condition pages in its own language.
+    for home, prefix in (("/", ""), ("/ru", "/ru"), ("/en", "/en")):
+        visit(page, home)
+        for slug in REHABILITATION_SLUGS:
+            expect(page.locator(f'#conditions a[href="{prefix}/rehabilitacia/{slug}"]')).to_have_count(1)
 
 
 def main():
@@ -340,6 +404,8 @@ def main():
             args=["--no-sandbox"],
         )
         check_initial_search_markup(browser)
+        with browser.new_context() as context:
+            check_rehabilitation_pages(context.new_page())
         for width, height in ((1440, 900), (390, 844), (320, 568)):
             with browser.new_context(
                 viewport={"width": width, "height": height},
@@ -362,13 +428,16 @@ def main():
                         content_type="text/html", body="<p>Simulated WhatsApp handoff</p>"
                     ),
                 )
+                context.route(f"{BASE_URL}/api/callback", fulfill_callback)
                 page = context.new_page()
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on(
                     "response",
                     lambda response: errors.append(f"{response.status} {response.url}")
-                    if response.status >= 400 and "/qa-page-does-not-exist" not in response.url
+                    if response.status >= 400
+                    and "/qa-page-does-not-exist" not in response.url
+                    and "/api/callback" not in response.url
                     else None,
                 )
                 visit(page, "/")

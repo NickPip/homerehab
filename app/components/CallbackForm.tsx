@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import { useLanguage } from "../contexts/LanguageContext";
-import { trackCallClick, trackMessageClick } from "../lib/analytics";
+import { trackCallbackRequest, trackCallClick, trackMessageClick } from "../lib/analytics";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
-import { Phone, Send } from "lucide-react";
+import { getVisitSource } from "../lib/visit-source";
+import { CheckCircle2, Loader2, Phone, Send } from "lucide-react";
 import {
   PHONE_DISPLAY,
   PHONE_E164,
@@ -13,12 +14,13 @@ import {
   WHATSAPP_BASE_URL,
   whatsAppUrl,
 } from "../lib/site";
+import { buttonClass } from "./ui/button";
 
 /**
- * Callback request form. There is no backend to receive submissions, so instead of pretending to
- * send one the form composes the message and hands it to WhatsApp, where the patient presses send.
- * That keeps the conversation in the channel Georgian patients already use, and it cannot silently
- * drop a lead the way an unwired form would.
+ * Callback request form. Submissions go to /api/callback, which stores the request in the CMS and
+ * notifies the owner. If that fails (network, server or database down), the form falls back to the
+ * old behaviour and hands the composed message to WhatsApp, so a lead is never silently dropped.
+ * With JavaScript off, the form's action still opens WhatsApp.
  */
 export default function CallbackForm() {
   const { t, siteLocale } = useLanguage();
@@ -27,10 +29,11 @@ export default function CallbackForm() {
   const [phone, setPhone] = useState("");
   const [district, setDistrict] = useState("");
   const [message, setMessage] = useState("");
+  const [website, setWebsite] = useState("");
   const [composedUrl, setComposedUrl] = useState<string | null>(null);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "failed">("idle");
 
-  const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
+  const composeWhatsAppUrl = () => {
     // The message is written from the patient's side. Reusing the form's own labels made it read
     // backwards — "call us out" and "your name" are the page addressing the patient, not the
     // patient addressing the clinic.
@@ -41,10 +44,39 @@ export default function CallbackForm() {
       district && `${t("callback.messageDistrict")}: ${district}`,
       message && `${t("callback.messageProblem")}: ${message}`,
     ].filter(Boolean);
-    const url = `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(lines.join("\n"))}`;
-    trackMessageClick("whatsapp", "callback_form");
-    setComposedUrl(url);
-    window.open(url, "_blank", "noopener,noreferrer");
+    return `${WHATSAPP_BASE_URL}?text=${encodeURIComponent(lines.join("\n"))}`;
+  };
+
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (status === "sending") return;
+    setStatus("sending");
+    setComposedUrl(null);
+    try {
+      const response = await fetch("/api/callback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          phone,
+          district,
+          message,
+          website,
+          locale: siteLocale,
+          page: window.location.pathname,
+          source: getVisitSource(),
+        }),
+      });
+      const result = (await response.json().catch(() => null)) as { ok?: boolean } | null;
+      if (!response.ok || !result?.ok) throw new Error(`callback request failed: ${response.status}`);
+      trackCallbackRequest(siteLocale);
+      setStatus("sent");
+    } catch {
+      // Saving failed: offer WhatsApp with the request already written. A link the patient taps,
+      // not window.open, because browsers block pop-ups opened after an await.
+      setComposedUrl(composeWhatsAppUrl());
+      setStatus("failed");
+    }
   };
 
   const field =
@@ -75,11 +107,14 @@ export default function CallbackForm() {
 
         <m.form
           onSubmit={handleSubmit}
-          onChange={() => setComposedUrl(null)}
+          onChange={() => {
+            if (status === "failed") setStatus("idle");
+            setComposedUrl(null);
+          }}
           action={whatsAppUrl(siteLocale)}
           method="get"
           target="_blank"
-          className="rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-8 shadow-sm"
+          className="relative rounded-2xl border border-gray-200 bg-gray-50/70 p-6 sm:p-8 shadow-sm"
           initial={prefersReducedMotion ? { y: 0 } : { y: 16 }}
           whileInView={prefersReducedMotion ? {} : { y: 0 }}
           viewport={{ once: true, margin: "-40px" }}
@@ -167,13 +202,41 @@ export default function CallbackForm() {
             />
           </div>
 
+          {/* Honeypot for spam bots: hidden from people and screen readers. */}
+          <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+            <label htmlFor="callback-website">Website</label>
+            <input
+              id="callback-website"
+              type="text"
+              tabIndex={-1}
+              autoComplete="off"
+              value={website}
+              onChange={(event) => setWebsite(event.target.value)}
+            />
+          </div>
+
+          {status === "sent" ? (
+            <div role="status" className="flex items-start gap-3 rounded-xl bg-[#4A9D5F]/10 p-4 text-gray-800">
+              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-[#1e6f3c]" aria-hidden="true" />
+              <div>
+                <p className="font-semibold">{t("callback.successTitle")}</p>
+                <p className="mt-1 text-sm">{t("callback.successText")}</p>
+              </div>
+            </div>
+          ) : (
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <button
               type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#1e6f3c] px-6 py-3 font-semibold text-white shadow-md transition-all hover:brightness-95 focus:outline-none focus:ring-2 focus:ring-[#1e6f3c] focus:ring-offset-2 min-h-[48px]"
+              disabled={status === "sending"}
+              aria-busy={status === "sending"}
+              className={buttonClass("primary", "md")}
             >
-              <Send className="w-4 h-4" aria-hidden="true" />
-              <span>{t("callback.submit")}</span>
+              {status === "sending" ? (
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+              ) : (
+                <Send className="w-4 h-4" aria-hidden="true" />
+              )}
+              <span>{t(status === "sending" ? "callback.sending" : "callback.submit")}</span>
             </button>
             <span className="text-sm text-gray-500 text-center sm:text-left">
               {t("callback.or")}
@@ -181,24 +244,27 @@ export default function CallbackForm() {
             <a
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("callback_form")}
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#227243] px-6 py-3 font-semibold text-white shadow-md transition-all hover:bg-[#1b6038] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 min-h-[48px]"
+              className={buttonClass("secondary", "md")}
             >
               <Phone className="w-4 h-4" aria-hidden="true" />
               <span>{PHONE_DISPLAY}</span>
             </a>
           </div>
+          )}
           <p className="mt-4 text-xs text-gray-500">{t("callback.hint")}</p>
-          {composedUrl && (
-            <p className="mt-3 text-sm text-gray-700">
+          {status === "failed" && composedUrl && (
+            <div role="alert" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-gray-800">
+              <p>{t("callback.errorText")}</p>
               <a
                 href={composedUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-semibold text-[#2C6B8E] underline underline-offset-2"
+                onClick={() => trackMessageClick("whatsapp", "callback_form_fallback")}
+                className="mt-2 inline-block font-semibold text-[#2C6B8E] underline underline-offset-2"
               >
                 {t("callback.fallback")}
               </a>
-            </p>
+            </div>
           )}
         </m.form>
       </div>

@@ -17,6 +17,16 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:3000")
 CANONICAL_HOME = "https://www.homerehab.ge"
 CHECK_ANALYTICS = os.getenv("CHECK_ANALYTICS") == "1"
+# The callback API is intercepted so the journeys never write to the database or notify the owner.
+CALLBACK_API = {"fail": False, "requests": []}
+
+
+def fulfill_callback(route):
+    if CALLBACK_API["fail"]:
+        route.fulfill(status=503, json={"ok": False})
+        return
+    CALLBACK_API["requests"].append(route.request.post_data_json)
+    route.fulfill(json={"ok": True})
 
 
 def visit(page, path, status=200):
@@ -78,6 +88,7 @@ def check_callback(page):
     submit = form.get_by_role("button")
     name = form.get_by_role("textbox", name="Your name")
     phone = form.get_by_role("textbox", name="Phone number")
+    sent = len(CALLBACK_API["requests"])
     submit.click()
     expect(name).to_be_focused()
     name.fill("   ")
@@ -88,24 +99,25 @@ def check_callback(page):
         phone.fill(invalid)
         submit.click()
         expect(phone).to_be_focused()
-        assert page.evaluate("window.handoffs.length") == 0
+    assert len(CALLBACK_API["requests"]) == sent
 
+    # Saving fails: the request is offered through WhatsApp instead, already written.
+    CALLBACK_API["fail"] = True
     phone.fill("+1 (202) 555-0100")
     district = form.get_by_role("combobox")
     district.select_option(index=1)
     selected = district.input_value()
     form.locator("textarea").fill("Synthetic QA & recovery")
     submit.click()
-    handoffs = page.evaluate("window.handoffs")
-    assert len(handoffs) == 1
-    url = urlsplit(handoffs[0])
+    fallback = form.get_by_role("link", name="Open WhatsApp with my request")
+    expect(fallback).to_be_visible()
+    url = urlsplit(fallback.get_attribute("href"))
     assert url.scheme == "https" and url.netloc == "wa.me"
     draft = parse_qs(url.query)["text"][0]
     for detail in ("QA Visitor", "+1 (202) 555-0100", selected, "Synthetic QA & recovery"):
         assert detail in draft
+    assert page.evaluate("window.handoffs.length") == 0
 
-    fallback = form.get_by_role("link", name="WhatsApp did not open? Tap here.")
-    expect(fallback).to_have_attribute("href", handoffs[0])
     phone.fill("202 555 0101")
     expect(fallback).to_have_count(0)
     submit.click()
@@ -118,6 +130,17 @@ def check_callback(page):
     expect(popup.value.get_by_text("Simulated WhatsApp handoff")).to_be_visible()
     popup.value.close()
     expect(phone).to_have_value("202 555 0101")
+
+    # Saving works: the request reaches the server and the visitor sees a confirmation.
+    CALLBACK_API["fail"] = False
+    submit.click()
+    expect(form.get_by_role("status")).to_contain_text("your request has been received")
+    expect(fallback).to_have_count(0)
+    body = CALLBACK_API["requests"][-1]
+    assert body["name"] == "QA Visitor" and body["phone"] == "202 555 0101"
+    assert body["district"] == selected and body["message"] == "Synthetic QA & recovery"
+    assert body["website"] == ""
+    assert page.evaluate("window.handoffs.length") == 0
 
 
 def check_contact_contrast(controls):
@@ -213,7 +236,7 @@ def check_russian_journey(page):
     form = page.locator("#callback form")
     name = form.get_by_role("textbox", name="Ваше имя")
     phone = form.get_by_role("textbox", name="Номер телефона")
-    submit = form.get_by_role("button", name="Открыть WhatsApp")
+    submit = form.get_by_role("button", name="Заказать звонок")
     submit.click()
     assert name.evaluate("field => field.validationMessage") == "Введите ваше имя."
     name.fill("Анна")
@@ -225,9 +248,9 @@ def check_russian_journey(page):
     phone.fill("+1 202 555 0100")
     form.get_by_role("combobox", name="Район").select_option(label="Ваке")
     submit.click()
-    handoff = page.evaluate("window.handoffs").pop()
-    assert urlsplit(handoff).netloc == "wa.me"
-    assert "Район: Ваке" in parse_qs(urlsplit(handoff).query)["text"][0]
+    expect(form.get_by_role("status")).to_contain_text("Спасибо, ваша заявка получена.")
+    body = CALLBACK_API["requests"][-1]
+    assert body["district"] == "Ваке" and body["locale"] == "ru" and body["page"] == "/ru"
 
     page.locator('a[href="/ru/gamodzaxeba"]').click()
     expect(page).to_have_url(f"{BASE_URL}/ru/gamodzaxeba")
@@ -362,13 +385,16 @@ def main():
                         content_type="text/html", body="<p>Simulated WhatsApp handoff</p>"
                     ),
                 )
+                context.route(f"{BASE_URL}/api/callback", fulfill_callback)
                 page = context.new_page()
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on(
                     "response",
                     lambda response: errors.append(f"{response.status} {response.url}")
-                    if response.status >= 400 and "/qa-page-does-not-exist" not in response.url
+                    if response.status >= 400
+                    and "/qa-page-does-not-exist" not in response.url
+                    and "/api/callback" not in response.url
                     else None,
                 )
                 visit(page, "/")

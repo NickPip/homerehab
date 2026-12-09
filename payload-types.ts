@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    leads: Lead;
     posts: Post;
     categories: Category;
     products: Product;
@@ -80,6 +81,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    leads: LeadsSelect<false> | LeadsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     products: ProductsSelect<false> | ProductsSelect<true>;
@@ -124,6 +126,42 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * Requests from the callback form. Call the patient back, then set the status.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads".
+ */
+export interface Lead {
+  id: number;
+  status: 'new' | 'contacted' | 'booked' | 'closed' | 'spam';
+  name: string;
+  phone: string;
+  district?: string | null;
+  /**
+   * What the patient wrote
+   */
+  message?: string | null;
+  /**
+   * Your own notes after the call
+   */
+  notes?: string | null;
+  /**
+   * Language of the page the form was sent from
+   */
+  locale?: ('ka' | 'ru' | 'en') | null;
+  page?: string | null;
+  /**
+   * Whether the owner was told about this request by Telegram or email.
+   */
+  notification?: {
+    sentAt?: string | null;
+    channels?: string | null;
+    error?: string | null;
+  };
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * Medical content: every AI-written draft must be reviewed by a specialist before it can be published.
@@ -398,6 +436,10 @@ export interface PayloadLockedDocument {
   id: number;
   document?:
     | ({
+        relationTo: 'leads';
+        value: number | Lead;
+      } | null)
+    | ({
         relationTo: 'posts';
         value: number | Post;
       } | null)
@@ -462,6 +504,29 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "leads_select".
+ */
+export interface LeadsSelect<T extends boolean = true> {
+  status?: T;
+  name?: T;
+  phone?: T;
+  district?: T;
+  message?: T;
+  notes?: T;
+  locale?: T;
+  page?: T;
+  notification?:
+    | T
+    | {
+        sentAt?: T;
+        channels?: T;
+        error?: T;
+      };
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

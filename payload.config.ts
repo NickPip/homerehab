@@ -15,6 +15,7 @@ import { Categories } from "./cms/collections/Categories";
 import { Posts } from "./cms/collections/Posts";
 import { Products } from "./cms/collections/Products";
 import { Orders } from "./cms/collections/Orders";
+import { Leads } from "./cms/collections/Leads";
 import { migrations } from "./cms/migrations";
 import { SITE_URL } from "./app/lib/site";
 
@@ -47,7 +48,7 @@ export default buildConfig({
     fallback: false,
   },
 
-  collections: [Posts, Categories, Products, Orders, Media, Users],
+  collections: [Leads, Posts, Categories, Products, Orders, Media, Users],
   editor: lexicalEditor(),
 
   db: postgresAdapter({

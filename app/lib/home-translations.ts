@@ -57,6 +57,10 @@ export interface Translations {
     nameError: string;
     phoneRequired: string;
     phoneError: string;
+    sending: string;
+    successTitle: string;
+    successText: string;
+    errorText: string;
   };
   coverage: {
     badge: string;
@@ -456,7 +460,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       badge: "Request a Callback",
       title: "Arrange a Visit",
       subtitle:
-        "Fill in the form and your request opens in WhatsApp, ready to send. Or simply call us — we answer during working hours.",
+        "Leave your name and phone number and we will call you back. Or simply call us — we answer during working hours.",
       nameLabel: "Your name",
       nameError: "Enter your name.",
       phoneRequired: "Enter your phone number.",
@@ -468,9 +472,13 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       districtPlaceholder: "Choose a district",
       messageLabel: "What is the problem?",
       messagePlaceholder: "e.g. rehabilitation after a knee operation",
-      submit: "Send via WhatsApp",
+      submit: "Request a callback",
+      sending: "Sending…",
+      successTitle: "Thank you, your request has been received.",
+      successText: "We will call you back during working hours, usually the same day.",
+      errorText: "We could not send your request. Please send it via WhatsApp instead, it is already written for you:",
       hint: "We reply during working hours: Mon-Sat, 09:00-19:00.",
-      fallback: "WhatsApp did not open? Tap here.",
+      fallback: "Open WhatsApp with my request",
       messageIntro: "Hello, I would like to arrange a physiotherapist visit at home",
       messageName: "Name",
       messagePhone: "Phone",
@@ -853,7 +861,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       badge: "გამოგვიძახეთ",
       title: "ფიზიოთერაპევტის გამოძახება ბინაზე",
       subtitle:
-        "შეავსეთ ფორმა და გამოძახების მოთხოვნა WhatsApp-ში გაიხსნება, გასაგზავნად მზად. ან უბრალოდ დაგვირეკეთ — სამუშაო საათებში ყოველთვის ვპასუხობთ.",
+        "დაგვიტოვეთ სახელი და ტელეფონის ნომერი და დაგირეკავთ. ან უბრალოდ დაგვირეკეთ — სამუშაო საათებში ყოველთვის ვპასუხობთ.",
       nameLabel: "თქვენი სახელი",
       namePlaceholder: "მაგ. ნინო",
       phoneLabel: "ტელეფონის ნომერი",
@@ -862,9 +870,13 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
       districtPlaceholder: "აირჩიეთ რაიონი",
       messageLabel: "რა პრობლემაა?",
       messagePlaceholder: "მაგ. მუხლის ოპერაციის შემდგომი რეაბილიტაცია",
-      submit: "გაგზავნა WhatsApp-ით",
+      submit: "გამოძახების მოთხოვნა",
+      sending: "იგზავნება…",
+      successTitle: "გმადლობთ, თქვენი მოთხოვნა მიღებულია.",
+      successText: "დაგირეკავთ სამუშაო საათებში, როგორც წესი, იმავე დღეს.",
+      errorText: "მოთხოვნის გაგზავნა ვერ მოხერხდა. გთხოვთ, გამოგვიგზავნოთ WhatsApp-ით, შეტყობინება უკვე მზადაა:",
       hint: "ვპასუხობთ სამუშაო საათებში: ორშ-შაბ, 09:00-19:00.",
-      fallback: "WhatsApp არ გაიხსნა? დააჭირეთ აქ.",
+      fallback: "WhatsApp-ში გახსნა",
       messageIntro: "გამარჯობა, მინდა ფიზიოთერაპევტის სახლში გამოძახება",
       messageName: "სახელი",
       messagePhone: "ტელეფონი",

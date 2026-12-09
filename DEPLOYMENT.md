@@ -55,8 +55,14 @@ The database and Blob connections set their variables themselves. Add only:
 | --- | --- | --- |
 | `PAYLOAD_SECRET` | a random value | a **different** random value |
 | `NEXT_PUBLIC_GA_ID` | your GA4 ID (optional) | leave unset |
+| `TELEGRAM_BOT_TOKEN`, `TELEGRAM_CHAT_ID` | your bot and chat (optional) | a test bot or chat, or unset |
+| `RESEND_API_KEY`, `LEAD_NOTIFY_EMAIL`, `LEAD_NOTIFY_FROM` | optional, email alerts | optional |
 
 Generate each secret with `openssl rand -hex 32`. Never reuse the production secret.
+
+The Telegram and email variables only control how you are told about a new callback request.
+Requests are saved in the admin (**Patients → Callback requests**) either way, and each one shows
+whether the notification went out. See `.env.example` for how to get the values.
 
 ### 4. Staging domain — done
 

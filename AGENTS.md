@@ -89,34 +89,50 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-09_
+_Last updated: 2026-12-09 (second session of the day)_
 
 **State**
-- `staging` has PRs 10, 11, 12, 13 and 15 merged: Payload CMS + blog, CI (lint, typecheck, build),
-  callback requests saved in the CMS ("Callback requests") with a Telegram alert, Telegram alerts
-  when visitors tap call / WhatsApp / Viber (with traffic source), and this AGENTS.md.
-- PR 14 (`staging` → `main`) is open and waits for the owner's OK. Nothing of the above is live on
-  www.homerehab.ge yet.
-- staging.homerehab.ge is behind Vercel Authentication. Automated checks need the owner's
-  "Protection Bypass for Automation" secret (owner enters it; never paste it in chat).
-- The staging admin account exists. The 3 blog posts (babies, flat feet, teens) and their 13 photos
-  were copied from local to staging and are published there (Georgian only).
+- `staging` has PRs 10–13 and 15–18 merged: Payload CMS + blog, CI, callback requests saved in the
+  CMS with a Telegram alert, Telegram alerts for call / WhatsApp / Viber taps, this AGENTS.md, the
+  Playwright visitor journeys in CI (PR 17), the Postgres `sslmode=verify-full` fix (PR 17) and the
+  Russian and English condition pages `/ru|/en/rehabilitacia/*` (PR 18).
+- PR 14 (`staging` → `main`) is open and waits for the owner's OK. Nothing above is live on
+  www.homerehab.ge yet. The owner said: merge everything into `staging`, don't touch `main` yet.
+- CI on every PR into `staging`/`main`: "Lint, typecheck and build" and "Visitor journeys
+  (Playwright)" (throwaway Postgres service, `ALLOW_INDEXING=true`, 3 viewport widths).
+- staging.homerehab.ge is behind Vercel Authentication. Agents can check it only through Vercel
+  (deployments, build logs, runtime errors), not by opening pages.
+- Runtime errors on staging, last 7 days: only the pg `sslmode` warning, fixed in PR 17.
 
-**To-dos**
+**Run the visitor journeys locally** (no Docker needed in a cloud session):
+`apt-get install -y postgresql`, start it, create database `homerehab`, put `DATABASE_URL` and
+`PAYLOAD_SECRET` in `.env.local`, then `npx payload migrate`, `ALLOW_INDEXING=true npm run build`,
+`ALLOW_INDEXING=true npx next start -p 3000`, `pip install playwright==1.65.3`,
+`CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
+
+**To-dos for the owner (only they can do these)**
+- [ ] Have the specialists read the Russian and English condition page copy once (PR 18).
 - [ ] Test the Telegram click alert on staging (tap call / WhatsApp / Viber, check the message).
 - [ ] Right after go-live (PR 14 merged): create the production admin at
       www.homerehab.ge/admin immediately. The first account on an empty database becomes admin.
-- [ ] Add `?utm_source=gbp` to the website link in the Google Business Profile.
-- [ ] Rename the "admin" user (shown as post author and reviewer) to the real name, under
-      Settings → Users.
+- [ ] Rename the "admin" user (shown as post author and reviewer) to the real name.
+- [ ] Google Business Profile: confirm or create it, add `?utm_source=gbp` to its website link,
+      then set `NEXT_PUBLIC_SAME_AS` and `NEXT_PUBLIC_GBP_REVIEW_URL` in Vercel.
+- [ ] Search Console: submit `https://www.homerehab.ge/sitemap.xml` after go-live (the sitemap
+      gains the blog and the ru/en condition pages).
+- [ ] A real starting price ("ვიზიტი იწყება N ლარიდან") for the FAQ and the schema `Offer`.
+      Never invent one.
+- [ ] Create a Vercel "Protection Bypass for Automation" key and enter it where agents can use it,
+      so agents can test staging pages themselves.
 
-**Next session**
-- [ ] Turn on GitHub branch protection for `main`: changes only through a PR, with green CI
-      required. The owner changes this setting.
-- [ ] The owner creates a Vercel "Protection Bypass for Automation" key and enters it where agents
-      can use it, so agents can test staging themselves.
-- [ ] Fix the Playwright tests in `tests/` (sitemap, noindex and specialist photo failures) and run
-      them in CI.
+**Next for an agent**
+- [ ] GitHub branch protection for `main` (PR only, green CI required): ask the owner for an
+      explicit OK, then it can be set with `gh api -X PUT repos/NickPip/homerehab/branches/main/protection`.
+- [ ] After PR 14 goes live: check the production deploy and runtime errors on Vercel.
+- [ ] More condition pages (hip fracture, back pain, Parkinson's…) only when the specialists
+      supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3 languages.
+- [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in
+      a fixture or the test seeds one.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

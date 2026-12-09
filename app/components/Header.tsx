@@ -144,11 +144,17 @@ export default function Header({
               href={`tel:${PHONE_E164}`}
               onClick={() => trackCallClick("header")}
               aria-label={`${t("contactChannels.call")} ${PHONE_DISPLAY}`}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-lg bg-[#227243] px-2.5 py-2 text-white shadow-md transition-all hover:bg-[#1b6038] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 active:bg-[#174f30] sm:gap-2 sm:px-4"
+              className="flex min-h-[40px] items-center gap-1.5 rounded-xl bg-[#227243] px-2.5 py-1.5 text-white shadow-sm transition-colors hover:bg-[#1b6038] focus:outline-none focus:ring-2 focus:ring-[#227243] focus:ring-offset-2 active:bg-[#174f30] sm:gap-2 sm:px-4"
             >
               <Phone className="h-4 w-4 flex-shrink-0 sm:h-5 sm:w-5" aria-hidden="true" />
               {/* The number itself from tablet width up: desktop visitors can't tap to call. */}
-              <span className="hidden whitespace-nowrap text-sm font-semibold md:inline">{PHONE_DISPLAY}</span>
+              {/* With the hours under it, so an evening visitor knows when someone answers. */}
+              <span className="hidden flex-col leading-tight md:flex">
+                <span className="whitespace-nowrap text-sm font-semibold">{PHONE_DISPLAY}</span>
+                <span className="whitespace-nowrap text-[11px] font-medium text-white/80">
+                  {t("footer.contact.hours")}
+                </span>
+              </span>
               {/* Below 360px only the icon fits next to the logo, languages and menu button. */}
               <span className="hidden text-xs font-medium min-[360px]:inline sm:text-sm md:hidden">
                 {t("hero.callButton")}
@@ -195,7 +201,8 @@ export default function Header({
                 ))}
               </nav>
               <div className="px-4 pb-6 pt-5">
-                <ContactChannels location="mobile_menu" />
+                {/* The call button is already in the header above, so the menu adds the messengers. */}
+                <ContactChannels location="mobile_menu" showCall={false} />
               </div>
             </m.div>
           )}

@@ -14,33 +14,33 @@ const copy = {
   ka: {
     logoAlt: "HomeRehab — რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში",
     home: {
-      title: "რეაბილიტაცია და ფიზიოთერაპია სახლში თბილისში | HomeRehab",
-      description: "გაეცანით HomeRehab-ის რეაბილიტაციის სერვისებს სახლში და თბილისის დაფარვის ზონას. ვიზიტის დროსა და ღირებულებას დაჯავშნამდე შეგითანხმებთ.",
+      title: "ფიზიოთერაპია და რეაბილიტაცია ბინაზე, გამოძახებით — თბილისი | HomeRehab",
+      description: "ფიზიოთერაპევტისა და რეაბილიტოლოგის გამოძახება ბინაზე თბილისში: ინსულტის, ოპერაციისა და ტრავმის შემდეგ. უფასო კონსულტაცია, ორშ–შაბ 09:00–19:00.",
     },
     visit: {
-      title: "ფიზიოთერაპევტის გამოძახება თბილისში — პირველი ვიზიტი | HomeRehab",
+      title: "პირველი ვიზიტი ბინაზე: როგორ მიდის ფიზიოთერაპია სახლში | HomeRehab",
       description: "როგორ მიდის ფიზიოთერაპევტის ბინაზე გამოძახება თბილისში: ზარი, დროისა და რაიონის შეთანხმება, პირველი ვიზიტი, გეგმა და სეანსები. ორშ-შაბ 09:00-19:00.",
     },
   },
   ru: {
     logoAlt: "HomeRehab — физиотерапия и реабилитация на дому в Тбилиси",
     home: {
-      title: "Физиотерапия и реабилитация на дому в Тбилиси | HomeRehab",
-      description: "HomeRehab проводит физиотерапию и реабилитацию на дому в Тбилиси. Узнайте о программах и районах выезда. Стоимость и время согласуем до записи.",
+      title: "Физиотерапевт и реабилитолог на дом в Тбилиси | HomeRehab",
+      description: "Вызов физиотерапевта и реабилитолога на дом в Тбилиси: после инсульта, операции и травмы. Бесплатная консультация, пн–сб 09:00–19:00.",
     },
     visit: {
-      title: "Физиотерапевт на дом в Тбилиси — первый визит | HomeRehab",
+      title: "Первый визит физиотерапевта на дом: как всё проходит | HomeRehab",
       description: "Как вызвать физиотерапевта на дом в Тбилиси, что подготовить к первому визиту и как проходит оценка. Запись по телефону или через WhatsApp.",
     },
   },
   en: {
     logoAlt: "HomeRehab — physiotherapy and rehabilitation at home in Tbilisi",
     home: {
-      title: "Physiotherapy and Rehabilitation at Home in Tbilisi | HomeRehab",
-      description: "Book home physiotherapy and rehabilitation in Tbilisi with HomeRehab. Explore the services and districts covered, then agree on the price and time before booking.",
+      title: "Physiotherapist Home Visits in Tbilisi | HomeRehab",
+      description: "A physiotherapist or rehabilitation specialist comes to your home in Tbilisi: after a stroke, surgery or injury. Free consultation, Mon–Sat 09:00–19:00.",
     },
     visit: {
-      title: "Physiotherapist Home Visit in Tbilisi — What to Expect | HomeRehab",
+      title: "Your First Home Physiotherapy Visit: What to Expect | HomeRehab",
       description: "Find out what to prepare, what your first home physiotherapy visit in Tbilisi includes, and how to book with HomeRehab by phone or WhatsApp.",
     },
   },

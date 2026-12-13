@@ -94,46 +94,37 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-09 (fourth session of the day)_
+_Last updated: 2026-12-13_
 
 **State**
-- `staging` has PRs 10–13 and 15–18 merged: Payload CMS + blog, CI, callback requests saved in the
-  CMS with a Telegram alert, Telegram alerts for call / WhatsApp / Viber taps, this AGENTS.md, the
-  Playwright visitor journeys in CI (PR 17), the Postgres `sslmode=verify-full` fix (PR 17) and the
-  Russian and English condition pages `/ru|/en/rehabilitacia/*` (PR 18).
-- PR 14 (`staging` → `main`) is open and waits for the owner's OK. Nothing above is live on
-  www.homerehab.ge yet. The owner said: merge everything into `staging`, don't touch `main` yet.
-- CI on every PR into `staging`/`main`: "Lint, typecheck and build" and "Visitor journeys
-  (Playwright)" (throwaway Postgres service, `ALLOW_INDEXING=true`, 3 viewport widths).
-- staging.homerehab.ge is behind Vercel Authentication. Agents can check it only through Vercel
-  (deployments, build logs, runtime errors), not by opening pages.
-- Runtime errors on staging, last 7 days: only the pg `sslmode` warning, fixed in PR 17.
-- Header redesign (from branch `claude/gallant-heisenberg-4366eg`, merged with the PR below): 5 menu
-  links (services, specialists, areas, FAQ, blog; the logo goes home, the call button replaces
-  "contact"), language switcher `ქარ | Рус | Eng` with the current language highlighted and not a
-  link, phone number shown in the call button from 768px, header shrinks on scroll, mobile menu
-  has a backdrop and Call / WhatsApp / Viber buttons. Header and footer moved out of `<main>` on
-  the home and visit pages. Based on NN/g and language-selector research (no flags, native names).
-- Same branch: one button system for the whole site (`app/components/ui/button.ts`, see
-  Conventions). The hero "free consultation" and Services card links now go to the callback form
-  (`#callback`); they pointed at the footer (`#contact`). The cards say "მოითხოვეთ ვიზიტი" /
-  "Заказать визит" / "Request a home visit" instead of "Learn more".
-- Branch `feat/conditions-section` (PR into `staging` with the header work above):
-  - Conditions section (`app/components/Conditions.tsx`): diagnoses grouped (neurological, after
-    surgery or injury, spine and joints, children and teenagers) as list rows instead of cards,
-    jump links to each group on top, a row with its own page is clickable as a whole, and a
-    "Don't see your diagnosis?" block with Call / Request a visit at the end. Groups come from
-    `group` on each item in `conditions.items` (`CONDITION_GROUPS` in `home-translations.ts`).
-  - New items "children's physiotherapy" and "flat feet in children" (copy based on the two local
-    blog posts); "after a fracture or sports injury" was removed; posture/scoliosis moved to the
-    children group. No links to the blog posts yet: they aren't on production.
-  - Services section: two brand tints instead of six rainbow gradients, left-aligned header, no
-    per-card "Request a visit" link (it was the same link six times), one call / request-visit
-    band at the end.
-  - `scripts/copy-posts-to-staging.mjs`: copies local blog posts, photos and categories to
-    staging; asks for logins in the terminal, refuses production.
+- **Everything is live.** PR 14 (`staging` → `main`) was merged on 2026-12-09, so www.homerehab.ge
+  runs the Payload CMS + blog, callback form with Telegram alerts, click alerts, the header
+  redesign, the button system, the grouped Conditions section, the reworked Services section and
+  the ru/en condition pages. `staging` and `main` were identical after that merge.
+- Production checked on 2026-12-13: robots.txt allows crawling, pages say `index, follow` with
+  correct canonical and hreflang, sitemap lists 15 URLs (no blog posts yet: production has none),
+  no old URL was removed. Only runtime error: the pg `sslmode` warning (fixed in PR 17).
+- Search Console (Georgia, last 3 months, export from the owner): ~25 impressions and ~1.5 clicks
+  a day, average position ~6, growing since September. No drop after the Dec 9 release (Dec 8 was a
+  record day). Top queries: "ფიზიოთერაპია გამოძახებით" (150 impr., pos. 3.8, CTR only 3.3%),
+  "ფიზიოთერაპია ბინაზე" (94, pos. 5.3), "რეაბილიტოლოგი გამოძახებით" (64, pos. 3.7, CTR 23%).
+  "რეჰაბი" is another clinic's name, not worth targeting. `/ru` ranks ~50. Condition pages have
+  almost no impressions yet. People search for prices ("რა ღირს", "ფასი").
+- Google Analytics (GA4, same period): 189 users, 82% mobile. Sources: Google 55%, Direct 29%,
+  AI assistants 11% (highest engagement), social and referral almost none. 21 users tapped call
+  (`call_click`), 7 WhatsApp/Viber, no `generate_lead` yet. No Key events are marked in GA4, and
+  internal traffic is not filtered. Tracking code is intact on every call/message button.
+- Branch `claude/keen-hawking-6b6gxa` (PR into `staging`): new home/visit titles and descriptions
+  in all 3 languages built around "ბინაზე / გამოძახებით" (home) and "first visit, how it works"
+  (visit page, so the two don't compete), and a 308 redirect from `/insultis-shemdeg` and
+  `/endoprotezirebis-shemdeg` to `/rehabilitacia/...` (GA showed visits to the short URL).
+- Competitors seen in search: Geo-Medi, Mobilmed, GT Clinic, Caritas "შინმოვლა" (all publish
+  prices, several have one page per condition). Russian results for home physiotherapy in Tbilisi
+  are thin: an opening for `/ru`.
+- staging.homerehab.ge is behind Vercel Authentication; agents can open its pages (and production
+  pages) through the Vercel MCP `web_fetch_vercel_url` tool. Vercel Web Analytics is off. The
+  cloud session's network can't reach google.com or www.homerehab.ge directly.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
-  Agents can't change branch protection: the session's GitHub proxy refuses that API path.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):
 `apt-get install -y postgresql`, start it, create database `homerehab`, put `DATABASE_URL` and
@@ -142,26 +133,32 @@ _Last updated: 2026-12-09 (fourth session of the day)_
 `CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
 
 **To-dos for the owner (only they can do these)**
-- [ ] Have the specialists read the Russian and English condition page copy once (PR 18).
-- [ ] Have the specialists read the new home-page condition copy (children's physiotherapy,
-      flat feet) in all 3 languages.
-- [ ] Test the Telegram click alert on staging (tap call / WhatsApp / Viber, check the message).
-- [ ] Right after go-live (PR 14 merged): create the production admin at
-      www.homerehab.ge/admin immediately. The first account on an empty database becomes admin.
-- [ ] Rename the "admin" user (shown as post author and reviewer) to the real name.
-- [ ] Google Business Profile: confirm or create it, add `?utm_source=gbp` to its website link,
-      then set `NEXT_PUBLIC_SAME_AS` and `NEXT_PUBLIC_GBP_REVIEW_URL` in Vercel.
-- [ ] Search Console: submit `https://www.homerehab.ge/sitemap.xml` after go-live (the sitemap
-      gains the blog and the ru/en condition pages).
+- [ ] Have the specialists read the Russian and English condition page copy and the home-page
+      condition copy (children's physiotherapy, flat feet) in all 3 languages.
+- [ ] Create the production admin at www.homerehab.ge/admin if not done yet (the first account on
+      an empty database becomes admin), then rename the "admin" user to the real name.
+- [ ] Publish the 2 local blog posts in the production admin, with a specialist set as reviewer.
+- [ ] Google Business Profile: confirm or create it (category Physiotherapist, Tbilisi service
+      area, photos), add `?utm_source=gbp` to its website link, ask patients for reviews, then set
+      `NEXT_PUBLIC_SAME_AS` and `NEXT_PUBLIC_GBP_REVIEW_URL` in Vercel.
+- [ ] Search Console: submit `https://www.homerehab.ge/sitemap.xml` and request indexing for the
+      ru/en condition pages and `/blog`.
+- [ ] GA4: mark `call_click`, `message_click` (and `generate_lead` once it appears) as Key events;
+      define internal traffic and activate the filter.
 - [ ] A real starting price ("ვიზიტი იწყება N ლარიდან") for the FAQ and the schema `Offer`.
       Never invent one.
-- [ ] Create a Vercel "Protection Bypass for Automation" key and enter it where agents can use it,
-      so agents can test staging pages themselves.
+- [ ] List HomeRehab in Georgian medical/business directories (e.g. madloba.info, vipmed.ge) and
+      link the site from Facebook/Instagram.
+- [ ] Optional: turn on Vercel Web Analytics; create a Vercel "Protection Bypass for Automation"
+      key for agents.
 
 **Next for an agent**
-- [ ] After PR 14 goes live: check the production deploy and runtime errors on Vercel.
-- [ ] More condition pages (hip fracture, back pain, Parkinson's…) only when the specialists
-      supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3 languages.
+- [ ] ~2026-12-27 and monthly: compare a new Search Console export (Georgia) with the numbers
+      above, especially CTR for "ფიზიოთერაპია გამოძახებით" after the new titles.
+- [ ] More condition pages (hip fracture, back/neck pain, knee, Parkinson's…) only when the
+      specialists supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3
+      languages and link them from the home page.
+- [ ] Once the owner gives a price: add it to the FAQ and the schema `Offer`.
 - [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in
       a fixture or the test seeds one.
 

@@ -21,6 +21,13 @@ const nextConfig = {
         destination: "https://www.homerehab.ge/:path*",
         permanent: true,
       },
+      // Condition pages live under /rehabilitacia/. Visitors have arrived at the short form (seen in
+      // Google Analytics), so send it to the real page instead of a 404.
+      {
+        source: "/:slug(insultis-shemdeg|endoprotezirebis-shemdeg)",
+        destination: "/rehabilitacia/:slug",
+        permanent: true,
+      },
     ];
   },
   async headers() {

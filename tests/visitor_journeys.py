@@ -304,6 +304,14 @@ def check_initial_search_markup(browser):
             "/en": "Physiotherapy and Rehabilitation at Home in Tbilisi",
             "/en/gamodzaxeba": "Physiotherapist Home Visit in Tbilisi",
         }
+        # Search titles (app/lib/locales.ts) are written for the queries people type, so they
+        # differ from the on-page headings; check each in its own language.
+        search_titles = {
+            "/ru": "Физиотерапевт и реабилитолог на дом в Тбилиси",
+            "/ru/gamodzaxeba": "Первый визит физиотерапевта на дом",
+            "/en": "Physiotherapist Home Visits in Tbilisi",
+            "/en/gamodzaxeba": "Your First Home Physiotherapy Visit",
+        }
         titles = set()
         descriptions = set()
         for paths in page_sets:
@@ -321,7 +329,7 @@ def check_initial_search_markup(browser):
 
                 if path in headings:
                     expect(page.locator("h1")).to_contain_text(headings[path])
-                    assert headings[path] in page.title()
+                    assert search_titles[path] in page.title()
                     assert not re.search("[ა-ჰ]", page.locator("main").inner_text())
                 for variant, destination in paths.items():
                     switch = page.locator(f'header a[hreflang="{variant}"]')

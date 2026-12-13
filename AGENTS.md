@@ -120,7 +120,9 @@ _Last updated: 2026-12-13_
   from `/insultis-shemdeg` and `/endoprotezirebis-shemdeg` to `/rehabilitacia/...` (GA showed
   visits to the short URL). Checked on production: new titles render, redirect works, `index,
   follow`, no runtime errors. Baseline to beat: CTR 3.3% for "ფიზიოთერაპია გამოძახებით".
-  `staging` and `main` are identical again.
+- Price: the owner says a visit costs ~80 GEL on average and varies. PR 24 (in `staging`, not on
+  `main` yet) adds it to the price FAQ in ka/ru/en and as `priceRange` on the `MedicalBusiness`
+  schema. Don't turn it into a "from N" price without the owner.
 - Competitors seen in search: Geo-Medi, Mobilmed, GT Clinic, Caritas "შინმოვლა" (all publish
   prices, several have one page per condition). Russian results for home physiotherapy in Tbilisi
   are thin: an opening for `/ru`.
@@ -148,8 +150,6 @@ _Last updated: 2026-12-13_
       ru/en condition pages and `/blog`.
 - [ ] GA4: mark `call_click`, `message_click` (and `generate_lead` once it appears) as Key events;
       define internal traffic and activate the filter.
-- [ ] A real starting price ("ვიზიტი იწყება N ლარიდან") for the FAQ and the schema `Offer`.
-      Never invent one.
 - [ ] List HomeRehab in Georgian medical/business directories (e.g. madloba.info, vipmed.ge) and
       link the site from Facebook/Instagram.
 - [ ] Optional: turn on Vercel Web Analytics; create a Vercel "Protection Bypass for Automation"
@@ -161,7 +161,6 @@ _Last updated: 2026-12-13_
 - [ ] More condition pages (hip fracture, back/neck pain, knee, Parkinson's…) only when the
       specialists supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3
       languages and link them from the home page.
-- [ ] Once the owner gives a price: add it to the FAQ and the schema `Offer`.
 - [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in
       a fixture or the test seeds one.
 

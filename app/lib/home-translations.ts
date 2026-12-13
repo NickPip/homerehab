@@ -571,7 +571,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         {
           question: "How much does rehabilitation at home cost in Tbilisi?",
           answer:
-            "The price of a visit depends on the program and the district. We agree the exact cost with you during the free consultation, before the first visit is booked. There are no hidden charges: what we quote is what you pay.",
+            "A visit costs around 80 GEL on average. The price depends on the program and the district. We agree the exact cost with you during the free consultation, before the first visit is booked. There are no hidden charges: what we quote is what you pay.",
         },
         {
           question: "How do I call out a physiotherapist to my home in Tbilisi?",

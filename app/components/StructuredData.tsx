@@ -113,6 +113,9 @@ export function StructuredData({
           "ლიცენზირებული ფიზიოთერაპევტების გუნდი, რომელიც ბინაზე გამოძახებით ატარებს სარეაბილიტაციო კურსს თბილისსა და მიმდებარე რაიონებში.",
         url: SITE_URL,
         telephone: PHONE_E164,
+        // Owner-supplied average (2026-12-13); the exact price is agreed per patient.
+        priceRange: "~80 GEL per visit",
+        currenciesAccepted: "GEL",
         image: `${SITE_URL}/cover.jpg`,
         logo: `${SITE_URL}/logo.png`,
         address: {

@@ -94,7 +94,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-13_
+_Last updated: 2026-12-24_
 
 **State**
 - **Everything is live.** PR 14 (`staging` → `main`) was merged on 2026-12-09, so www.homerehab.ge
@@ -129,6 +129,10 @@ _Last updated: 2026-12-13_
 - staging.homerehab.ge is behind Vercel Authentication; agents can open its pages (and production
   pages) through the Vercel MCP `web_fetch_vercel_url` tool. Vercel Web Analytics is off. The
   cloud session's network can't reach google.com or www.homerehab.ge directly.
+- Holiday snowfall (`app/components/Snowfall.tsx`, mounted in `app/site-layout.tsx`, so not on
+  `/admin`): shows Dec 15 to Jan 14 on the visitor's date, off for reduced motion, starts after
+  idle, canvas with `pointer-events: none`. Added 2026-12-24 on `claude/christmas-snow`; it turns
+  itself off after Jan 14, so nothing needs removing.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):

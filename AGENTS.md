@@ -159,6 +159,15 @@ _Last updated: 2026-12-25_
   the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
   read it. The 4 pages added on `claude/diagnosis-pages-2` went live on 2026-12-25 (PR 32 into
   `staging`, PR 33 `staging` → `main`, owner's OK); production sitemap lists all 21 condition URLs.
+  Ten more on `claude/diagnosis-pages-3` (2026-12-25, on `staging`, not on production yet):
+  arthrosis (`artrozi`), babies and children (`bavshvis-fizioterapia`), multiple sclerosis
+  (`gapantuli-sklerozi`), arm or leg fracture (`motekhilobis-shemdeg`), cruciate ligament and
+  meniscus (`jvaredini-iogi`), shoulder pain (`mkhris-tkivili`), neck pain (`kisris-tkivili`),
+  breathing rehab (`suntkviti-reabilitatsia`), older people and falls (`khandazmulebi`) and
+  bedridden patients (`tsoliti-patsienti`). Picked from the site's own Services and Conditions
+  (orthopedic, post-injury, neurological, respiratory, seniors). The homepage Conditions section
+  got a fifth group, `older` ("Older people and after illness"), for the last three.
+  Not made on purpose: cerebral palsy and spinal cord injury (the site claims neither).
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
@@ -194,8 +203,8 @@ _Last updated: 2026-12-25_
 **Next for an agent**
 - [ ] ~2026-12-27 and monthly: compare a new Search Console export (Georgia) with the numbers
       above, especially CTR for "ფიზიოთერაპია გამოძახებით" after the new titles.
-- [ ] More condition pages (arthrosis, children's physiotherapy…) only when the owner asks or the
-      specialists supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3
+- [ ] More condition pages only when the owner asks or the specialists supply reviewed copy
+      (17 exist as of 2026-12-25). The structure is in `app/lib/rehabilitation.ts`; add all 3
       languages and link them from the home page.
 - [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in
       a fixture or the test seeds one.

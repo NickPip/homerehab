@@ -150,8 +150,8 @@ _Last updated: 2026-12-25_
   (when to see a doctor or call 112), three FAQs (also as FAQPage JSON-LD), and links to the other
   condition pages. Added on `claude/diagnosis-pages` to bring in diagnosis searches. Copy follows
   the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
-  read it before it goes live. The 4 pages added on `claude/diagnosis-pages-2` are on staging only
-  until the owner says to put them live.
+  read it. The 4 pages added on `claude/diagnosis-pages-2` went live on 2026-12-25 (PR 32 into
+  `staging`, PR 33 `staging` → `main`, owner's OK); production sitemap lists all 21 condition URLs.
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.

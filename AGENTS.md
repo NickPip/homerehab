@@ -140,12 +140,18 @@ _Last updated: 2026-12-25_
   2026-12-25; Top.ge moderates new sites for up to a week). Added on `claude/top-ge-counter`. TOP.GE rules: the
   badge must stay visible and unchanged, one per page, no iframes, only on the registered site.
 - Condition pages (`app/lib/rehabilitation.ts`, rendered by `app/components/RehabilitationPage.tsx`):
-  stroke, knee/hip replacement and, since 2026-12-25, flat feet in children (`/rehabilitacia/brtqelterpianoba`).
+  stroke, knee/hip replacement and, since 2026-12-25, flat feet in children (`/rehabilitacia/brtqelterpianoba`),
+  hip fracture (`bardzaqis-qelis-motekhiloba`), back pain and disc herniation (`zurgis-tkivili`),
+  Parkinson's and neurological conditions (`parkinsonis-daavadeba`) and scoliosis/posture (`skoliozi`).
+  Hip fracture has its own page, separate from joint replacement, because the homepage lists it as
+  its own condition and the patient and plan differ (sudden fall, fall prevention); its FAQ explains
+  the overlap.
   Each has an explanation of the condition, what home rehab works on, why at home, a caution box
   (when to see a doctor or call 112), three FAQs (also as FAQPage JSON-LD), and links to the other
   condition pages. Added on `claude/diagnosis-pages` to bring in diagnosis searches. Copy follows
   the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
-  read it before it goes live. Next candidates: Parkinson's, hip fracture, back pain, scoliosis.
+  read it before it goes live. The 4 pages added on `claude/diagnosis-pages-2` are on staging only
+  until the owner says to put them live.
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
@@ -177,7 +183,7 @@ _Last updated: 2026-12-25_
 **Next for an agent**
 - [ ] ~2026-12-27 and monthly: compare a new Search Console export (Georgia) with the numbers
       above, especially CTR for "ფიზიოთერაპია გამოძახებით" after the new titles.
-- [ ] More condition pages (hip fracture, back/neck pain, knee, Parkinson's…) only when the
+- [ ] More condition pages (arthrosis, children's physiotherapy…) only when the owner asks or the
       specialists supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3
       languages and link them from the home page.
 - [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in

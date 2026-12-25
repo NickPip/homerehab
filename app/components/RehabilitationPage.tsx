@@ -69,7 +69,7 @@ function RehabilitationStructuredData({ slug, locale }: { slug: RehabilitationSl
   );
 }
 
-/** A condition page (stroke, joint replacement, flat feet…) in one of the site languages. */
+/** A condition page (stroke, joint replacement, back pain…) in one of the site languages. */
 export default function RehabilitationPage({ slug, locale }: { slug: RehabilitationSlug; locale: SiteLocale }) {
   const page = rehabilitationPages.find((candidate) => candidate.slug === slug)!;
   const copy = page.copy[locale];

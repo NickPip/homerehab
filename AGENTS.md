@@ -159,7 +159,8 @@ _Last updated: 2026-12-25_
   the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
   read it. The 4 pages added on `claude/diagnosis-pages-2` went live on 2026-12-25 (PR 32 into
   `staging`, PR 33 `staging` → `main`, owner's OK); production sitemap lists all 21 condition URLs.
-  Ten more on `claude/diagnosis-pages-3` (2026-12-25, on `staging`, not on production yet):
+  Ten more on `claude/diagnosis-pages-3` (PR 36 into `staging`; put live on 2026-12-25 on their
+  own through `claude/release-diagnosis-pages-3` → `main`, owner's OK, without the Facebook change):
   arthrosis (`artrozi`), babies and children (`bavshvis-fizioterapia`), multiple sclerosis
   (`gapantuli-sklerozi`), arm or leg fracture (`motekhilobis-shemdeg`), cruciate ligament and
   meniscus (`jvaredini-iogi`), shoulder pain (`mkhris-tkivili`), neck pain (`kisris-tkivili`),

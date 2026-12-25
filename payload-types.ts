@@ -206,6 +206,10 @@ export interface Post {
   aiGenerated?: boolean | null;
   reviewedBy?: (number | null) | User;
   reviewedAt?: string | null;
+  /**
+   * 2–4 lines in Georgian: a hook, the main point, an invitation to read. The article link and its picture are added automatically. Empty = the excerpt is used. After publishing you get it in Telegram and choose whether to post it.
+   */
+  facebookPost?: string | null;
   meta?: {
     title?: string | null;
     description?: string | null;
@@ -549,6 +553,7 @@ export interface PostsSelect<T extends boolean = true> {
   aiGenerated?: T;
   reviewedBy?: T;
   reviewedAt?: T;
+  facebookPost?: T;
   meta?:
     | T
     | {

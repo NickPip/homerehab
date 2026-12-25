@@ -12,6 +12,14 @@ export const SITE_URL = "https://www.homerehab.ge";
 export const IS_INDEXABLE =
   process.env.VERCEL_ENV === "production" || process.env.ALLOW_INDEXING === "true";
 
+/**
+ * TOP.GE site ID (the number in the counter code TOP.GE gives after registration, and in
+ * www.top.ge/stat/<id>). Public by construction: it is printed in the page's HTML. The counter is
+ * left out while this is empty, so nothing half-working ships before the site is registered.
+ * Set it here once TOP.GE has given the ID (NEXT_PUBLIC_TOP_GE_SITE_ID works too).
+ */
+export const TOP_GE_SITE_ID = process.env.NEXT_PUBLIC_TOP_GE_SITE_ID || "";
+
 /** Business phone in E.164, for tel: links and structured data. */
 export const PHONE_E164 = "+995591314222";
 

@@ -94,7 +94,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-24_
+_Last updated: 2026-12-25_
 
 **State**
 - **Everything is live.** PR 14 (`staging` → `main`) was merged on 2026-12-09, so www.homerehab.ge
@@ -133,6 +133,12 @@ _Last updated: 2026-12-24_
   `/admin`): shows Dec 15 to Jan 14 on the visitor's date, off for reduced motion, starts after
   idle, canvas with `pointer-events: none`. Added 2026-12-24 on `claude/christmas-snow`; it turns
   itself off after Jan 14, so nothing needs removing.
+- TOP.GE counter (`app/components/TopGeCounter.tsx`, mounted in `app/site-layout.tsx`, so it
+  survives client navigation and stays off `/admin`): TOP.GE's own async code, script loaded with
+  `lazyOnload`, shown as a small strip under the footer, only on production and only once
+  `TOP_GE_SITE_ID` in `app/lib/site.ts` is set. Added 2026-12-25 on `claude/top-ge-counter`; waits
+  for the owner to register www.homerehab.ge on top.ge and send the site ID. TOP.GE rules: the
+  badge must stay visible and unchanged, one per page, no iframes, only on the registered site.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):

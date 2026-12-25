@@ -996,6 +996,1376 @@ export const rehabilitationPages = [
       },
     },
   },
+  {
+    slug: "artrozi",
+    copy: {
+      ka: {
+        conditionTitle: "ართროზი და სახსრების ტკივილი",
+        title: "ართროზი და სახსრების ტკივილი: ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "მუხლის, მენჯ-ბარძაყისა და მხრის ართროზი: ფიზიოთერაპია ბინაზე თბილისში. ვარჯიშები ტკივილის შესამსუბუქებლად, სახსრის მოძრაობისა და სიარულისთვის.",
+        focus:
+          "ართროზის დროს ფიზიოთერაპევტი პაციენტთან მუშაობს სახსრის გარშემო კუნთების გაძლიერებაზე, მოძრაობის შენარჩუნებასა და ყოველდღიური მოძრაობების გაადვილებაზე. მიზანია, რომ ადამიანმა ნაკლები ტკივილით იაროს, დაჯდეს, ადგეს და კიბეზე ავიდეს.",
+        aboutHeading: "რა არის ართროზი",
+        about: [
+          "ართროზი (ოსტეოართრიტი) სახსრის ქრონიკული მდგომარეობაა, რომლის დროსაც სახსრის ხრტილი თანდათან თხელდება და სახსარში ცვლილებები ვითარდება. ყველაზე ხშირად მუხლი, მენჯ-ბარძაყის სახსარი, მტევნის სახსრები და ხერხემალი ზიანდება. ჩვეულებრივი ნიშნებია ტკივილი მოძრაობისას, დილით სიხისტე და მოძრაობის შეზღუდვა.",
+          "ართროზი ასაკთან ერთად უფრო ხშირია, მაგრამ მას შეიძლება ხელი შეუწყოს ძველმა ტრავმამ, ჭარბმა წონამ ან სახსრის გადატვირთვამ. ვარჯიში ართროზის მართვის ერთ-ერთი მთავარი ნაწილია, ხოლო დიაგნოზსა და მედიკამენტურ მკურნალობას ექიმი განსაზღვრავს.",
+        ],
+        helps: [
+          "ბარძაყის, წვივისა და მენჯის კუნთების გაძლიერება, რომლებიც სახსარს იცავს",
+          "სახსრის მოძრაობის შენარჩუნება და სიხისტის შემცირება",
+          "სიარული, სკამიდან ადგომა და კიბეზე ასვლა-ჩამოსვლა ნაკლები დატვირთვით",
+          "წონასწორობა და დაცემის რისკის შემცირება",
+          "ისეთი ვარჯიშების შერჩევა, რომლებიც ტკივილს არ ამწვავებს",
+          "სახლში შესასრულებელი ვარჯიშების პროგრამა, რომელსაც ვიზიტებს შორის აგრძელებთ",
+        ],
+        home:
+          "ართროზის დროს ყველაზე რთული ხშირად ყოველდღიური მოძრაობებია: დაბალი სკამიდან ადგომა, კიბე, აბაზანაში შესვლა. სახლში ფიზიოთერაპევტი ხედავს, სად გიჭირთ, და ვარჯიშებს ისე არჩევს, რომ მათი შესრულება ყოველდღე შეძლოთ საკუთარ სახლში, სპეციალური აღჭურვილობის გარეშე.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი აფასებს სახსრის მოძრაობას, კუნთების ძალასა და სიარულს და გეცნობათ ექიმის დასკვნასა და რენტგენის შედეგებს, თუ გაქვთ. დატვირთვა თანდათან იზრდება, თქვენი შეგრძნებებისა და ექიმის მითითებების გათვალისწინებით.",
+        caution:
+          "თუ სახსარი უეცრად შესივდა, გაწითლდა და გაცხელდა, განსაკუთრებით სიცხესთან ერთად, ან დაცემის შემდეგ ფეხს ვეღარ ადგამთ, ჯერ ექიმს მიმართეთ. ძლიერი ტრავმის ან უეცარი, აუტანელი ტკივილის დროს დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "ართროზის დროს ვარჯიში ზიანს ხომ არ მიაყენებს სახსარს?",
+            answer:
+              "სწორად შერჩეული ვარჯიში ართროზის მართვის ერთ-ერთი მთავარი ნაწილია. ფიზიოთერაპევტი ვარჯიშებს თქვენს მდგომარეობას არგებს და დატვირთვას თანდათან ზრდის. ვარჯიშის შემდეგ მცირე დისკომფორტი შეიძლება იგრძნოთ, მაგრამ თუ ტკივილი ძლიერდება ან დიდხანს გრძელდება, ფიზიოთერაპევტს უთხარით.",
+          },
+          {
+            question: "რომელ სახსრებზე მუშაობთ?",
+            answer:
+              "ყველაზე ხშირად მუხლის, მენჯ-ბარძაყისა და მხრის სახსრებზე. პირველ ვიზიტზე ფიზიოთერაპევტი აფასებს, რომელი სახსარი და რომელი მოძრაობა გიჭირთ ყველაზე მეტად.",
+          },
+          {
+            question: "თუ ენდოპროთეზირება მაქვს დაგეგმილი, შეიძლება თუ არა ვარჯიში ოპერაციამდე?",
+            answer:
+              "დიახ, თუ ქირურგი არ არის წინააღმდეგი. ოპერაციამდე ვარჯიში კუნთებს ამზადებს, ხოლო ოპერაციის შემდეგ რეაბილიტაციას ცალკე გვერდზე აღვწერთ: ენდოპროთეზირების შემდგომი რეაბილიტაცია.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Артроз и боль в суставах",
+        title: "Артроз и боль в суставах: физиотерапия на дому в Тбилиси",
+        description:
+          "Артроз коленного, тазобедренного и плечевого сустава: физиотерапия на дому в Тбилиси. Упражнения для облегчения боли, подвижности сустава и ходьбы.",
+        focus:
+          "При артрозе физиотерапевт работает с пациентом над укреплением мышц вокруг сустава, сохранением подвижности и облегчением повседневных движений. Цель в том, чтобы человек мог ходить, садиться, вставать и подниматься по лестнице с меньшей болью.",
+        aboutHeading: "Что такое артроз",
+        about: [
+          "Артроз (остеоартрит) является хроническим состоянием сустава, при котором суставной хрящ постепенно истончается и в суставе развиваются изменения. Чаще всего страдают колено, тазобедренный сустав, суставы кисти и позвоночник. Обычные признаки: боль при движении, утренняя скованность и ограничение движений.",
+          "С возрастом артроз встречается чаще, но ему могут способствовать старая травма, лишний вес или перегрузка сустава. Упражнения являются одной из главных частей лечения артроза, а диагноз и лекарственное лечение определяет врач.",
+        ],
+        helps: [
+          "Укрепление мышц бедра, голени и таза, которые защищают сустав",
+          "Сохранение подвижности сустава и уменьшение скованности",
+          "Ходьба, вставание со стула и лестница с меньшей нагрузкой",
+          "Равновесие и снижение риска падений",
+          "Подбор упражнений, которые не усиливают боль",
+          "Программа упражнений на дом, которую вы продолжаете между визитами",
+        ],
+        home:
+          "При артрозе труднее всего часто даются повседневные движения: встать с низкого стула, подняться по лестнице, зайти в ванну. Дома физиотерапевт видит, где вам трудно, и подбирает упражнения так, чтобы вы могли выполнять их каждый день у себя дома без специального оборудования.",
+        plan:
+          "На первом визите физиотерапевт оценивает подвижность сустава, силу мышц и ходьбу и знакомится с заключением врача и рентгеновскими снимками, если они есть. Нагрузку увеличивают постепенно, с учётом ваших ощущений и указаний врача.",
+        caution:
+          "Если сустав внезапно опух, покраснел и стал горячим, особенно вместе с температурой, или после падения вы не можете наступить на ногу, сначала обратитесь к врачу. При сильной травме или внезапной нестерпимой боли звоните 112.",
+        faq: [
+          {
+            question: "Не навредят ли упражнения суставу при артрозе?",
+            answer:
+              "Правильно подобранные упражнения являются одной из главных частей лечения артроза. Физиотерапевт подбирает их под ваше состояние и постепенно увеличивает нагрузку. После занятия возможен небольшой дискомфорт, но если боль усиливается или долго не проходит, скажите физиотерапевту.",
+          },
+          {
+            question: "С какими суставами вы работаете?",
+            answer:
+              "Чаще всего с коленным, тазобедренным и плечевым суставами. На первом визите физиотерапевт оценит, какой сустав и какие движения даются вам труднее всего.",
+          },
+          {
+            question: "Если мне предстоит эндопротезирование, можно ли заниматься до операции?",
+            answer:
+              "Да, если хирург не возражает. Упражнения до операции готовят мышцы, а реабилитацию после операции мы описываем на отдельной странице о восстановлении после замены сустава.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Arthrosis and joint pain",
+        title: "Arthrosis and Joint Pain: Physiotherapy at Home in Tbilisi",
+        description:
+          "Knee, hip and shoulder arthrosis: physiotherapy at home in Tbilisi. Exercise to ease pain, keep the joint moving and make walking easier.",
+        focus:
+          "With arthrosis, the physiotherapist works with the patient on strengthening the muscles around the joint, keeping it moving and making everyday movements easier. The aim is to walk, sit down, stand up and climb stairs with less pain.",
+        aboutHeading: "What arthrosis is",
+        about: [
+          "Arthrosis (osteoarthritis) is a long-term joint condition in which the joint cartilage gradually thins and the joint changes. It most often affects the knee, the hip, the joints of the hand and the spine. Usual signs are pain on movement, stiffness in the morning and reduced movement.",
+          "Arthrosis becomes more common with age, but an old injury, extra weight or overloading the joint can contribute. Exercise is one of the main parts of managing arthrosis, while the diagnosis and any medication are decided by the doctor.",
+        ],
+        helps: [
+          "Strengthening the thigh, calf and hip muscles that protect the joint",
+          "Keeping the joint moving and reducing stiffness",
+          "Walking, standing up from a chair and using stairs with less strain",
+          "Balance and a lower risk of falls",
+          "Choosing exercises that don't make the pain worse",
+          "A home exercise programme to continue between visits",
+        ],
+        home:
+          "With arthrosis, the hardest things are often everyday movements: getting up from a low chair, the stairs, getting into the bath. At home the physiotherapist sees where you struggle and picks exercises you can do every day in your own home, without special equipment.",
+        plan:
+          "At the first visit the physiotherapist assesses the joint's movement, muscle strength and walking, and reads the doctor's report and any X-rays you have. The load increases gradually, guided by how you feel and by the doctor's advice.",
+        caution:
+          "If a joint suddenly becomes swollen, red and hot, especially with a fever, or you can't put weight on the leg after a fall, see a doctor first. After a serious injury or with sudden, unbearable pain, call 112.",
+        faq: [
+          {
+            question: "Can exercise harm a joint with arthrosis?",
+            answer:
+              "Well-chosen exercise is one of the main parts of managing arthrosis. The physiotherapist fits the exercises to your condition and increases the load gradually. Some mild discomfort after exercise can happen, but if the pain gets worse or lasts a long time, tell the physiotherapist.",
+          },
+          {
+            question: "Which joints do you work with?",
+            answer:
+              "Most often the knee, hip and shoulder. At the first visit the physiotherapist assesses which joint and which movements are hardest for you.",
+          },
+          {
+            question: "If I'm waiting for a joint replacement, can I exercise before the operation?",
+            answer:
+              "Yes, if the surgeon agrees. Exercise before the operation prepares the muscles, and rehabilitation after it is described on a separate page about recovery after joint replacement.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "bavshvis-fizioterapia",
+    copy: {
+      ka: {
+        conditionTitle: "ბავშვის ფიზიოთერაპია სახლში",
+        title: "ბავშვის ფიზიოთერაპია სახლში, თბილისში: ჩვილები და პატარა ბავშვები",
+        description:
+          "ჩვილისა და პატარა ბავშვის ფიზიოთერაპია ბინაზე, თბილისში: თავის დაჭერა, გადაბრუნება, ჯდომა, ცოცვა და პირველი ნაბიჯები, თამაშის ფორმით.",
+        focus:
+          "ბავშვის ფიზიოთერაპია ჩვილებსა და პატარა ბავშვებში მოძრაობის განვითარებას უჭერს მხარს: თავის დაჭერას, გადაბრუნებას, ჯდომას, ცოცვასა და პირველ ნაბიჯებს. ვარჯიში თამაშის ფორმით მიმდინარეობს, ხოლო მშობელი სწავლობს, როგორ დაეხმაროს ბავშვს ყოველდღე.",
+        aboutHeading: "როდის შეიძლება დასჭირდეს ბავშვს ფიზიოთერაპია",
+        about: [
+          "თითოეული ბავშვი თავისი ტემპით ვითარდება. ზოგჯერ პედიატრი ან ბავშვთა ნევროლოგი შენიშნავს, რომ ბავშვი ახალ მოძრაობებს ასაკისთვის მოსალოდნელზე გვიან სწავლობს, მისი კუნთები ზედმეტად მოდუნებული ან დაჭიმულია, ან სხეულის ერთ მხარეს მეორეზე მეტად იყენებს, მაგალითად თავს მუდამ ერთ მხარეს აბრუნებს.",
+          "ასეთ შემთხვევაში ექიმმა შეიძლება ფიზიოთერაპია გირჩიოთ. დიაგნოზს და გამოკვლევებს ექიმი განსაზღვრავს, ფიზიოთერაპევტი კი მის რეკომენდაციებზე დაყრდნობით მუშაობს.",
+        ],
+        helps: [
+          "თავის დაჭერა და მუცელზე წოლა",
+          "გადაბრუნება, ჯდომა და ცოცვა",
+          "ფეხზე დადგომა და პირველი ნაბიჯები",
+          "წონასწორობა და მოძრაობების კოორდინაცია",
+          "სხეულის ორივე მხარის თანაბარი გამოყენება",
+          "მშობლისთვის იმის ჩვენება, როგორ ეჭიროს, აჩვენოს სათამაშო და ივარჯიშოს ბავშვთან ყოველდღიურად",
+        ],
+        home:
+          "სახლში ბავშვი უფრო მშვიდადაა: ნაცნობ ოთახში, საკუთარ სათამაშოებთან და მშობლის გვერდით. ფიზიოთერაპევტი ხედავს, სად თამაშობს და სძინავს ბავშვს, და ურჩევს მშობელს, როგორ გამოიყენოს ყოველდღიური მომენტები, მაგალითად ჩაცმა და თამაში, ვარჯიშისთვის. მშობელს გზაში დრო არ ეკარგება და ბავშვს ძილის რეჟიმი არ ერღვევა.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა პედიატრის ან ნევროლოგის დასკვნას, აკვირდება ბავშვის მოძრაობას თამაშის დროს და მშობელთან ერთად ადგენს მიზნებს. სეანსის დრო ბავშვის ძილისა და კვების რეჟიმს ერგება.",
+        caution:
+          "ბინაზე ფიზიოთერაპია გეგმური მომსახურებაა. თუ ბავშვმა უკვე ნასწავლი უნარები დაკარგა, მიმართეთ პედიატრს. კრუნჩხვის, სუნთქვის გაძნელების, ძალიან მაღალი სიცხის ან უჩვეულო მოდუნების დროს დაუყოვნებლივ დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "საჭიროა თუ არა ექიმის მიმართვა ბავშვის ფიზიოთერაპიისთვის?",
+            answer:
+              "გირჩევთ, ჯერ პედიატრს ან ბავშვთა ნევროლოგს მიმართოთ. ის შეაფასებს ბავშვის განვითარებას და გეტყვით, საჭიროა თუ არა ფიზიოთერაპია. თუ დასკვნა გაქვთ, პირველ ვიზიტზე მოამზადეთ.",
+          },
+          {
+            question: "რამდენი თვის ბავშვთან შეიძლება ვარჯიში?",
+            answer:
+              "ფიზიოთერაპია ჩვილობის ასაკიდანვე შეიძლება, თუ ექიმმა ურჩია. ვარჯიშები ბავშვის ასაკსა და განვითარების ეტაპს ერგება და თამაშის ფორმით ტარდება.",
+          },
+          {
+            question: "რა უნდა გააკეთოს მშობელმა ვიზიტებს შორის?",
+            answer:
+              "ფიზიოთერაპევტი გაჩვენებთ რამდენიმე მარტივ ვარჯიშს, რომლებიც ყოველდღიურ თამაშსა და მოვლაში ჯდება. ბავშვისთვის ყველაზე მეტად სწორედ ყოველდღიური პრაქტიკა მნიშვნელოვანია.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Детская физиотерапия на дому",
+        title: "Детская физиотерапия на дому в Тбилиси: малыши и маленькие дети",
+        description:
+          "Физиотерапия для малышей и маленьких детей на дому в Тбилиси: удержание головы, перевороты, сидение, ползание и первые шаги в игровой форме.",
+        focus:
+          "Детская физиотерапия поддерживает двигательное развитие малышей и маленьких детей: удержание головы, перевороты, сидение, ползание и первые шаги. Занятия проходят в игровой форме, а родители учатся помогать ребёнку каждый день.",
+        aboutHeading: "Когда ребёнку может понадобиться физиотерапия",
+        about: [
+          "Каждый ребёнок развивается в своём темпе. Иногда педиатр или детский невролог замечает, что ребёнок осваивает новые движения позже, чем ожидается для его возраста, мышцы слишком расслаблены или напряжены, или он пользуется одной стороной тела больше другой, например всё время поворачивает голову в одну сторону.",
+          "В таких случаях врач может порекомендовать физиотерапию. Диагноз и обследования определяет врач, а физиотерапевт работает по его рекомендациям.",
+        ],
+        helps: [
+          "Удержание головы и лежание на животе",
+          "Перевороты, сидение и ползание",
+          "Вставание на ножки и первые шаги",
+          "Равновесие и координация движений",
+          "Равномерное использование обеих сторон тела",
+          "Обучение родителей тому, как держать ребёнка, показывать игрушку и заниматься с ним каждый день",
+        ],
+        home:
+          "Дома ребёнок спокойнее: в знакомой комнате, со своими игрушками и рядом с родителем. Физиотерапевт видит, где ребёнок играет и спит, и подсказывает родителям, как использовать повседневные моменты, например одевание и игру, для занятий. Родителям не нужно тратить время на дорогу, а у ребёнка не сбивается режим сна.",
+        plan:
+          "На первом визите физиотерапевт знакомится с заключением педиатра или невролога, наблюдает за движениями ребёнка во время игры и вместе с родителями ставит цели. Время занятия подстраивают под режим сна и кормления.",
+        caution:
+          "Физиотерапия на дому является плановой услугой. Если ребёнок потерял уже освоенные навыки, обратитесь к педиатру. При судорогах, затруднённом дыхании, очень высокой температуре или необычной вялости сразу звоните 112.",
+        faq: [
+          {
+            question: "Нужно ли направление врача для детской физиотерапии?",
+            answer:
+              "Советуем сначала обратиться к педиатру или детскому неврологу. Он оценит развитие ребёнка и скажет, нужна ли физиотерапия. Если есть заключение, подготовьте его к первому визиту.",
+          },
+          {
+            question: "С какого возраста можно заниматься?",
+            answer:
+              "Физиотерапия возможна уже в младенчестве, если её рекомендовал врач. Упражнения подбирают по возрасту и этапу развития ребёнка и проводят в игровой форме.",
+          },
+          {
+            question: "Что делать родителям между визитами?",
+            answer:
+              "Физиотерапевт покажет несколько простых упражнений, которые легко встроить в игру и уход. Для ребёнка важнее всего именно ежедневная практика.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Physiotherapy for babies and children at home",
+        title: "Physiotherapy for Babies and Young Children at Home in Tbilisi",
+        description:
+          "Home physiotherapy for babies and young children in Tbilisi: head control, rolling, sitting, crawling and first steps, through play.",
+        focus:
+          "Children's physiotherapy supports movement development in babies and young children: head control, rolling, sitting, crawling and first steps. Sessions are play-based, and parents learn how to help their child every day.",
+        aboutHeading: "When a child may need physiotherapy",
+        about: [
+          "Every child develops at their own pace. Sometimes a paediatrician or child neurologist notices that a child learns new movements later than expected for their age, that their muscles are too floppy or too tight, or that they use one side of the body more than the other, for example always turning the head the same way.",
+          "In those cases the doctor may recommend physiotherapy. The doctor decides on the diagnosis and any tests, and the physiotherapist works from their recommendations.",
+        ],
+        helps: [
+          "Head control and lying on the tummy",
+          "Rolling, sitting and crawling",
+          "Standing and first steps",
+          "Balance and coordination",
+          "Using both sides of the body evenly",
+          "Showing parents how to hold the child, offer toys and practise together every day",
+        ],
+        home:
+          "At home a child is calmer: in a familiar room, with their own toys and a parent beside them. The physiotherapist sees where the child plays and sleeps, and shows parents how to use everyday moments, like dressing and play, for practice. Parents don't lose time travelling, and the child's sleep routine stays the same.",
+        plan:
+          "At the first visit the physiotherapist reads the paediatrician's or neurologist's report, watches how the child moves during play and sets goals together with the parents. Sessions are timed around the child's sleep and feeding.",
+        caution:
+          "Physiotherapy at home is a planned service. If a child loses skills they had already learned, see the paediatrician. With seizures, difficulty breathing, a very high fever or unusual floppiness or drowsiness, call 112 straight away.",
+        faq: [
+          {
+            question: "Do we need a doctor's referral for children's physiotherapy?",
+            answer:
+              "We suggest seeing a paediatrician or child neurologist first. They will assess the child's development and tell you whether physiotherapy is needed. If you have their report, have it ready for the first visit.",
+          },
+          {
+            question: "From what age can a child have physiotherapy?",
+            answer:
+              "Physiotherapy can start in infancy if the doctor recommends it. Exercises are matched to the child's age and stage of development and done through play.",
+          },
+          {
+            question: "What should parents do between visits?",
+            answer:
+              "The physiotherapist shows you a few simple exercises that fit into everyday play and care. For a child, daily practice matters most.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "gapantuli-sklerozi",
+    copy: {
+      ka: {
+        conditionTitle: "გაფანტული სკლეროზი",
+        title: "გაფანტული სკლეროზი: რეაბილიტაცია და ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "გაფანტული სკლეროზის დროს ფიზიოთერაპია ბინაზე, თბილისში: სიარული, წონასწორობა, ძალა, დაღლილობის მართვა და დაცემის პრევენცია.",
+        focus:
+          "გაფანტული სკლეროზის დროს ფიზიოთერაპევტი პაციენტთან მუშაობს სიარულზე, წონასწორობაზე, კუნთების ძალასა და ყოველდღიური აქტივობის შენარჩუნებაზე. ვარჯიშები ისე იგეგმება, რომ პაციენტი ზედმეტად არ დაიღალოს და ენერგია დღის საქმეებისთვისაც დარჩეს.",
+        aboutHeading: "რა არის გაფანტული სკლეროზი",
+        about: [
+          "გაფანტული სკლეროზი (მრავლობითი სკლეროზი) ცენტრალური ნერვული სისტემის ქრონიკული დაავადებაა, რომლის დროსაც იმუნური სისტემა ნერვული ბოჭკოების გარსს აზიანებს. ნიშნები ადამიანიდან ადამიანზე განსხვავდება: შეიძლება იყოს ფეხების სისუსტე, დაბუჟება, წონასწორობის დარღვევა, კუნთების დაჭიმულობა (სპასტიკა) და ძლიერი დაღლილობა.",
+          "დაავადება ხშირად ტალღისებურად მიმდინარეობს: გამწვავების პერიოდებს შედარებით მშვიდი პერიოდები ცვლის. მკურნალობას ნევროლოგი ნიშნავს, ფიზიოთერაპია კი გეხმარებათ, შეინარჩუნოთ მოძრაობა და დამოუკიდებლობა.",
+        ],
+        helps: [
+          "სიარული და, საჭიროების შემთხვევაში, დამხმარე საშუალების შერჩევა და მისი სწორად გამოყენება",
+          "წონასწორობა და დაცემის რისკის შემცირება",
+          "ფეხებისა და ტანის კუნთების ძალა",
+          "დაჭიმული კუნთების გაჭიმვა და სახსრების მოძრაობის შენარჩუნება",
+          "დაღლილობის მართვა: ვარჯიშისა და დასვენების გონივრული განაწილება დღის განმავლობაში",
+          "საწოლიდან, სკამიდან და უნიტაზიდან უსაფრთხოდ ადგომა",
+        ],
+        home:
+          "გაფანტული სკლეროზის დროს გზა კლინიკამდე და უკან შეიძლება იმდენად დამღლელი იყოს, რომ ვარჯიშისთვის ძალა აღარ დარჩეს. სახლში ფიზიოთერაპევტი ვარჯიშს იქ ატარებს, სადაც პაციენტი ცხოვრობს, ხედავს დაცემის საფრთხეებს და ვარჯიშებს ისე არჩევს, რომ მათი შესრულება დამოუკიდებლადაც შეძლოს.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა ნევროლოგის დასკვნას და აფასებს სიარულს, წონასწორობასა და ძალას. დატვირთვა პაციენტის იმ დღის მდგომარეობას ერგება. ბევრს სიცხე და ცხელი ამინდი უარესად აგრძნობინებს თავს, ამიტომ ვარჯიში გრილ ოთახში და დასვენების პაუზებით ტარდება.",
+        caution:
+          "თუ ახალი ნიშნები გამოჩნდა ან ძველი მკვეთრად გაუარესდა, მაგალითად მხედველობა დაგიქვეითდათ, ახალი სისუსტე ან დაბუჟება გაჩნდა და დღეზე მეტხანს გრძელდება, ნევროლოგს მიმართეთ. სხეულის ერთი მხარის უეცარი სისუსტის, მეტყველების დარღვევის ან სუნთქვის გაძნელების დროს დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "შეიძლება თუ არა ვარჯიში გამწვავების დროს?",
+            answer:
+              "გამწვავების დროს დატვირთვა ჩვეულებრივ მცირდება ან ვარჯიში დროებით ჩერდება. რა და როდის შეიძლება, ნევროლოგთან შეათანხმეთ. ფიზიოთერაპევტი პროგრამას თქვენს მდგომარეობას არგებს.",
+          },
+          {
+            question: "დაღლილობა ხომ არ გაძლიერდება ვარჯიშისგან?",
+            answer:
+              "სწორად დაგეგმილი ვარჯიში დაღლილობას არ უნდა ამძაფრებდეს. ფიზიოთერაპევტი ვარჯიშს მოკლე ნაწილებად ყოფს, პაუზებს ითვალისწინებს და გასწავლით, როგორ განაწილოთ ენერგია დღის განმავლობაში.",
+          },
+          {
+            question: "როგორ შევინარჩუნოთ სიარული?",
+            answer:
+              "რეგულარული ვარჯიში ძალაზე, წონასწორობასა და სიარულზე ეხმარება მოძრაობის შენარჩუნებას. თუ საჭიროა, ფიზიოთერაპევტი შეგირჩევთ ხელჯოხს ან სხვა დამხმარე საშუალებას და გასწავლით მისით სიარულს.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Рассеянный склероз",
+        title: "Рассеянный склероз: реабилитация и физиотерапия на дому в Тбилиси",
+        description:
+          "Физиотерапия на дому в Тбилиси при рассеянном склерозе: ходьба, равновесие, сила, управление усталостью и профилактика падений.",
+        focus:
+          "При рассеянном склерозе физиотерапевт работает с пациентом над ходьбой, равновесием, мышечной силой и сохранением повседневной активности. Занятия планируют так, чтобы пациент не переутомлялся и у него оставались силы на дела в течение дня.",
+        aboutHeading: "Что такое рассеянный склероз",
+        about: [
+          "Рассеянный склероз является хроническим заболеванием центральной нервной системы, при котором иммунная система повреждает оболочку нервных волокон. Проявления у всех разные: слабость в ногах, онемение, нарушение равновесия, напряжение мышц (спастичность) и сильная усталость.",
+          "Заболевание часто протекает волнообразно: периоды обострения сменяются относительно спокойными периодами. Лечение назначает невролог, а физиотерапия помогает сохранить движения и самостоятельность.",
+        ],
+        helps: [
+          "Ходьба и, если нужно, подбор средства опоры и обучение правильно им пользоваться",
+          "Равновесие и снижение риска падений",
+          "Сила мышц ног и корпуса",
+          "Растяжение напряжённых мышц и сохранение подвижности суставов",
+          "Управление усталостью: разумное распределение нагрузки и отдыха в течение дня",
+          "Безопасное вставание с кровати, стула и унитаза",
+        ],
+        home:
+          "При рассеянном склерозе дорога в клинику и обратно может так утомить, что на сами занятия не останется сил. Дома физиотерапевт занимается там, где пациент живёт, видит, где есть риск упасть, и подбирает упражнения так, чтобы их можно было выполнять и самостоятельно.",
+        plan:
+          "На первом визите физиотерапевт знакомится с заключением невролога и оценивает ходьбу, равновесие и силу. Нагрузку подстраивают под самочувствие пациента в этот день. Многим хуже от жары и высокой температуры, поэтому занятия проводят в прохладной комнате и с паузами на отдых.",
+        caution:
+          "Если появились новые симптомы или старые резко усилились, например ухудшилось зрение, появились новая слабость или онемение и держатся дольше суток, обратитесь к неврологу. При внезапной слабости одной стороны тела, нарушении речи или затруднённом дыхании звоните 112.",
+        faq: [
+          {
+            question: "Можно ли заниматься во время обострения?",
+            answer:
+              "Во время обострения нагрузку обычно снижают или занятия временно прекращают. Что и когда можно, согласуйте с неврологом. Физиотерапевт подстроит программу под ваше состояние.",
+          },
+          {
+            question: "Не усилится ли усталость от занятий?",
+            answer:
+              "Правильно спланированные занятия не должны усиливать усталость. Физиотерапевт делит занятие на короткие части, предусматривает паузы и учит распределять силы в течение дня.",
+          },
+          {
+            question: "Как сохранить способность ходить?",
+            answer:
+              "Регулярные упражнения на силу, равновесие и ходьбу помогают сохранять подвижность. Если нужно, физиотерапевт подберёт трость или другое средство опоры и научит ходить с ним.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Multiple sclerosis",
+        title: "Multiple Sclerosis: Rehabilitation and Physiotherapy at Home in Tbilisi",
+        description:
+          "Home physiotherapy for multiple sclerosis in Tbilisi: walking, balance, strength, managing fatigue and preventing falls.",
+        focus:
+          "With multiple sclerosis, the physiotherapist works with the patient on walking, balance, muscle strength and keeping up everyday activity. Sessions are planned so the patient doesn't become overtired and still has energy left for the day.",
+        aboutHeading: "What multiple sclerosis is",
+        about: [
+          "Multiple sclerosis is a long-term condition of the central nervous system in which the immune system damages the coating of nerve fibres. Symptoms differ from person to person: weak legs, numbness, problems with balance, tight muscles (spasticity) and heavy fatigue.",
+          "The condition often comes in waves: relapses alternate with calmer periods. The neurologist prescribes treatment, and physiotherapy helps keep movement and independence.",
+        ],
+        helps: [
+          "Walking and, if needed, choosing a walking aid and learning to use it well",
+          "Balance and a lower risk of falls",
+          "Strength in the legs and trunk",
+          "Stretching tight muscles and keeping the joints moving",
+          "Managing fatigue: spreading activity and rest sensibly through the day",
+          "Getting up safely from the bed, a chair and the toilet",
+        ],
+        home:
+          "With multiple sclerosis, the trip to a clinic and back can be so tiring that there's no energy left for the exercise itself. At home the physiotherapist works where the patient lives, sees where a fall could happen and chooses exercises the patient can also do on their own.",
+        plan:
+          "At the first visit the physiotherapist reads the neurologist's report and assesses walking, balance and strength. The load is matched to how the patient feels that day. Many people feel worse in heat or with a raised temperature, so sessions take place in a cool room with breaks for rest.",
+        caution:
+          "If new symptoms appear or old ones get much worse, for example your eyesight drops or new weakness or numbness lasts more than a day, see your neurologist. With sudden weakness on one side of the body, trouble speaking or difficulty breathing, call 112.",
+        faq: [
+          {
+            question: "Can I exercise during a relapse?",
+            answer:
+              "During a relapse the load is usually reduced or exercise is paused for a while. Agree with your neurologist on what is possible and when. The physiotherapist adjusts the programme to your condition.",
+          },
+          {
+            question: "Will exercise make my fatigue worse?",
+            answer:
+              "Well-planned exercise shouldn't make fatigue worse. The physiotherapist splits the session into short parts, builds in breaks and shows you how to spread your energy through the day.",
+          },
+          {
+            question: "How can I keep walking?",
+            answer:
+              "Regular exercise for strength, balance and walking helps keep you moving. If needed, the physiotherapist helps choose a cane or another walking aid and teaches you to walk with it.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "motekhilobis-shemdeg",
+    copy: {
+      ka: {
+        conditionTitle: "ხელისა და ფეხის მოტეხილობის შემდგომი რეაბილიტაცია",
+        title: "მოტეხილობის შემდეგ რეაბილიტაცია სახლში, თბილისში: თაბაშირის მოხსნის შემდეგ",
+        description:
+          "ხელის, მაჯის, წვივის, კოჭის და სხვა მოტეხილობის შემდეგ რეაბილიტაცია ბინაზე, თბილისში: სახსრის მოძრაობა, კუნთების ძალა და სიარული თაბაშირის მოხსნის შემდეგ.",
+        focus:
+          "მოტეხილობის შემდეგ, როცა თაბაშირი ან ორთეზი მოიხსნება, სახსარი ხშირად გაშეშებულია და კუნთები დასუსტებულია. ფიზიოთერაპევტი პაციენტთან მუშაობს სახსრის მოძრაობის აღდგენაზე, კუნთების ძალაზე და ყოველდღიურ მოძრაობებში დაბრუნებაზე, ტრავმატოლოგის მიერ დაშვებულ ფარგლებში.",
+        aboutHeading: "რა ხდება მოტეხილობის შემდეგ",
+        about: [
+          "მოტეხილი ძვალი რომ სწორად შეხორცდეს, მას ხშირად თაბაშირით, ორთეზით ან ოპერაციით აფიქსირებენ. რამდენიმე კვირის უმოძრაობის შემდეგ ახლომდებარე სახსრები იშეშება, კუნთები სუსტდება, შეიძლება დარჩეს შეშუპება და მოძრაობისას ტკივილი.",
+          "ყველაზე ხშირად რეაბილიტაცია სჭირდება მაჯის, ხელის, მხრის, წვივისა და კოჭის მოტეხილობებს. ბარძაყის ყელის მოტეხილობაზე ცალკე გვერდზე ვწერთ, რადგან იქ გეგმა განსხვავებულია.",
+        ],
+        helps: [
+          "გაშეშებული სახსრის მოძრაობის ეტაპობრივი აღდგენა",
+          "დასუსტებული კუნთების ძალა",
+          "შეშუპებისა და ტკივილის შემცირება ვარჯიშითა და სწორი პოზიციით",
+          "ფეხის მოტეხილობის შემდეგ სიარული ყავარჯნებით და ექიმის თანხმობით ყავარჯნების გარეშე",
+          "ხელის მოტეხილობის შემდეგ მტევნის მოძრაობები: ჩაჭიდება, წერა, ჩაცმა და ჭამა",
+          "სახლში შესასრულებელი ვარჯიშების პროგრამა",
+        ],
+        home:
+          "ფეხის მოტეხილობის შემდეგ, როცა ჯერ კიდევ ყავარჯნებით დადიხართ, კლინიკამდე მისვლა რთულია, განსაკუთრებით კიბით ან ლიფტის გარეშე. სახლში ფიზიოთერაპევტი ავარჯიშებს იმ მოძრაობებს, რომლებიც ყოველდღიურად გჭირდებათ, მაგალითად კიბეზე ასვლას ყავარჯნებით ან ჩაცმას, და ხედავს, სად გიჭირთ ყველაზე მეტად.",
+        plan:
+          "რა დატვირთვაა დასაშვები და როდის შეიძლება ვარჯიშის დაწყება, ტრავმატოლოგი განსაზღვრავს. პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა ექიმის მითითებებსა და რენტგენის შედეგებს და აფასებს სახსრის მოძრაობასა და ძალას. დატვირთვა თანდათან იზრდება.",
+        caution:
+          "თუ ტკივილი ძლიერდება, თითები ბუჟდება, ცივდება ან ფერს იცვლის, ან ოპერაციის ჭრილობა გაწითლდა და სიცხე მოგეცათ, მიმართეთ ტრავმატოლოგს. წვივის უეცარი შეშუპების, მკერდის ტკივილის ან სუნთქვის გაძნელების დროს დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "როდის შეიძლება ვარჯიშის დაწყება?",
+            answer:
+              "ხშირად თაბაშირის ან ორთეზის მოხსნის შემდეგ, ზოგჯერ უფრო ადრეც, მაგალითად ოპერაციის შემდეგ. ეს მოტეხილობასა და მკურნალობაზეა დამოკიდებული, ამიტომ დრო ტრავმატოლოგთან შეათანხმეთ.",
+          },
+          {
+            question: "ნორმალურია, რომ თაბაშირის მოხსნის შემდეგ სახსარი არ იხრება?",
+            answer:
+              "უმოძრაობის შემდეგ სახსრის გაშეშება და კუნთების სისუსტე ხშირია. ვარჯიშით მოძრაობა ეტაპობრივად ბრუნდება. თუ ტკივილი ან შეშუპება ძლიერდება, ექიმს აცნობეთ.",
+          },
+          {
+            question: "ოპერაციის შემდეგაც მუშაობთ?",
+            answer:
+              "დიახ, თუ ძვალი ფირფიტით, ხრახნებით ან სხვა მეთოდით დაფიქსირდა. ამ შემთხვევაში ფიზიოთერაპევტი ქირურგის მითითებებს მიჰყვება: რა მოძრაობები და რა დატვირთვაა დასაშვები.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "После перелома руки или ноги",
+        title: "Реабилитация после перелома на дому в Тбилиси: после снятия гипса",
+        description:
+          "Реабилитация на дому в Тбилиси после перелома запястья, руки, голени, лодыжки и других переломов: подвижность сустава, сила мышц и ходьба после снятия гипса.",
+        focus:
+          "После перелома, когда снимают гипс или ортез, сустав часто скован, а мышцы ослаблены. Физиотерапевт работает с пациентом над восстановлением подвижности сустава, силой мышц и возвращением к повседневным движениям в пределах, которые разрешил травматолог.",
+        aboutHeading: "Что происходит после перелома",
+        about: [
+          "Чтобы сломанная кость правильно срослась, её часто фиксируют гипсом, ортезом или во время операции. После нескольких недель без движения соседние суставы становятся скованными, мышцы слабеют, могут оставаться отёк и боль при движении.",
+          "Чаще всего реабилитация нужна после переломов запястья, руки, плеча, голени и лодыжки. О переломе шейки бедра мы пишем на отдельной странице, потому что там план другой.",
+        ],
+        helps: [
+          "Постепенное восстановление подвижности скованного сустава",
+          "Сила ослабленных мышц",
+          "Уменьшение отёка и боли с помощью упражнений и правильного положения",
+          "После перелома ноги: ходьба на костылях и, с разрешения врача, без них",
+          "После перелома руки: движения кисти, захват, письмо, одевание и еда",
+          "Программа упражнений на дом",
+        ],
+        home:
+          "После перелома ноги, пока вы ещё ходите на костылях, добраться до клиники трудно, особенно по лестнице или без лифта. Дома физиотерапевт тренирует именно те движения, которые нужны вам каждый день, например подъём по лестнице на костылях или одевание, и видит, что даётся труднее всего.",
+        plan:
+          "Какая нагрузка допустима и когда можно начинать упражнения, определяет травматолог. На первом визите физиотерапевт знакомится с рекомендациями врача и рентгеновскими снимками и оценивает подвижность сустава и силу. Нагрузку увеличивают постепенно.",
+        caution:
+          "Если боль усиливается, пальцы немеют, холодеют или меняют цвет, или операционная рана покраснела и поднялась температура, обратитесь к травматологу. При внезапном отёке голени, боли в груди или затруднённом дыхании звоните 112.",
+        faq: [
+          {
+            question: "Когда можно начинать упражнения?",
+            answer:
+              "Часто после снятия гипса или ортеза, иногда и раньше, например после операции. Это зависит от перелома и лечения, поэтому время согласуйте с травматологом.",
+          },
+          {
+            question: "Нормально ли, что после снятия гипса сустав не сгибается?",
+            answer:
+              "Скованность сустава и слабость мышц после неподвижности встречаются часто. С упражнениями подвижность возвращается постепенно. Если боль или отёк усиливаются, сообщите врачу.",
+          },
+          {
+            question: "Вы работаете и после операции?",
+            answer:
+              "Да, если кость зафиксировали пластиной, винтами или другим способом. В этом случае физиотерапевт следует указаниям хирурга о том, какие движения и какая нагрузка допустимы.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Rehabilitation after an arm or leg fracture",
+        title: "Rehabilitation after a Fracture at Home in Tbilisi: after the Cast Comes Off",
+        description:
+          "Home rehabilitation in Tbilisi after a wrist, arm, lower leg, ankle or other fracture: joint movement, muscle strength and walking after the cast comes off.",
+        focus:
+          "After a fracture, once the cast or brace comes off, the joint is often stiff and the muscles weak. The physiotherapist works with the patient on getting the joint moving again, rebuilding strength and returning to everyday movements, within the limits the trauma surgeon sets.",
+        aboutHeading: "What happens after a fracture",
+        about: [
+          "For a broken bone to heal in the right position, it is often held still with a cast, a brace or surgery. After a few weeks without movement, the nearby joints stiffen, the muscles weaken, and some swelling and pain on movement can remain.",
+          "Rehabilitation is most often needed after fractures of the wrist, arm, shoulder, lower leg and ankle. A hip fracture has its own page, because the plan there is different.",
+        ],
+        helps: [
+          "Gradually getting a stiff joint moving again",
+          "Strength in the weakened muscles",
+          "Reducing swelling and pain with exercise and good positioning",
+          "After a leg fracture: walking on crutches and, once the doctor agrees, without them",
+          "After an arm fracture: hand movements such as gripping, writing, dressing and eating",
+          "A home exercise programme",
+        ],
+        home:
+          "After a leg fracture, while you're still on crutches, getting to a clinic is hard, especially with stairs or no lift. At home the physiotherapist practises the movements you need every day, such as climbing stairs on crutches or getting dressed, and sees what is hardest for you.",
+        plan:
+          "The trauma surgeon decides how much load is allowed and when exercise can start. At the first visit the physiotherapist reads the doctor's advice and X-rays and assesses the joint's movement and strength. The load increases gradually.",
+        caution:
+          "If the pain gets worse, the fingers or toes go numb, cold or change colour, or an operation wound becomes red and you get a fever, see your trauma surgeon. With sudden swelling of the calf, chest pain or difficulty breathing, call 112.",
+        faq: [
+          {
+            question: "When can exercise start?",
+            answer:
+              "Often once the cast or brace comes off, and sometimes earlier, for example after surgery. It depends on the fracture and the treatment, so agree on the timing with your trauma surgeon.",
+          },
+          {
+            question: "Is it normal that the joint won't bend after the cast comes off?",
+            answer:
+              "Stiffness and weak muscles after a period without movement are common. With exercise, movement comes back gradually. If pain or swelling gets worse, tell your doctor.",
+          },
+          {
+            question: "Do you also work after surgery?",
+            answer:
+              "Yes, if the bone was fixed with a plate, screws or another method. In that case the physiotherapist follows the surgeon's instructions on which movements and how much load are allowed.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "jvaredini-iogi",
+    copy: {
+      ka: {
+        conditionTitle: "მუხლის ტრავმა: ჯვარედინი იოგი და მენისკი",
+        title: "ჯვარედინი იოგისა და მენისკის ტრავმა: რეაბილიტაცია სახლში, თბილისში",
+        description:
+          "მუხლის წინა ჯვარედინი იოგის რეკონსტრუქციის ან მენისკის ოპერაციის შემდეგ რეაბილიტაცია ბინაზე, თბილისში: შეშუპება, მოძრაობა, ძალა და სიარული.",
+        focus:
+          "მუხლის ჯვარედინი იოგის ან მენისკის ტრავმის შემდეგ ფიზიოთერაპევტი პაციენტთან მუშაობს შეშუპების შემცირებაზე, მუხლის მოძრაობის აღდგენაზე, ბარძაყის კუნთების ძალასა და სიარულზე. ოპერაციის შემდეგ პროგრამა ეტაპობრივად მიჰყვება ქირურგის მითითებებს.",
+        aboutHeading: "რა არის ჯვარედინი იოგისა და მენისკის ტრავმა",
+        about: [
+          "წინა ჯვარედინი იოგი მუხლის შიგნით მდებარე იოგია, რომელიც სახსარს სტაბილურობას აძლევს. ის ხშირად ზიანდება სპორტის დროს, უეცარი შემობრუნების, გაჩერების ან ხტომიდან უხერხულად დახტომისას. მენისკი მუხლის შიგნით მდებარე ხრტილოვანი ბალიშია, რომელიც შეიძლება ტრავმის დროს ან ასაკთან ერთად დაზიანდეს.",
+          "ზოგ შემთხვევაში ქირურგი ოპერაციას გირჩევთ, ზოგჯერ კი მკურნალობა ვარჯიშით იწყება. ორივე შემთხვევაში ფიზიოთერაპია მკურნალობის მნიშვნელოვანი ნაწილია.",
+        ],
+        helps: [
+          "შეშუპებისა და ტკივილის შემცირება ოპერაციის ან ტრავმის შემდეგ",
+          "მუხლის სრული გაშლა და მოხრა",
+          "ბარძაყისა და წვივის კუნთების ძალა, განსაკუთრებით ბარძაყის წინა კუნთის",
+          "სიარული ყავარჯნებით და მათზე უარის თქმა ქირურგის თანხმობით",
+          "წონასწორობა და მუხლის კონტროლი ცალ ფეხზე დგომისას",
+          "მომზადება იმ ეტაპისთვის, როცა ექიმი სირბილსა და სპორტში დაბრუნებას დაუშვებს",
+        ],
+        home:
+          "ოპერაციის შემდეგ პირველ კვირებში, როცა ყავარჯნებით დადიხართ და მუხლი შესიებულია, სახლიდან გასვლა რთულია, თუმცა სწორედ ეს პერიოდი ძალიან მნიშვნელოვანია მოძრაობის აღდგენისთვის. სახლში ფიზიოთერაპევტი გეხმარებათ, ეს ადრეული ეტაპი სწორად და უსაფრთხოდ გაიაროთ.",
+        plan:
+          "რეაბილიტაციის ეტაპებსა და დასაშვებ დატვირთვას ქირურგი განსაზღვრავს. პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა ოპერაციის აღწერას და ექიმის მითითებებს, აფასებს მუხლის მოძრაობას, შეშუპებასა და სიარულს. ბოლო ეტაპებზე, როცა სპორტული ვარჯიში საჭიროა, ფიზიოთერაპევტი გეტყვით, საჭიროა თუ არა სპორტული დარბაზი.",
+        caution:
+          "თუ მუხლი უეცრად ძლიერ შესივდა, \"დაიკეტა\" და ვეღარ შლით, ჭრილობა გაწითლდა, ან სიცხე მოგეცათ, მიმართეთ ქირურგს. წვივის უეცარი შეშუპების და ტკივილის, მკერდის ტკივილის ან სუნთქვის გაძნელების დროს დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "როდის უნდა დაიწყოს რეაბილიტაცია ოპერაციის შემდეგ?",
+            answer:
+              "ხშირად ოპერაციიდან მალევე, ქირურგის მითითებით. ადრეულ ეტაპზე ძირითადი მიზანია შეშუპების შემცირება და მუხლის მოძრაობის აღდგენა. დაწყების დრო ქირურგთან შეათანხმეთ.",
+          },
+          {
+            question: "ოპერაციის გარეშეც მუშაობთ?",
+            answer:
+              "დიახ. თუ ექიმმა მკურნალობის დაწყება ვარჯიშით გირჩიათ, ფიზიოთერაპევტი მუშაობს ძალაზე, წონასწორობასა და მუხლის კონტროლზე და ექიმის რეკომენდაციებს მიჰყვება.",
+          },
+          {
+            question: "როდის შევძლებ სპორტში დაბრუნებას?",
+            answer:
+              "ეს თითოეულ ადამიანთან განსხვავებულია და ქირურგი წყვეტს. ფიზიოთერაპევტი ამოწმებს ძალასა და მუხლის კონტროლს და გამზადებთ ამ ეტაპისთვის.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Травма колена: крестообразная связка и мениск",
+        title: "Травма крестообразной связки и мениска: реабилитация на дому в Тбилиси",
+        description:
+          "Реабилитация на дому в Тбилиси после реконструкции передней крестообразной связки колена или операции на мениске: отёк, подвижность, сила и ходьба.",
+        focus:
+          "После травмы крестообразной связки или мениска физиотерапевт работает с пациентом над уменьшением отёка, восстановлением подвижности колена, силой мышц бедра и ходьбой. После операции программа идёт по этапам, по указаниям хирурга.",
+        aboutHeading: "Что такое травма крестообразной связки и мениска",
+        about: [
+          "Передняя крестообразная связка находится внутри колена и придаёт суставу устойчивость. Она часто повреждается во время спорта, при резком повороте, остановке или неудачном приземлении после прыжка. Мениск является хрящевой прокладкой внутри колена, которая может повредиться при травме или с возрастом.",
+          "В одних случаях хирург рекомендует операцию, в других лечение начинают с упражнений. В обоих случаях физиотерапия является важной частью лечения.",
+        ],
+        helps: [
+          "Уменьшение отёка и боли после операции или травмы",
+          "Полное разгибание и сгибание колена",
+          "Сила мышц бедра и голени, особенно передней мышцы бедра",
+          "Ходьба на костылях и отказ от них с согласия хирурга",
+          "Равновесие и контроль колена при стоянии на одной ноге",
+          "Подготовка к этапу, когда врач разрешит бег и возвращение в спорт",
+        ],
+        home:
+          "В первые недели после операции, когда вы ходите на костылях, а колено отекает, выходить из дома трудно, хотя именно этот период очень важен для восстановления подвижности. Дома физиотерапевт помогает пройти этот ранний этап правильно и безопасно.",
+        plan:
+          "Этапы реабилитации и допустимую нагрузку определяет хирург. На первом визите физиотерапевт знакомится с описанием операции и рекомендациями врача, оценивает подвижность колена, отёк и ходьбу. На последних этапах, когда нужны спортивные упражнения, физиотерапевт скажет, нужен ли спортивный зал.",
+        caution:
+          "Если колено внезапно сильно опухло, \"заклинило\" и не разгибается, рана покраснела или поднялась температура, обратитесь к хирургу. При внезапном отёке и боли в голени, боли в груди или затруднённом дыхании звоните 112.",
+        faq: [
+          {
+            question: "Когда начинать реабилитацию после операции?",
+            answer:
+              "Часто вскоре после операции, по указанию хирурга. На раннем этапе главные цели заключаются в уменьшении отёка и восстановлении подвижности колена. Время начала согласуйте с хирургом.",
+          },
+          {
+            question: "Вы работаете и без операции?",
+            answer:
+              "Да. Если врач рекомендовал начать лечение с упражнений, физиотерапевт работает над силой, равновесием и контролем колена и следует рекомендациям врача.",
+          },
+          {
+            question: "Когда я смогу вернуться в спорт?",
+            answer:
+              "У всех по-разному, и решает хирург. Физиотерапевт проверяет силу и контроль колена и готовит вас к этому этапу.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Knee injury: cruciate ligament and meniscus",
+        title: "Cruciate Ligament and Meniscus Injury: Rehabilitation at Home in Tbilisi",
+        description:
+          "Home rehabilitation in Tbilisi after ACL reconstruction or meniscus surgery: swelling, knee movement, strength and walking.",
+        focus:
+          "After a cruciate ligament or meniscus injury, the physiotherapist works with the patient on reducing swelling, getting the knee moving again, thigh strength and walking. After surgery the programme moves in stages, following the surgeon's instructions.",
+        aboutHeading: "What a cruciate ligament or meniscus injury is",
+        about: [
+          "The anterior cruciate ligament (ACL) sits inside the knee and keeps the joint stable. It is often injured in sport, during a sudden turn or stop, or when landing badly from a jump. The meniscus is a cushion of cartilage inside the knee that can tear in an injury or with age.",
+          "Sometimes the surgeon recommends an operation, and sometimes treatment starts with exercise. Either way, physiotherapy is an important part of the treatment.",
+        ],
+        helps: [
+          "Reducing swelling and pain after surgery or injury",
+          "Fully straightening and bending the knee",
+          "Thigh and calf strength, especially the front thigh muscle",
+          "Walking on crutches and coming off them once the surgeon agrees",
+          "Balance and knee control when standing on one leg",
+          "Preparing for the stage when the doctor allows running and a return to sport",
+        ],
+        home:
+          "In the first weeks after surgery, on crutches and with a swollen knee, leaving the house is hard, yet this is a very important period for getting movement back. At home the physiotherapist helps you through this early stage correctly and safely.",
+        plan:
+          "The surgeon decides on the stages of rehabilitation and the load allowed. At the first visit the physiotherapist reads the operation notes and the doctor's advice and assesses knee movement, swelling and walking. In the later stages, when sport-specific training is needed, the physiotherapist will tell you whether a gym is needed.",
+        caution:
+          "If the knee suddenly swells a lot, locks and won't straighten, the wound turns red or you get a fever, see your surgeon. With sudden swelling and pain in the calf, chest pain or difficulty breathing, call 112.",
+        faq: [
+          {
+            question: "When should rehabilitation start after surgery?",
+            answer:
+              "Often soon after the operation, as the surgeon advises. In the early stage the main aims are to reduce swelling and get the knee moving. Agree on the start with your surgeon.",
+          },
+          {
+            question: "Do you also work without surgery?",
+            answer:
+              "Yes. If the doctor recommended starting with exercise, the physiotherapist works on strength, balance and knee control and follows the doctor's advice.",
+          },
+          {
+            question: "When can I go back to sport?",
+            answer:
+              "It differs for everyone, and the surgeon decides. The physiotherapist checks strength and knee control and prepares you for that stage.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "mkhris-tkivili",
+    copy: {
+      ka: {
+        conditionTitle: "მხრის ტკივილი და მხრის სახსრის შეზღუდული მოძრაობა",
+        title: "მხრის ტკივილი და \"გაყინული მხარი\": ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "მხრის ტკივილი, \"გაყინული მხარი\" (ადჰეზიური კაფსულიტი) და მხრის სახსრის შეზღუდული მოძრაობა: ფიზიოთერაპია ბინაზე, თბილისში.",
+        focus:
+          "მხრის ტკივილის დროს ფიზიოთერაპევტი პაციენტთან მუშაობს ტკივილის შემსუბუქებაზე, მხრის მოძრაობის აღდგენასა და იმ კუნთების გაძლიერებაზე, რომლებიც მხარს აკონტროლებს. მიზანია, რომ ადამიანმა ისევ შეძლოს ხელის აწევა, ჩაცმა, თმის დავარცხნა და თაროდან ნივთის აღება.",
+        aboutHeading: "რატომ სტკივა მხარი",
+        about: [
+          "მხრის ტკივილის ხშირი მიზეზებია მხრის კუნთებისა და მყესების გადატვირთვა ან დაზიანება (მაგალითად, როტატორული მანჟეტის დაზიანება), სახსრის ართროზი და \"გაყინული მხარი\", ანუ ადჰეზიური კაფსულიტი. გაყინული მხრის დროს სახსრის გარსი იჭიმება და ტკივილთან ერთად მხრის მოძრაობა თანდათან იზღუდება.",
+          "მიზეზს ექიმი ადგენს, საჭიროების შემთხვევაში ულტრაბგერითი ან სხვა გამოკვლევით. ფიზიოთერაპია ექიმის დასკვნაზე დაყრდნობით იგეგმება.",
+        ],
+        helps: [
+          "მხრის მოძრაობის ეტაპობრივი აღდგენა ტკივილის ფარგლებში",
+          "მხრისა და ბეჭის კუნთების გაძლიერება",
+          "ტკივილის შემსუბუქება ვარჯიშით და მანუალური ტექნიკებით",
+          "ყოველდღიური მოძრაობები: ჩაცმა, დაბანა, თმის დავარცხნა, ხელის აწევა",
+          "ძილის დროს მხრის სწორი პოზიცია",
+          "იმ ჩვევების კორექცია, რომლებიც მხარს ტვირთავს, მაგალითად ტანადობა კომპიუტერთან",
+        ],
+        home:
+          "მხრის ტკივილი ხშირად ხელს გიშლით ყოველდღიურ საქმეებში სახლში: ჩაცმაში, ზედა თაროსთან, ძილისას. ფიზიოთერაპევტი სახლში ხედავს, რომელი მოძრაობა გიჭირთ, და ვარჯიშებს არჩევს ისე, რომ ისინი მარტივად ჩაჯდეს თქვენს დღეში.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა ექიმის დასკვნას და გამოკვლევის შედეგებს, თუ გაქვთ, და აფასებს მხრის მოძრაობასა და ძალას. გაყინული მხრის დროს გაუმჯობესება ხშირად ნელა მიდის, ამიტომ მნიშვნელოვანია რეგულარული ვარჯიში სახლში.",
+        caution:
+          "თუ მხრის ან ხელის ტკივილს თან ახლავს მკერდის ტკივილი, სუნთქვის გაძნელება, ოფლიანობა ან გულისრევა, დაუყოვნებლივ დარეკეთ 112-ზე: ეს შეიძლება გულის პრობლემის ნიშანი იყოს. თუ დაცემის შემდეგ ხელს ვეღარ სწევთ ან მხარი დეფორმირებულია, მიმართეთ ექიმს.",
+        faq: [
+          {
+            question: "უნდა ვამოძრაოთ მტკივანი მხარი?",
+            answer:
+              "უმეტეს შემთხვევაში დიახ, მაგრამ სწორად შერჩეული მოძრაობით. მხრის სრული დასვენება ხშირად სახსრის გაშეშებას იწვევს. ფიზიოთერაპევტი შეგირჩევთ ვარჯიშებს, რომლებიც ტკივილს არ ამწვავებს.",
+          },
+          {
+            question: "რა არის \"გაყინული მხარი\"?",
+            answer:
+              "ეს ადჰეზიური კაფსულიტის სახელია: მხრის სახსრის გარსი იჭიმება და მოძრაობა თანდათან იზღუდება. დიაგნოზს ექიმი სვამს. ფიზიოთერაპია მოძრაობის აღდგენასა და ტკივილის მართვაზე მუშაობს.",
+          },
+          {
+            question: "მხრის ოპერაციის შემდეგაც მუშაობთ?",
+            answer:
+              "დიახ. ოპერაციის შემდეგ ფიზიოთერაპევტი ქირურგის მითითებებს მიჰყვება: რა მოძრაობებია დასაშვები და როდის შეიძლება ორთეზის მოხსნა.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Боль в плече и ограничение движений в плечевом суставе",
+        title: "Боль в плече и \"замороженное плечо\": физиотерапия на дому в Тбилиси",
+        description:
+          "Боль в плече, \"замороженное плечо\" (адгезивный капсулит) и ограничение движений в плечевом суставе: физиотерапия на дому в Тбилиси.",
+        focus:
+          "При боли в плече физиотерапевт работает с пациентом над облегчением боли, восстановлением движений плеча и укреплением мышц, которые управляют плечом. Цель в том, чтобы человек снова мог поднимать руку, одеваться, причёсываться и доставать вещи с полки.",
+        aboutHeading: "Почему болит плечо",
+        about: [
+          "Частые причины боли в плече: перегрузка или повреждение мышц и сухожилий плеча (например, вращательной манжеты), артроз сустава и \"замороженное плечо\", то есть адгезивный капсулит. При замороженном плече капсула сустава уплотняется, и вместе с болью движения плеча постепенно ограничиваются.",
+          "Причину устанавливает врач, при необходимости с помощью УЗИ или другого обследования. Физиотерапию планируют на основе заключения врача.",
+        ],
+        helps: [
+          "Постепенное восстановление движений плеча в пределах боли",
+          "Укрепление мышц плеча и лопатки",
+          "Облегчение боли с помощью упражнений и мануальных техник",
+          "Повседневные движения: одевание, мытьё, причёсывание, подъём руки",
+          "Правильное положение плеча во время сна",
+          "Коррекция привычек, которые нагружают плечо, например осанки за компьютером",
+        ],
+        home:
+          "Боль в плече часто мешает в повседневных делах дома: одеваться, тянуться к верхней полке, спать. Дома физиотерапевт видит, какие движения даются вам трудно, и подбирает упражнения так, чтобы они легко вписались в ваш день.",
+        plan:
+          "На первом визите физиотерапевт знакомится с заключением врача и результатами обследований, если они есть, и оценивает движения и силу плеча. При замороженном плече улучшение часто идёт медленно, поэтому важны регулярные упражнения дома.",
+        caution:
+          "Если боль в плече или руке сопровождается болью в груди, затруднённым дыханием, потливостью или тошнотой, сразу звоните 112: это может быть признаком проблемы с сердцем. Если после падения вы не можете поднять руку или плечо деформировано, обратитесь к врачу.",
+        faq: [
+          {
+            question: "Нужно ли двигать больным плечом?",
+            answer:
+              "В большинстве случаев да, но правильно подобранными движениями. Полный покой часто приводит к скованности сустава. Физиотерапевт подберёт упражнения, которые не усиливают боль.",
+          },
+          {
+            question: "Что такое \"замороженное плечо\"?",
+            answer:
+              "Так называют адгезивный капсулит: капсула плечевого сустава уплотняется, и движения постепенно ограничиваются. Диагноз ставит врач. Физиотерапия работает над восстановлением движений и облегчением боли.",
+          },
+          {
+            question: "Вы работаете и после операции на плече?",
+            answer:
+              "Да. После операции физиотерапевт следует указаниям хирурга о том, какие движения допустимы и когда можно снять ортез.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Shoulder pain and stiff shoulder",
+        title: "Shoulder Pain and Frozen Shoulder: Physiotherapy at Home in Tbilisi",
+        description:
+          "Shoulder pain, frozen shoulder (adhesive capsulitis) and limited shoulder movement: physiotherapy at home in Tbilisi.",
+        focus:
+          "With shoulder pain, the physiotherapist works with the patient on easing pain, getting the shoulder moving again and strengthening the muscles that control it. The aim is to raise the arm, get dressed, comb your hair and reach a shelf again.",
+        aboutHeading: "Why a shoulder hurts",
+        about: [
+          "Common causes of shoulder pain are overload or injury of the shoulder muscles and tendons (for example the rotator cuff), arthrosis of the joint and frozen shoulder, or adhesive capsulitis. In a frozen shoulder the joint capsule tightens, and along with pain the shoulder gradually moves less.",
+          "The doctor finds the cause, with an ultrasound or another test if needed. Physiotherapy is planned from the doctor's findings.",
+        ],
+        helps: [
+          "Gradually getting the shoulder moving again within the limits of pain",
+          "Strengthening the shoulder and shoulder-blade muscles",
+          "Easing pain with exercise and hands-on techniques",
+          "Everyday movements: dressing, washing, combing hair, raising the arm",
+          "A comfortable shoulder position for sleep",
+          "Changing habits that strain the shoulder, such as posture at the computer",
+        ],
+        home:
+          "Shoulder pain often gets in the way of everyday things at home: dressing, reaching a high shelf, sleeping. At home the physiotherapist sees which movements are hard for you and picks exercises that fit easily into your day.",
+        plan:
+          "At the first visit the physiotherapist reads the doctor's report and any test results you have and assesses the shoulder's movement and strength. With a frozen shoulder, improvement is often slow, so regular exercise at home matters.",
+        caution:
+          "If shoulder or arm pain comes with chest pain, difficulty breathing, sweating or nausea, call 112 straight away: it can be a sign of a heart problem. If you can't raise your arm after a fall or the shoulder looks out of shape, see a doctor.",
+        faq: [
+          {
+            question: "Should I move a painful shoulder?",
+            answer:
+              "In most cases yes, with well-chosen movements. Resting the shoulder completely often makes the joint stiff. The physiotherapist picks exercises that don't make the pain worse.",
+          },
+          {
+            question: "What is a frozen shoulder?",
+            answer:
+              "It's the common name for adhesive capsulitis: the shoulder joint capsule tightens and movement gradually becomes limited. The doctor makes the diagnosis. Physiotherapy works on getting movement back and managing pain.",
+          },
+          {
+            question: "Do you also work after shoulder surgery?",
+            answer:
+              "Yes. After surgery the physiotherapist follows the surgeon's instructions on which movements are allowed and when the brace can come off.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "kisris-tkivili",
+    copy: {
+      ka: {
+        conditionTitle: "კისრის ტკივილი და კისრის ოსტეოქონდროზი",
+        title: "კისრის ტკივილი და ოსტეოქონდროზი: ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "კისრის ტკივილი, კისრის ოსტეოქონდროზი და კისრის დაჭიმულობა: ფიზიოთერაპია ბინაზე, თბილისში. ვარჯიშები, მანუალური ტექნიკები და ტანადობის კორექცია.",
+        focus:
+          "კისრის ტკივილის დროს ფიზიოთერაპევტი პაციენტთან მუშაობს ტკივილისა და დაჭიმულობის შემცირებაზე, კისრის მოძრაობის აღდგენაზე და კისრისა და ზედა ზურგის კუნთების გაძლიერებაზე. დიდი ყურადღება ეთმობა ყოველდღიურ ჩვევებს: როგორ ზიხართ, მუშაობთ და გძინავთ.",
+        aboutHeading: "რატომ სტკივა კისერი",
+        about: [
+          "კისრის ტკივილი ძალიან გავრცელებულია. ხშირად ის დაკავშირებულია კუნთების დაჭიმულობასთან, დიდხანს ერთ პოზაში ჯდომასთან კომპიუტერთან ან ტელეფონთან, ან კისრის ხერხემალში ასაკობრივ ცვლილებებთან, რომლებსაც ხშირად ოსტეოქონდროზს უწოდებენ. ტკივილი შეიძლება გადაეცეს მხარსა და თავში.",
+          "უმეტეს შემთხვევაში კისრის ტკივილი სერიოზული დაავადების ნიშანი არ არის, თუმცა თუ ის ტრავმის შემდეგ დაიწყო, ან ხელში დაბუჟება და სისუსტე გაქვთ, ჯერ ექიმს მიმართეთ.",
+        ],
+        helps: [
+          "კისრისა და მხრების კუნთების დაჭიმულობის შემცირება",
+          "კისრის მოძრაობის აღდგენა: თავის მობრუნება და დახრა",
+          "კისრისა და ზედა ზურგის ღრმა კუნთების გაძლიერება",
+          "ტკივილის შემსუბუქება ვარჯიშით, მასაჟითა და მანუალური ტექნიკებით",
+          "სამუშაო ადგილის და ტანადობის კორექცია: სკამი, მონიტორი, ტელეფონის გამოყენება",
+          "მარტივი ვარჯიშები, რომლებიც დღის განმავლობაში შეგიძლიათ შეასრულოთ",
+        ],
+        home:
+          "კისრის ტკივილი ხშირად იმ გარემოსთან არის დაკავშირებული, სადაც დღის უმეტეს ნაწილს ატარებთ. სახლში ფიზიოთერაპევტი ხედავს თქვენს სამუშაო ადგილს, სკამსა და საწოლს და გირჩევთ კონკრეტულ ცვლილებებს, რომლებიც ტკივილს ამცირებს.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი გეკითხებათ, როდის და როგორ დაიწყო ტკივილი, ეცნობა ექიმის დასკვნას და გამოკვლევებს, თუ გაქვთ, და აფასებს კისრის მოძრაობასა და ტანადობას. შემდეგ კი ვარჯიშებს გირჩევთ, რომლებიც თქვენს მდგომარეობას შეესაბამება.",
+        caution:
+          "თუ კისრის ტკივილი ტრავმის, მაგალითად ავარიის ან დაცემის შემდეგ დაიწყო, ან თან ახლავს ხელებში დაბუჟება და სისუსტე, მიმართეთ ექიმს. ძალიან ძლიერი თავის ტკივილის, სიცხისა და კისრის გაშეშების ერთად გამოჩენისას, ან თავბრუსხვევასთან ერთად მეტყველების ან მხედველობის დარღვევისას, დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "რა არის კისრის ოსტეოქონდროზი?",
+            answer:
+              "ასე ხშირად უწოდებენ კისრის ხერხემალში ასაკობრივ ცვლილებებს. ეს ცვლილებები ბევრ ადამიანს აქვს და ყოველთვის ტკივილს არ იწვევს. ვარჯიში გეხმარებათ, შეინარჩუნოთ კისრის მოძრაობა და შეამციროთ ტკივილი.",
+          },
+          {
+            question: "მასაჟი საკმარისია?",
+            answer:
+              "მასაჟმა შეიძლება დროებით შეამსუბუქოს დაჭიმულობა, მაგრამ ხანგრძლივი შედეგისთვის მნიშვნელოვანია ვარჯიში და ყოველდღიური ჩვევების შეცვლა. ფიზიოთერაპევტი ამ მეთოდებს აერთიანებს.",
+          },
+          {
+            question: "რამდენ ხანში შემიმსუბუქდება ტკივილი?",
+            answer:
+              "ეს ადამიანზე და ტკივილის მიზეზზეა დამოკიდებული, ამიტომ ვადებს წინასწარ არ ვპირდებით. ფიზიოთერაპევტი პროგრესს ყოველ ვიზიტზე აფასებს და პროგრამას შესაბამისად ცვლის.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Боль в шее и шейный остеохондроз",
+        title: "Боль в шее и шейный остеохондроз: физиотерапия на дому в Тбилиси",
+        description:
+          "Боль в шее, шейный остеохондроз и напряжение в шее: физиотерапия на дому в Тбилиси. Упражнения, мануальные техники и коррекция осанки.",
+        focus:
+          "При боли в шее физиотерапевт работает с пациентом над уменьшением боли и напряжения, восстановлением подвижности шеи и укреплением мышц шеи и верхней части спины. Большое внимание уделяется повседневным привычкам: как вы сидите, работаете и спите.",
+        aboutHeading: "Почему болит шея",
+        about: [
+          "Боль в шее встречается очень часто. Нередко она связана с напряжением мышц, долгим сидением в одной позе за компьютером или с телефоном, или с возрастными изменениями в шейном отделе позвоночника, которые часто называют остеохондрозом. Боль может отдавать в плечо и голову.",
+          "В большинстве случаев боль в шее не является признаком серьёзного заболевания, но если она началась после травмы или у вас онемение и слабость в руке, сначала обратитесь к врачу.",
+        ],
+        helps: [
+          "Уменьшение напряжения мышц шеи и плеч",
+          "Восстановление подвижности шеи: повороты и наклоны головы",
+          "Укрепление глубоких мышц шеи и верхней части спины",
+          "Облегчение боли с помощью упражнений, массажа и мануальных техник",
+          "Коррекция рабочего места и осанки: стул, монитор, использование телефона",
+          "Простые упражнения, которые можно делать в течение дня",
+        ],
+        home:
+          "Боль в шее часто связана с обстановкой, в которой вы проводите большую часть дня. Дома физиотерапевт видит ваше рабочее место, стул и кровать и подсказывает конкретные изменения, которые уменьшают боль.",
+        plan:
+          "На первом визите физиотерапевт спросит, когда и как началась боль, познакомится с заключением врача и обследованиями, если они есть, и оценит подвижность шеи и осанку. Затем он порекомендует упражнения, которые подходят вашему состоянию.",
+        caution:
+          "Если боль в шее началась после травмы, например аварии или падения, или сопровождается онемением и слабостью в руках, обратитесь к врачу. При очень сильной головной боли вместе с температурой и скованностью шеи или при головокружении вместе с нарушением речи или зрения звоните 112.",
+        faq: [
+          {
+            question: "Что такое шейный остеохондроз?",
+            answer:
+              "Так часто называют возрастные изменения в шейном отделе позвоночника. Такие изменения есть у многих людей и не всегда вызывают боль. Упражнения помогают сохранить подвижность шеи и уменьшить боль.",
+          },
+          {
+            question: "Достаточно ли массажа?",
+            answer:
+              "Массаж может временно снять напряжение, но для долгого эффекта важны упражнения и изменение повседневных привычек. Физиотерапевт сочетает эти методы.",
+          },
+          {
+            question: "Через сколько времени станет легче?",
+            answer:
+              "Это зависит от человека и причины боли, поэтому сроков заранее мы не обещаем. Физиотерапевт оценивает прогресс на каждом визите и меняет программу.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Neck pain and cervical spondylosis",
+        title: "Neck Pain and Cervical Spondylosis: Physiotherapy at Home in Tbilisi",
+        description:
+          "Neck pain, cervical spondylosis (often called osteochondrosis) and a stiff neck: physiotherapy at home in Tbilisi. Exercise, hands-on techniques and posture.",
+        focus:
+          "With neck pain, the physiotherapist works with the patient on easing pain and tension, getting the neck moving again and strengthening the neck and upper-back muscles. A lot of attention goes to everyday habits: how you sit, work and sleep.",
+        aboutHeading: "Why a neck hurts",
+        about: [
+          "Neck pain is very common. It is often linked to muscle tension, sitting for long periods in one position at a computer or on the phone, or age-related changes in the neck part of the spine, often called osteochondrosis in Georgia and Russia. The pain can spread to the shoulder and head.",
+          "In most cases neck pain is not a sign of a serious illness, but if it started after an injury, or you have numbness and weakness in your arm, see a doctor first.",
+        ],
+        helps: [
+          "Reducing tension in the neck and shoulder muscles",
+          "Getting the neck moving again: turning and tilting the head",
+          "Strengthening the deep muscles of the neck and upper back",
+          "Easing pain with exercise, massage and hands-on techniques",
+          "Adjusting your workplace and posture: chair, screen, phone use",
+          "Simple exercises you can do during the day",
+        ],
+        home:
+          "Neck pain is often tied to where you spend most of your day. At home the physiotherapist sees your desk, chair and bed and suggests specific changes that ease the pain.",
+        plan:
+          "At the first visit the physiotherapist asks when and how the pain started, reads any doctor's report and test results, and assesses neck movement and posture. They then suggest exercises that suit your condition.",
+        caution:
+          "If neck pain started after an injury, such as a car accident or a fall, or comes with numbness and weakness in the arms, see a doctor. With a very severe headache together with fever and a stiff neck, or dizziness with trouble speaking or seeing, call 112.",
+        faq: [
+          {
+            question: "What is cervical osteochondrosis?",
+            answer:
+              "It's a common name for age-related changes in the neck part of the spine. Many people have these changes, and they don't always cause pain. Exercise helps keep the neck moving and ease pain.",
+          },
+          {
+            question: "Is massage enough?",
+            answer:
+              "Massage can ease tension for a while, but for a lasting effect exercise and changes to everyday habits matter. The physiotherapist combines these methods.",
+          },
+          {
+            question: "How soon will the pain ease?",
+            answer:
+              "It depends on the person and the cause of the pain, so we don't promise timelines in advance. The physiotherapist checks progress at every visit and adjusts the programme.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "suntkviti-reabilitatsia",
+    copy: {
+      ka: {
+        conditionTitle: "სუნთქვითი რეაბილიტაცია პნევმონიისა და ხანგრძლივი ავადმყოფობის შემდეგ",
+        title: "სუნთქვითი რეაბილიტაცია სახლში, თბილისში: პნევმონიისა და ხანგრძლივი ავადმყოფობის შემდეგ",
+        description:
+          "სუნთქვითი რეაბილიტაცია ბინაზე, თბილისში, პნევმონიის, COVID-19-ის, ოპერაციის ან ხანგრძლივი ჰოსპიტალიზაციის შემდეგ: სუნთქვითი ვარჯიშები, ძალა და გამძლეობა.",
+        focus:
+          "სუნთქვითი რეაბილიტაციის დროს ფიზიოთერაპევტი პაციენტთან მუშაობს სუნთქვით ვარჯიშებზე, ნახველის მოცილების ტექნიკებზე და იმ ძალისა და გამძლეობის დაბრუნებაზე, რომელიც ხანგრძლივი ავადმყოფობის დროს დაიკარგა. მიზანია, რომ ადამიანმა ნაკლები ქოშინით შეძლოს სიარული და ყოველდღიური საქმეების გაკეთება.",
+        aboutHeading: "როდის არის საჭირო სუნთქვითი რეაბილიტაცია",
+        about: [
+          "პნევმონიის, COVID-19-ის, დიდი ოპერაციის ან საავადმყოფოში ხანგრძლივად წოლის შემდეგ ბევრი ადამიანი გრძნობს ქოშინს, სისუსტეს და სწრაფად იღლება, თუნდაც მცირე დატვირთვისას, მაგალითად ოთახში გავლისას ან ჩაცმისას.",
+          "სუნთქვითი რეაბილიტაცია ასევე შეიძლება ურჩიონ ფილტვების ქრონიკული დაავადების მქონე ადამიანებს, მაგალითად ფილტვების ქრონიკული ობსტრუქციული დაავადების (ფქოდ) დროს. მკურნალობას, მათ შორის ჟანგბადის საჭიროებას, ექიმი განსაზღვრავს.",
+        ],
+        helps: [
+          "სუნთქვითი ვარჯიშები და ღრმა სუნთქვა",
+          "ნახველის მოცილების ტექნიკები, თუ ექიმმა ურჩია",
+          "ქოშინის მართვა სიარულისა და ყოველდღიური საქმეების დროს",
+          "ფეხებისა და ხელების ძალის თანდათანობითი აღდგენა",
+          "გამძლეობა: სიარულის მანძილისა და ხანგრძლივობის ეტაპობრივი ზრდა",
+          "სხეულის პოზიციები, რომლებიც სუნთქვას აადვილებს",
+        ],
+        home:
+          "ავადმყოფობის შემდეგ, როცა ქოშინი და სისუსტე ჯერ კიდევ თან გდევთ, კლინიკამდე მისვლა თავისთავად დიდი დატვირთვაა. სახლში ფიზიოთერაპევტი ვარჯიშს იმ დატვირთვით იწყებს, რაც ახლა შეგიძლიათ, და ავარჯიშებს იმ საქმეებს, რომლებიც ყოველდღიურად გჭირდებათ, მაგალითად ოთახიდან ოთახში გადასვლას და კიბეს.",
+        plan:
+          "რეაბილიტაციის დაწყების დრო და დასაშვები დატვირთვა მკურნალ ექიმთან შეათანხმეთ. პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა გაწერის ფურცელს (ეპიკრიზს) და ექიმის მითითებებს, აფასებს სუნთქვას, სიარულსა და ძალას. თუ სისხლში ჟანგბადის დონეს ზომავთ, ვარჯიშის დროს მასაც აკვირდება.",
+        caution:
+          "ბინაზე ფიზიოთერაპია გეგმური მომსახურებაა. თუ მოსვენებულ მდგომარეობაში ქოშინი გაძლიერდა, ტუჩები ან თითები გალურჯდა, მკერდში ტკივილი ან დაბნეულობა გაჩნდა, დაუყოვნებლივ დარეკეთ 112-ზე. სიცხის ხელახლა მოცემისას ან ხველის გაძლიერებისას ექიმს მიმართეთ.",
+        faq: [
+          {
+            question: "როდის შეიძლება დაიწყოს სუნთქვითი რეაბილიტაცია?",
+            answer:
+              "ხშირად საავადმყოფოდან გაწერის შემდეგ, როცა მწვავე პერიოდი გავიდა. დრო მკურნალ ექიმთან შეათანხმეთ. ფიზიოთერაპევტი დატვირთვას იმის მიხედვით არჩევს, რა შეგიძლიათ ახლა.",
+          },
+          {
+            question: "ჟანგბადზე ვარ. შეიძლება ვარჯიში?",
+            answer:
+              "ხშირად დიახ, ექიმის მითითებების ფარგლებში. ჟანგბადის რეჟიმს ექიმი განსაზღვრავს, ფიზიოთერაპევტი კი ვარჯიშის დროს მის მითითებებს მიჰყვება და მდგომარეობას აკვირდება.",
+          },
+          {
+            question: "ფილტვების ქრონიკული დაავადების დროსაც მუშაობთ?",
+            answer:
+              "დიახ, ექიმის რეკომენდაციით. ვარჯიშები ეხმარება ქოშინის მართვასა და ყოველდღიური აქტივობის შენარჩუნებას. მედიკამენტურ მკურნალობას ექიმი განსაზღვრავს.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Дыхательная реабилитация после пневмонии и долгой болезни",
+        title: "Дыхательная реабилитация на дому в Тбилиси: после пневмонии и долгой болезни",
+        description:
+          "Дыхательная реабилитация на дому в Тбилиси после пневмонии, COVID-19, операции или долгой госпитализации: дыхательные упражнения, сила и выносливость.",
+        focus:
+          "При дыхательной реабилитации физиотерапевт работает с пациентом над дыхательными упражнениями, техниками отхождения мокроты и возвращением силы и выносливости, потерянных за время долгой болезни. Цель в том, чтобы человек мог ходить и справляться с повседневными делами с меньшей одышкой.",
+        aboutHeading: "Когда нужна дыхательная реабилитация",
+        about: [
+          "После пневмонии, COVID-19, большой операции или долгого лежания в больнице многие чувствуют одышку и слабость и быстро устают даже от небольшой нагрузки, например пройти по комнате или одеться.",
+          "Дыхательную реабилитацию также могут рекомендовать людям с хроническими заболеваниями лёгких, например с хронической обструктивной болезнью лёгких (ХОБЛ). Лечение, в том числе потребность в кислороде, определяет врач.",
+        ],
+        helps: [
+          "Дыхательные упражнения и глубокое дыхание",
+          "Техники отхождения мокроты, если их рекомендовал врач",
+          "Управление одышкой при ходьбе и повседневных делах",
+          "Постепенное восстановление силы ног и рук",
+          "Выносливость: постепенное увеличение расстояния и времени ходьбы",
+          "Положения тела, которые облегчают дыхание",
+        ],
+        home:
+          "После болезни, пока одышка и слабость ещё сохраняются, сама дорога в клинику становится большой нагрузкой. Дома физиотерапевт начинает с той нагрузки, которая вам сейчас по силам, и тренирует то, что нужно каждый день, например переход из комнаты в комнату и лестницу.",
+        plan:
+          "Время начала реабилитации и допустимую нагрузку согласуйте с лечащим врачом. На первом визите физиотерапевт знакомится с выпиской из больницы и рекомендациями врача, оценивает дыхание, ходьбу и силу. Если вы измеряете уровень кислорода в крови, он следит и за ним во время упражнений.",
+        caution:
+          "Физиотерапия на дому является плановой услугой. Если одышка в покое усилилась, губы или пальцы посинели, появились боль в груди или спутанность сознания, сразу звоните 112. Если снова поднялась температура или усилился кашель, обратитесь к врачу.",
+        faq: [
+          {
+            question: "Когда можно начинать дыхательную реабилитацию?",
+            answer:
+              "Часто после выписки из больницы, когда острый период прошёл. Время согласуйте с лечащим врачом. Физиотерапевт подбирает нагрузку по тому, что вам сейчас по силам.",
+          },
+          {
+            question: "Я на кислороде. Можно ли заниматься?",
+            answer:
+              "Часто да, в рамках указаний врача. Режим кислорода определяет врач, а физиотерапевт во время упражнений следует его указаниям и наблюдает за состоянием.",
+          },
+          {
+            question: "Вы работаете при хронических заболеваниях лёгких?",
+            answer:
+              "Да, по рекомендации врача. Упражнения помогают справляться с одышкой и сохранять повседневную активность. Лекарственное лечение определяет врач.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Breathing rehabilitation after pneumonia or a long illness",
+        title: "Breathing Rehabilitation at Home in Tbilisi after Pneumonia or a Long Illness",
+        description:
+          "Home respiratory rehabilitation in Tbilisi after pneumonia, COVID-19, surgery or a long hospital stay: breathing exercises, strength and stamina.",
+        focus:
+          "In respiratory rehabilitation, the physiotherapist works with the patient on breathing exercises, techniques for clearing phlegm, and rebuilding the strength and stamina lost during a long illness. The aim is to walk and manage everyday tasks with less breathlessness.",
+        aboutHeading: "When breathing rehabilitation is needed",
+        about: [
+          "After pneumonia, COVID-19, a major operation or a long stay in hospital, many people feel breathless and weak and tire quickly even with small efforts, like walking across a room or getting dressed.",
+          "Respiratory rehabilitation may also be recommended for people with a long-term lung condition such as chronic obstructive pulmonary disease (COPD). The doctor decides on treatment, including any need for oxygen.",
+        ],
+        helps: [
+          "Breathing exercises and deep breathing",
+          "Techniques for clearing phlegm, if the doctor recommends them",
+          "Managing breathlessness while walking and doing everyday tasks",
+          "Gradually rebuilding strength in the legs and arms",
+          "Stamina: slowly increasing how far and how long you walk",
+          "Body positions that make breathing easier",
+        ],
+        home:
+          "After an illness, while breathlessness and weakness are still there, getting to a clinic is a big effort in itself. At home the physiotherapist starts at the level you can manage now and practises what you need every day, such as moving between rooms and the stairs.",
+        plan:
+          "Agree on when to start and how much load is allowed with the treating doctor. At the first visit the physiotherapist reads the hospital discharge summary and the doctor's advice and assesses breathing, walking and strength. If you measure your blood oxygen, they keep an eye on it during exercise too.",
+        caution:
+          "Physiotherapy at home is a planned service. If breathlessness at rest gets worse, the lips or fingers turn blue, or chest pain or confusion appears, call 112 straight away. If the fever comes back or the cough gets worse, see your doctor.",
+        faq: [
+          {
+            question: "When can breathing rehabilitation start?",
+            answer:
+              "Often after leaving hospital, once the acute stage is over. Agree on the timing with your treating doctor. The physiotherapist sets the load by what you can manage now.",
+          },
+          {
+            question: "I'm on oxygen. Can I exercise?",
+            answer:
+              "Often yes, within the doctor's instructions. The doctor sets the oxygen regime, and the physiotherapist follows those instructions during exercise and watches how you are doing.",
+          },
+          {
+            question: "Do you work with long-term lung conditions?",
+            answer:
+              "Yes, on the doctor's recommendation. Exercise helps manage breathlessness and keep up everyday activity. The doctor decides on medication.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "khandazmulebi",
+    copy: {
+      ka: {
+        conditionTitle: "ხანდაზმულთა რეაბილიტაცია და დაცემის პრევენცია",
+        title: "ხანდაზმულთა რეაბილიტაცია სახლში, თბილისში: წონასწორობა და დაცემის პრევენცია",
+        description:
+          "ხანდაზმულთა რეაბილიტაცია ბინაზე, თბილისში: წონასწორობა, ფეხების ძალა, უსაფრთხო სიარული და დაცემის პრევენცია საკუთარ სახლში.",
+        focus:
+          "ხანდაზმულ ადამიანებთან ფიზიოთერაპევტი მუშაობს წონასწორობაზე, ფეხების ძალაზე და სახლში უსაფრთხო გადაადგილებაზე. მიზანია, რომ ადამიანმა დამოუკიდებლად და თავდაჯერებულად იაროს და შეამციროს დაცემის რისკი.",
+        aboutHeading: "რატომ ეცემიან ხანდაზმულები",
+        about: [
+          "ასაკთან ერთად კუნთები სუსტდება, წონასწორობა უარესდება და რეაქცია ნელდება. დაცემის რისკს ზრდის მხედველობის დაქვეითება, ზოგიერთი მედიკამენტი, თავბრუსხვევა ადგომისას და სახლში არსებული საფრთხეები: მოცურებადი ხალიჩები, სადენები, ცუდი განათება და სველი სააბაზანო.",
+          "ერთი დაცემის შემდეგ ბევრ ადამიანს ხელახლა დაცემის შიში უჩნდება, ნაკლებად მოძრაობს და კიდევ უფრო სუსტდება. რეგულარული ვარჯიში წონასწორობასა და ძალაზე ამ წრის გარღვევაში ეხმარება.",
+        ],
+        helps: [
+          "წონასწორობის ვარჯიშები დგომისა და სიარულის დროს",
+          "ფეხების ძალა: სკამიდან ადგომა, კიბეზე ასვლა-ჩამოსვლა",
+          "უსაფრთხო სიარული სახლში და, საჭიროების შემთხვევაში, ხელჯოხის ან ვოკერის შერჩევა",
+          "სახლის შემოწმება დაცემის საფრთხეებზე და მარტივი რჩევები, რა შეიცვალოს",
+          "როგორ ადგეთ იატაკიდან დაცემის შემთხვევაში, ან როგორ მოიხმოთ დახმარება",
+          "მარტივი ვარჯიშები, რომლებიც ყოველდღიურად შეგიძლიათ გააკეთოთ",
+        ],
+        home:
+          "ხანდაზმული ადამიანი ყველაზე ხშირად საკუთარ სახლში ეცემა, ამიტომ დაცემის პრევენციისთვის სახლი საუკეთესო ადგილია. ფიზიოთერაპევტი ხედავს კონკრეტულ საფრთხეებს, მაგალითად ზღურბლს, ხალიჩას ან სააბაზანოს, და ვარჯიშებს იმ გზაზე ატარებს, რომელსაც ადამიანი ყოველდღე გადის. ოჯახის წევრს კი ასწავლის, როგორ დაეხმაროს.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი აფასებს წონასწორობას, სიარულსა და ძალას, გეკითხებათ ბოლო დროს მომხდარ დაცემებზე და ათვალიერებს სახლს. თუ გაქვთ ექიმის დასკვნა ან მედიკამენტების სია, მოამზადეთ. დატვირთვა თანდათან იზრდება, ადამიანის შესაძლებლობების მიხედვით.",
+        caution:
+          "თუ დაცემის შემდეგ ძლიერი ტკივილი გაქვთ, ფეხზე ვერ დგებით ან თავი დაარტყით, დარეკეთ 112-ზე. თუ დაცემამდე გული წაგივიდათ, ან თავბრუსხვევა და დაცემა ხშირდება, მიმართეთ ექიმს, რადგან მიზეზი შეიძლება მედიკამენტში ან სხვა დაავადებაში იყოს.",
+        faq: [
+          {
+            question: "რა ასაკიდან ღირს დაცემის პრევენციაზე ფიქრი?",
+            answer:
+              "განსაკუთრებით მაშინ, თუ ადამიანი უკვე დაეცა, ფეხზე დგომისას თავს არამდგრადად გრძნობს, ან დაცემის ეშინია და ამის გამო ნაკლებად მოძრაობს. ასაკზე მეტად სწორედ ეს ნიშნებია მნიშვნელოვანი.",
+          },
+          {
+            question: "შეიძლება ვარჯიში, თუ ადამიანი ძალიან სუსტია?",
+            answer:
+              "დიახ. ვარჯიში იწყება იმ დონიდან, რაც ადამიანს ახლა შეუძლია, მაგალითად სკამზე ჯდომისას ან საყრდენზე დაყრდნობით, და თანდათან რთულდება.",
+          },
+          {
+            question: "ოჯახის წევრს შეუძლია დახმარება?",
+            answer:
+              "დიახ. ფიზიოთერაპევტი ოჯახის წევრს აჩვენებს, როგორ დაეხმაროს ადამიანს ადგომასა და სიარულში უსაფრთხოდ და როგორ ივარჯიშონ ერთად ვიზიტებს შორის.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Реабилитация пожилых и профилактика падений",
+        title: "Реабилитация пожилых на дому в Тбилиси: равновесие и профилактика падений",
+        description:
+          "Реабилитация пожилых людей на дому в Тбилиси: равновесие, сила ног, безопасная ходьба и профилактика падений у себя дома.",
+        focus:
+          "С пожилыми людьми физиотерапевт работает над равновесием, силой ног и безопасным передвижением по дому. Цель в том, чтобы человек ходил самостоятельно и уверенно и снизил риск падений.",
+        aboutHeading: "Почему пожилые люди падают",
+        about: [
+          "С возрастом мышцы слабеют, равновесие ухудшается и реакция замедляется. Риск падений повышают снижение зрения, некоторые лекарства, головокружение при вставании и опасности дома: скользкие ковры, провода, плохое освещение и мокрая ванная.",
+          "После одного падения у многих появляется страх упасть снова, они меньше двигаются и слабеют ещё больше. Регулярные упражнения на равновесие и силу помогают разорвать этот круг.",
+        ],
+        helps: [
+          "Упражнения на равновесие стоя и при ходьбе",
+          "Сила ног: вставание со стула, подъём и спуск по лестнице",
+          "Безопасная ходьба по дому и, если нужно, подбор трости или ходунков",
+          "Проверка дома на опасности для падений и простые советы, что изменить",
+          "Как встать с пола после падения или как позвать на помощь",
+          "Простые упражнения, которые можно делать каждый день",
+        ],
+        home:
+          "Пожилые люди чаще всего падают у себя дома, поэтому дом лучше всего подходит для профилактики падений. Физиотерапевт видит конкретные опасности, например порог, ковёр или ванную, и тренирует ходьбу по тому пути, который человек проходит каждый день. А родственникам показывает, как помогать.",
+        plan:
+          "На первом визите физиотерапевт оценивает равновесие, ходьбу и силу, спрашивает о недавних падениях и осматривает дом. Если есть заключение врача или список лекарств, подготовьте их. Нагрузку увеличивают постепенно, по возможностям человека.",
+        caution:
+          "Если после падения сильная боль, человек не может встать на ногу или ударился головой, звоните 112. Если перед падением была потеря сознания или головокружения и падения участились, обратитесь к врачу, потому что причина может быть в лекарстве или другом заболевании.",
+        faq: [
+          {
+            question: "С какого возраста стоит думать о профилактике падений?",
+            answer:
+              "Особенно если человек уже падал, чувствует себя неустойчиво стоя или боится упасть и поэтому меньше двигается. Эти признаки важнее возраста.",
+          },
+          {
+            question: "Можно ли заниматься, если человек очень слаб?",
+            answer:
+              "Да. Занятия начинают с того уровня, который сейчас по силам, например сидя на стуле или с опорой, и постепенно усложняют.",
+          },
+          {
+            question: "Может ли помогать родственник?",
+            answer:
+              "Да. Физиотерапевт покажет родственнику, как безопасно помогать вставать и ходить и как заниматься вместе между визитами.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Rehabilitation for older people and fall prevention",
+        title: "Rehabilitation for Older People at Home in Tbilisi: Balance and Fall Prevention",
+        description:
+          "Home rehabilitation for older people in Tbilisi: balance, leg strength, safe walking and preventing falls in your own home.",
+        focus:
+          "With older people, the physiotherapist works on balance, leg strength and moving safely around the home. The aim is to walk independently and confidently and lower the risk of falls.",
+        aboutHeading: "Why older people fall",
+        about: [
+          "With age, muscles weaken, balance gets worse and reactions slow down. The risk of falling rises with poorer eyesight, some medicines, dizziness when standing up and hazards at home: slippery rugs, cables, poor lighting and a wet bathroom.",
+          "After one fall, many people become afraid of falling again, move less and get weaker still. Regular balance and strength exercise helps break that cycle.",
+        ],
+        helps: [
+          "Balance exercises when standing and walking",
+          "Leg strength: getting up from a chair, going up and down stairs",
+          "Walking safely at home and, if needed, choosing a cane or walker",
+          "Checking the home for fall hazards, with simple tips on what to change",
+          "How to get up from the floor after a fall, or how to call for help",
+          "Simple exercises you can do every day",
+        ],
+        home:
+          "Older people fall most often in their own home, so the home is the best place for fall prevention. The physiotherapist sees the actual hazards, such as a threshold, a rug or the bathroom, and practises walking along the route the person takes every day. They also show family members how to help.",
+        plan:
+          "At the first visit the physiotherapist assesses balance, walking and strength, asks about recent falls and looks around the home. If you have a doctor's report or a list of medicines, have them ready. The load increases gradually, at the person's own pace.",
+        caution:
+          "If there is severe pain after a fall, the person can't stand or has hit their head, call 112. If they fainted before falling, or dizziness and falls are becoming more frequent, see a doctor, because a medicine or another illness may be the cause.",
+        faq: [
+          {
+            question: "At what age is fall prevention worth thinking about?",
+            answer:
+              "Especially if the person has already fallen, feels unsteady when standing, or is afraid of falling and moves less because of it. These signs matter more than age.",
+          },
+          {
+            question: "Can someone who is very weak still exercise?",
+            answer:
+              "Yes. Exercise starts at the level the person can manage now, for example sitting in a chair or holding on to support, and gradually gets harder.",
+          },
+          {
+            question: "Can a family member help?",
+            answer:
+              "Yes. The physiotherapist shows a family member how to help safely with standing and walking and how to practise together between visits.",
+          },
+        ],
+      },
+    },
+  },
+  {
+    slug: "tsoliti-patsienti",
+    copy: {
+      ka: {
+        conditionTitle: "წოლითი პაციენტის რეაბილიტაცია სახლში",
+        title: "წოლითი პაციენტის რეაბილიტაცია სახლში, თბილისში: საწოლიდან ადგომა და ოჯახის დახმარება",
+        description:
+          "წოლითი პაციენტის ფიზიოთერაპია ბინაზე, თბილისში: პოზიციონირება, სახსრების მოძრაობა, საწოლში დაჯდომა, ადგომა და ოჯახის წევრის სწავლება.",
+        focus:
+          "წოლით პაციენტთან ფიზიოთერაპევტი მუშაობს სახსრების მოძრაობის შენარჩუნებაზე, საწოლში სწორ პოზიციაზე, დაჯდომასა და, თუ შესაძლებელია, ადგომასა და გადაადგილებაზე. ამავე დროს ოჯახის წევრს ასწავლის, როგორ მოუაროს და დაეხმაროს პაციენტს უსაფრთხოდ, საკუთარი ზურგისთვის ზიანის გარეშე.",
+        aboutHeading: "რა ემართება სხეულს ხანგრძლივი წოლისას",
+        about: [
+          "ადამიანი შეიძლება საწოლს მიეჯაჭვოს ინსულტის, მოტეხილობის, მძიმე ავადმყოფობის ან ასაკთან დაკავშირებული სისუსტის შემდეგ. ხანგრძლივი წოლისას კუნთები სწრაფად სუსტდება, სახსრები იშეშება, სუნთქვა ზედაპირული ხდება და კანზე, განსაკუთრებით კუდუსუნსა და ქუსლებზე, ნაწოლების რისკი იზრდება.",
+          "რეაბილიტაცია ეხმარება ამ გართულებების შემცირებას და იმ უნარების შენარჩუნებას ან აღდგენას, რაც პაციენტს ჯერ კიდევ შეუძლია. ნაწოლების მკურნალობასა და ჭრილობის მოვლას ექიმი ან ექთანი ახორციელებს.",
+        ],
+        helps: [
+          "საწოლში სწორი პოზიცია და რეგულარული გადაბრუნება ნაწოლების რისკის შესამცირებლად",
+          "სახსრების პასიური და აქტიური მოძრაობა გაშეშების თავიდან ასაცილებლად",
+          "სუნთქვითი ვარჯიშები",
+          "საწოლში დაჯდომა, საწოლის კიდეზე ჯდომა და, თუ შესაძლებელია, ფეხზე დადგომა",
+          "საწოლიდან სკამზე ან ეტლზე უსაფრთხოდ გადასვლა",
+          "ოჯახის წევრის სწავლება: როგორ გადააბრუნოს, წამოსვას და გადაიყვანოს პაციენტი",
+        ],
+        home:
+          "წოლითი პაციენტისთვის სახლიდან გასვლა ხშირად თითქმის შეუძლებელია, ამიტომ რეაბილიტაცია სახლში ბუნებრივი არჩევანია. ფიზიოთერაპევტი ხედავს საწოლს, ოთახსა და იმ აღჭურვილობას, რაც უკვე გაქვთ, და გეტყვით, რა შეიძლება გამოგადგეთ, მაგალითად ფუნქციური საწოლი ან ლეიბი. ოჯახის წევრი კი სწავლობს იმ პირობებში, სადაც ყოველდღე უწევს დახმარება.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი ეცნობა პაციენტის დიაგნოზს, გაწერის ფურცელსა და ექიმის მითითებებს, აფასებს, რა მოძრაობები შეუძლია პაციენტს, და ოჯახთან ერთად ადგენს რეალისტურ მიზნებს. ზოგ პაციენტთან მიზანი ადგომა და სიარულია, ზოგთან კი გართულებების თავიდან აცილება და კომფორტი.",
+        caution:
+          "თუ პაციენტს სიცხე მისცა, სუნთქვა გაუძნელდა, წვივი უეცრად შეუსივდა ან გაწითლდა, ან უეცარი დაბნეულობა გაუჩნდა, მიმართეთ ექიმს, ხოლო მძიმე მდგომარეობის დროს დარეკეთ 112-ზე. თუ კანზე გაჩნდა გაწითლებული ადგილი, რომელიც არ ქრება, ან ჭრილობა, აცნობეთ ექიმს ან ექთანს.",
+        faq: [
+          {
+            question: "აქვს თუ არა აზრი რეაბილიტაციას, თუ პაციენტი ვეღარ დადის?",
+            answer:
+              "დიახ. მაშინაც კი, თუ სიარული ახლა მიზანი არ არის, რეაბილიტაცია ეხმარება სახსრების გაშეშებისა და ნაწოლების რისკის შემცირებას, საწოლში დაჯდომას და პაციენტისა და ოჯახის ყოველდღიურობის გაადვილებას.",
+          },
+          {
+            question: "რას ასწავლით ოჯახის წევრს?",
+            answer:
+              "როგორ გადააბრუნოს პაციენტი, როგორ დასვას და გადაიყვანოს საწოლიდან სკამზე ისე, რომ არც პაციენტი დაზიანდეს და არც თავად დაიზიანოს ზურგი, და რომელი მარტივი ვარჯიშები გააკეთონ ვიზიტებს შორის.",
+          },
+          {
+            question: "ნაწოლებს მკურნალობთ?",
+            answer:
+              "ნაწოლის ან ჭრილობის მოვლას ექიმი ან ექთანი ახორციელებს. ფიზიოთერაპევტი ეხმარება მათ პრევენციაში: სწორი პოზიციით, რეგულარული გადაბრუნებით და მოძრაობით.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Реабилитация лежачего больного на дому",
+        title: "Реабилитация лежачего больного на дому в Тбилиси: как поднять с кровати и помочь семье",
+        description:
+          "Физиотерапия на дому в Тбилиси для лежачих больных: положение в кровати, подвижность суставов, сидение, вставание и обучение родственников.",
+        focus:
+          "С лежачим пациентом физиотерапевт работает над сохранением подвижности суставов, правильным положением в кровати, сидением и, если возможно, вставанием и передвижением. Заодно он учит родственника ухаживать за пациентом и помогать ему безопасно, не повреждая собственную спину.",
+        aboutHeading: "Что происходит с телом при долгом лежании",
+        about: [
+          "Человек может оказаться прикованным к постели после инсульта, перелома, тяжёлой болезни или из-за возрастной слабости. При долгом лежании мышцы быстро слабеют, суставы становятся скованными, дыхание становится поверхностным, а на коже, особенно на крестце и пятках, повышается риск пролежней.",
+          "Реабилитация помогает уменьшить эти осложнения и сохранить или вернуть то, что пациент ещё может. Лечение пролежней и уход за раной проводят врач или медсестра.",
+        ],
+        helps: [
+          "Правильное положение в кровати и регулярные повороты для снижения риска пролежней",
+          "Пассивные и активные движения в суставах, чтобы не допустить скованности",
+          "Дыхательные упражнения",
+          "Сидение в кровати, на краю кровати и, если возможно, вставание на ноги",
+          "Безопасное пересаживание с кровати на стул или в коляску",
+          "Обучение родственника: как повернуть, усадить и пересадить пациента",
+        ],
+        home:
+          "Лежачему пациенту выйти из дома часто почти невозможно, поэтому реабилитация на дому является естественным выбором. Физиотерапевт видит кровать, комнату и оборудование, которое у вас уже есть, и подскажет, что может пригодиться, например функциональная кровать или матрас. А родственник учится в тех условиях, где ему приходится помогать каждый день.",
+        plan:
+          "На первом визите физиотерапевт знакомится с диагнозом, выпиской и рекомендациями врача, оценивает, какие движения пациенту доступны, и вместе с семьёй ставит реалистичные цели. Для одних пациентов цель в том, чтобы встать и ходить, для других в том, чтобы избежать осложнений и было удобнее.",
+        caution:
+          "Если у пациента поднялась температура, стало трудно дышать, внезапно опухла или покраснела голень или появилась внезапная спутанность сознания, обратитесь к врачу, а при тяжёлом состоянии звоните 112. Если на коже появилось покраснение, которое не проходит, или рана, сообщите врачу или медсестре.",
+        faq: [
+          {
+            question: "Есть ли смысл в реабилитации, если пациент уже не ходит?",
+            answer:
+              "Да. Даже если ходьба сейчас не является целью, реабилитация помогает снизить риск скованности суставов и пролежней, научиться сидеть в кровати и облегчить повседневную жизнь пациента и семьи.",
+          },
+          {
+            question: "Чему вы учите родственников?",
+            answer:
+              "Как повернуть пациента, как усадить его и пересадить с кровати на стул так, чтобы не навредить ни ему, ни своей спине, и какие простые упражнения делать между визитами.",
+          },
+          {
+            question: "Вы лечите пролежни?",
+            answer:
+              "Уход за пролежнем или раной проводят врач или медсестра. Физиотерапевт помогает в профилактике: правильным положением, регулярными поворотами и движением.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Rehabilitation for bedridden patients at home",
+        title: "Rehabilitation for Bedridden Patients at Home in Tbilisi: Sitting Up and Help for the Family",
+        description:
+          "Home physiotherapy for bedridden patients in Tbilisi: positioning, joint movement, sitting up, standing and teaching family members to help.",
+        focus:
+          "With a bedridden patient, the physiotherapist works on keeping the joints moving, good positioning in bed, sitting up and, where possible, standing and moving about. They also teach a family member how to care for and help the patient safely, without hurting their own back.",
+        aboutHeading: "What long bed rest does to the body",
+        about: [
+          "A person can become bedridden after a stroke, a fracture, a serious illness or because of frailty in old age. With long bed rest, muscles weaken quickly, joints stiffen, breathing becomes shallow, and the risk of pressure sores rises, especially at the base of the spine and the heels.",
+          "Rehabilitation helps reduce these complications and keep or regain what the patient can still do. Pressure sores and wounds are treated by a doctor or nurse.",
+        ],
+        helps: [
+          "Good positioning in bed and regular turning to lower the risk of pressure sores",
+          "Moving the joints, with or without the patient's own effort, to prevent stiffness",
+          "Breathing exercises",
+          "Sitting up in bed, on the edge of the bed and, where possible, standing",
+          "Moving safely from the bed to a chair or wheelchair",
+          "Teaching a family member how to turn, sit up and transfer the patient",
+        ],
+        home:
+          "For a bedridden patient, leaving home is often close to impossible, so rehabilitation at home is the natural choice. The physiotherapist sees the bed, the room and the equipment you already have and tells you what could help, such as an adjustable bed or a special mattress. The family member learns in the very place where they help every day.",
+        plan:
+          "At the first visit the physiotherapist reads the patient's diagnosis, discharge summary and the doctor's advice, assesses which movements the patient can manage and sets realistic goals with the family. For some patients the goal is to stand and walk, for others it is avoiding complications and comfort.",
+        caution:
+          "If the patient gets a fever, has difficulty breathing, a calf suddenly swells or turns red, or sudden confusion appears, see a doctor, and in a serious situation call 112. If a red patch of skin doesn't fade or a wound appears, tell the doctor or nurse.",
+        faq: [
+          {
+            question: "Is rehabilitation worth it if the patient can no longer walk?",
+            answer:
+              "Yes. Even when walking isn't the goal for now, rehabilitation helps lower the risk of stiff joints and pressure sores, helps the patient sit up and makes daily life easier for the patient and the family.",
+          },
+          {
+            question: "What do you teach family members?",
+            answer:
+              "How to turn the patient, how to sit them up and move them from the bed to a chair without hurting them or their own back, and which simple exercises to do between visits.",
+          },
+          {
+            question: "Do you treat pressure sores?",
+            answer:
+              "A doctor or nurse cares for pressure sores and wounds. The physiotherapist helps prevent them with good positioning, regular turning and movement.",
+          },
+        ],
+      },
+    },
+  },
 ] as const satisfies ReadonlyArray<{ slug: string; copy: Record<SiteLocale, ConditionCopy> }>;
 
 export type RehabilitationSlug = (typeof rehabilitationPages)[number]["slug"];

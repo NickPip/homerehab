@@ -76,8 +76,10 @@ and visit guide has its own canonical URL. Equivalent pages link to one another 
 
 - **A page per condition.** Consider a new URL only when it serves a distinct patient need and
   the therapists can supply useful, reviewed clinical copy. Live or in review: stroke, knee/hip replacement,
-  hip fracture, back pain, Parkinson's, flat feet in children and scoliosis, under `/rehabilitacia/`,
-  each in ka, ru and en and in the sitemap.
+  hip fracture, back pain, Parkinson's, flat feet in children and scoliosis, and (in review on
+  staging) arthrosis, children's physiotherapy, multiple sclerosis, fractures, cruciate ligament and
+  meniscus, shoulder pain, neck pain, breathing rehab, older people and falls, and bedridden
+  patients, under `/rehabilitacia/`, each in ka, ru and en and in the sitemap.
 - **Published prices.** Adding a real starting figure would let the pricing answer and the schema
   carry a number, which is what high-intent searches want. Nothing was invented.
 

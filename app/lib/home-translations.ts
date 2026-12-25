@@ -1,6 +1,6 @@
 import { FAQ_ITEMS_KA } from "./faq";
 
-export const CONDITION_GROUPS = ["neuro", "surgery", "spine", "kids"] as const;
+export const CONDITION_GROUPS = ["neuro", "surgery", "spine", "kids", "older"] as const;
 export type ConditionGroup = (typeof CONDITION_GROUPS)[number];
 
 export interface Translations {
@@ -383,6 +383,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         surgery: "After surgery or injury",
         spine: "Spine and joints",
         kids: "Children and teenagers",
+        older: "Older people and after illness",
       },
       detailLink: "Read more",
       notListed: {
@@ -409,6 +410,18 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "For older patients we work on rebuilding walking in stages, on safe movement around the home and on preventing falls, within the limits the treating doctor sets.",
         },
         {
+          group: "surgery",
+          title: "Rehabilitation after an arm or leg fracture",
+          description:
+            "Getting a stiff joint moving again and rebuilding strength once the cast or brace comes off, within the limits the trauma surgeon sets.",
+        },
+        {
+          group: "surgery",
+          title: "Knee injury: cruciate ligament and meniscus",
+          description:
+            "Rehabilitation after ACL reconstruction or meniscus surgery, or instead of surgery: swelling, knee movement, thigh strength and walking, in stages agreed with the surgeon.",
+        },
+        {
           group: "spine",
           title: "Spinal disc herniation and back pain",
           description:
@@ -421,10 +434,28 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "Managing arthrosis of the knee, hip and shoulder: exercises that ease pain, maintain joint mobility and make everyday activity easier.",
         },
         {
+          group: "spine",
+          title: "Shoulder pain and stiff shoulder",
+          description:
+            "Easing shoulder pain and getting movement back with frozen shoulder, tendon problems or after surgery, so you can raise your arm, dress and reach again.",
+        },
+        {
+          group: "spine",
+          title: "Neck pain and cervical spondylosis",
+          description:
+            "Easing neck pain and tension, getting the neck moving and adjusting the posture and workplace habits that keep it coming back.",
+        },
+        {
           group: "neuro",
           title: "Parkinson's disease and neurological conditions",
           description:
             "Exercise therapy for Parkinson's disease, multiple sclerosis and other neurological conditions, focused on balance, gait and preventing falls.",
+        },
+        {
+          group: "neuro",
+          title: "Multiple sclerosis",
+          description:
+            "Exercise for walking, balance and strength, planned around fatigue and the neurologist's advice, so energy is left for the rest of the day.",
         },
         {
           group: "kids",
@@ -443,6 +474,24 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
           title: "Posture problems and scoliosis",
           description:
             "Corrective exercise for postural problems and scoliosis in teenagers and adults, together with the daily habits that hold the correction in place.",
+        },
+        {
+          group: "older",
+          title: "Rehabilitation for older people and fall prevention",
+          description:
+            "Balance and leg strength exercise, safe walking at home and a check of the home for fall hazards, with family members shown how to help.",
+        },
+        {
+          group: "older",
+          title: "Breathing rehabilitation after pneumonia or a long illness",
+          description:
+            "Breathing exercises and a gradual return of strength and stamina after pneumonia, COVID-19, surgery or a long hospital stay, as the doctor advises.",
+        },
+        {
+          group: "older",
+          title: "Rehabilitation for bedridden patients at home",
+          description:
+            "Positioning, joint movement, sitting up and, where possible, standing, and teaching the family how to turn and move the patient safely.",
         },
       ],
     },
@@ -806,6 +855,7 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         surgery: "ოპერაციისა და ტრავმის შემდეგ",
         spine: "ხერხემალი და სახსრები",
         kids: "ბავშვები და მოზარდები",
+        older: "ხანდაზმულები და ავადმყოფობის შემდეგ",
       },
       detailLink: "დეტალურად",
       notListed: {
@@ -832,6 +882,18 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "ხანდაზმული პაციენტებისთვის ვმუშაობთ სიარულის ეტაპობრივ აღდგენაზე, გადაადგილების უსაფრთხოებასა და დაცემის პრევენციაზე — მკურნალი ექიმის მითითებების ფარგლებში.",
         },
         {
+          group: "surgery",
+          title: "ხელისა და ფეხის მოტეხილობის შემდგომი რეაბილიტაცია",
+          description:
+            "თაბაშირის ან ორთეზის მოხსნის შემდეგ გაშეშებული სახსრის მოძრაობისა და კუნთების ძალის აღდგენა, ტრავმატოლოგის მიერ დაშვებულ ფარგლებში.",
+        },
+        {
+          group: "surgery",
+          title: "მუხლის ტრავმა: ჯვარედინი იოგი და მენისკი",
+          description:
+            "რეაბილიტაცია ჯვარედინი იოგის რეკონსტრუქციის ან მენისკის ოპერაციის შემდეგ, ან ოპერაციის გარეშე: შეშუპება, მუხლის მოძრაობა, ბარძაყის ძალა და სიარული, ქირურგთან შეთანხმებული ეტაპებით.",
+        },
+        {
           group: "spine",
           title: "ხერხემლის თიაქარი და ზურგის ტკივილი",
           description:
@@ -844,10 +906,28 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "მუხლის, მენჯ-ბარძაყისა და მხრის სახსრების ართროზის მართვა: ვარჯიშები, რომლებიც ამსუბუქებს ტკივილს, ინარჩუნებს სახსრის მოძრაობას და აადვილებს ყოველდღიურ აქტივობას.",
         },
         {
+          group: "spine",
+          title: "მხრის ტკივილი და მხრის სახსრის შეზღუდული მოძრაობა",
+          description:
+            "მხრის ტკივილის შემსუბუქება და მოძრაობის აღდგენა \"გაყინული მხრის\", მყესების დაზიანების ან ოპერაციის შემდეგ, რომ ისევ შეძლოთ ხელის აწევა და ჩაცმა.",
+        },
+        {
+          group: "spine",
+          title: "კისრის ტკივილი და კისრის ოსტეოქონდროზი",
+          description:
+            "კისრის ტკივილისა და დაჭიმულობის შემცირება, მოძრაობის აღდგენა და იმ ტანადობისა და სამუშაო ჩვევების კორექცია, რომლებიც ტკივილს აბრუნებს.",
+        },
+        {
           group: "neuro",
           title: "პარკინსონის დაავადება და ნევროლოგიური დაავადებები",
           description:
             "სამკურნალო ვარჯიშები პარკინსონის დაავადების, გაფანტული სკლეროზისა და სხვა ნევროლოგიური მდგომარეობებისას — აქცენტით წონასწორობაზე, სიარულსა და დაცემის პრევენციაზე.",
+        },
+        {
+          group: "neuro",
+          title: "გაფანტული სკლეროზი",
+          description:
+            "ვარჯიშები სიარულის, წონასწორობისა და ძალისთვის, დაღლილობისა და ნევროლოგის რეკომენდაციების გათვალისწინებით, რომ დღის საქმეებისთვისაც დარჩეს ენერგია.",
         },
         {
           group: "kids",
@@ -866,6 +946,24 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
           title: "ტანადობის დარღვევა და სკოლიოზი",
           description:
             "მაკორექტირებელი ვარჯიშები მოზარდებსა და ზრდასრულებში ტანადობის დარღვევისა და სკოლიოზის დროს, იმ ყოველდღიურ ჩვევებთან ერთად, რომლებიც შედეგს ინარჩუნებს.",
+        },
+        {
+          group: "older",
+          title: "ხანდაზმულთა რეაბილიტაცია და დაცემის პრევენცია",
+          description:
+            "წონასწორობისა და ფეხების ძალის ვარჯიშები, უსაფრთხო სიარული სახლში და სახლის შემოწმება დაცემის საფრთხეებზე. ოჯახის წევრს ვაჩვენებთ, როგორ დაეხმაროს.",
+        },
+        {
+          group: "older",
+          title: "სუნთქვითი რეაბილიტაცია პნევმონიისა და ხანგრძლივი ავადმყოფობის შემდეგ",
+          description:
+            "სუნთქვითი ვარჯიშები და ძალისა და გამძლეობის ეტაპობრივი აღდგენა პნევმონიის, COVID-19-ის, ოპერაციის ან ხანგრძლივი ჰოსპიტალიზაციის შემდეგ, ექიმის რეკომენდაციით.",
+        },
+        {
+          group: "older",
+          title: "წოლითი პაციენტის რეაბილიტაცია სახლში",
+          description:
+            "საწოლში სწორი პოზიცია, სახსრების მოძრაობა, დაჯდომა და, თუ შესაძლებელია, ადგომა. ოჯახს ვასწავლით, როგორ გადააბრუნოს და გადაიყვანოს პაციენტი უსაფრთხოდ.",
         },
       ],
     },

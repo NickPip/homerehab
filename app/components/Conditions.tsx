@@ -9,7 +9,7 @@ import { useLanguage } from "../contexts/LanguageContext";
 import { m } from "motion/react";
 import { useReducedMotion } from "../hooks/useReducedMotion";
 import { buttonClass } from "./ui/button";
-import { ArrowRight, Baby, Bone, Brain, MessageCircleQuestion, Phone, Stethoscope } from "lucide-react";
+import { ArrowRight, Baby, Bone, Brain, HeartHandshake, MessageCircleQuestion, Phone, Stethoscope } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 type ConditionItem = { group: ConditionGroup; title: string; description: string };
@@ -19,6 +19,7 @@ const groupIcons: Record<ConditionGroup, LucideIcon> = {
   surgery: Stethoscope,
   spine: Bone,
   kids: Baby,
+  older: HeartHandshake,
 };
 
 /**

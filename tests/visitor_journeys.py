@@ -30,6 +30,16 @@ REHABILITATION_SLUGS = (
     "parkinsonis-daavadeba",
     "brtqelterpianoba",
     "skoliozi",
+    "artrozi",
+    "bavshvis-fizioterapia",
+    "gapantuli-sklerozi",
+    "motekhilobis-shemdeg",
+    "jvaredini-iogi",
+    "mkhris-tkivili",
+    "kisris-tkivili",
+    "suntkviti-reabilitatsia",
+    "khandazmulebi",
+    "tsoliti-patsienti",
 )
 # The callback API is intercepted so the journeys never write to the database or notify the owner.
 CALLBACK_API = {"fail": False, "requests": []}

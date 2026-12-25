@@ -3,6 +3,7 @@ import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import { GA_ID } from "./lib/analytics";
 import Snowfall from "./components/Snowfall";
+import TopGeCounter from "./components/TopGeCounter";
 import { IS_INDEXABLE, SITE_URL } from "./lib/site";
 import type { SiteLocale } from "./lib/locales";
 
@@ -71,6 +72,7 @@ export default function SiteLayout({
       </head>
       <body className="antialiased">
         {children}
+        <TopGeCounter />
         <Snowfall />
         {GA_ID ? <GoogleAnalytics gaId={GA_ID} /> : null}
       </body>

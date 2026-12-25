@@ -136,8 +136,8 @@ _Last updated: 2026-12-25_
 - TOP.GE counter (`app/components/TopGeCounter.tsx`, mounted in `app/site-layout.tsx`, so it
   survives client navigation and stays off `/admin`): TOP.GE's own async code, script loaded with
   `lazyOnload`, shown as a small strip under the footer, only on production and only once
-  `TOP_GE_SITE_ID` in `app/lib/site.ts` is set. Added 2026-12-25 on `claude/top-ge-counter`; waits
-  for the owner to register www.homerehab.ge on top.ge and send the site ID. TOP.GE rules: the
+  `TOP_GE_SITE_ID` in `app/lib/site.ts` is set (site ID 119299, registered by the owner on
+  2026-12-25; Top.ge moderates new sites for up to a week). Added on `claude/top-ge-counter`. TOP.GE rules: the
   badge must stay visible and unchanged, one per page, no iframes, only on the registered site.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
 

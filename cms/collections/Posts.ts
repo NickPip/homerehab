@@ -1,6 +1,7 @@
 import { APIError, type CollectionConfig } from "payload";
 import { isStaff, publishedOrStaff } from "../access";
 import { slugField } from "../fields/slug";
+import { notifySocialOnPublish } from "../hooks/notifySocial";
 
 export const Posts: CollectionConfig = {
   slug: "posts",
@@ -68,8 +69,27 @@ export const Posts: CollectionConfig = {
         { name: "reviewedAt", type: "date" },
       ],
     },
+
+    {
+      type: "collapsible",
+      label: "Facebook",
+      admin: { position: "sidebar", initCollapsed: false },
+      fields: [
+        {
+          name: "facebookPost",
+          type: "textarea",
+          label: "Facebook post (Georgian)",
+          maxLength: 2000,
+          admin: {
+            description:
+              "2–4 lines in Georgian: a hook, the main point, an invitation to read. The article link and its picture are added automatically. Empty = the excerpt is used. After publishing you get it in Telegram and choose whether to post it.",
+          },
+        },
+      ],
+    },
   ],
   hooks: {
+    afterChange: [notifySocialOnPublish],
     beforeChange: [
       ({ data }) => {
         if (data._status === "published" && data.aiGenerated && !data.reviewedBy) {

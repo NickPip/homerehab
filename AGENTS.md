@@ -97,6 +97,13 @@ migrations. Always commit the migration together with the collection change.
 _Last updated: 2026-12-25_
 
 **State**
+- **Facebook posting (2026-12-25, on `staging`, not on production):** posts get a "Facebook post
+  (Georgian)" field (`facebookPost`, migration `20261225_183901_facebook_post`), and
+  `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)
+  the first time a post is published. The owner then gets it in Telegram with "Post to Facebook /
+  Skip"; nothing is posted without that tap. Off until `SOCIAL_WEBHOOK_URL` and
+  `SOCIAL_WEBHOOK_SECRET` are set (production only). Tested locally: first publish sends one
+  signed call, re-publishing after an edit sends none, AI posts without a reviewer stay blocked.
 - **Everything is live.** PR 14 (`staging` → `main`) was merged on 2026-12-09, so www.homerehab.ge
   runs the Payload CMS + blog, callback form with Telegram alerts, click alerts, the header
   redesign, the button system, the grouped Conditions section, the reworked Services section and
@@ -150,8 +157,18 @@ _Last updated: 2026-12-25_
   (when to see a doctor or call 112), three FAQs (also as FAQPage JSON-LD), and links to the other
   condition pages. Added on `claude/diagnosis-pages` to bring in diagnosis searches. Copy follows
   the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
-  read it before it goes live. The 4 pages added on `claude/diagnosis-pages-2` are on staging only
-  until the owner says to put them live.
+  read it. The 4 pages added on `claude/diagnosis-pages-2` went live on 2026-12-25 (PR 32 into
+  `staging`, PR 33 `staging` → `main`, owner's OK); production sitemap lists all 21 condition URLs.
+  Ten more on `claude/diagnosis-pages-3` (PR 36 into `staging`; put live on 2026-12-25 on their
+  own through `claude/release-diagnosis-pages-3` → `main`, owner's OK, without the Facebook change):
+  arthrosis (`artrozi`), babies and children (`bavshvis-fizioterapia`), multiple sclerosis
+  (`gapantuli-sklerozi`), arm or leg fracture (`motekhilobis-shemdeg`), cruciate ligament and
+  meniscus (`jvaredini-iogi`), shoulder pain (`mkhris-tkivili`), neck pain (`kisris-tkivili`),
+  breathing rehab (`suntkviti-reabilitatsia`), older people and falls (`khandazmulebi`) and
+  bedridden patients (`tsoliti-patsienti`). Picked from the site's own Services and Conditions
+  (orthopedic, post-injury, neurological, respiratory, seniors). The homepage Conditions section
+  got a fifth group, `older` ("Older people and after illness"), for the last three.
+  Not made on purpose: cerebral palsy and spinal cord injury (the site claims neither).
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
@@ -163,6 +180,10 @@ _Last updated: 2026-12-25_
 `CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
 
 **To-dos for the owner (only they can do these)**
+- [ ] Facebook posting: create (or name) the HomeRehab Facebook Page, give the Atomic Impact Meta
+      app's system user access to it, and put the tokens and secrets in Vercel yourself (names in
+      `.env.example` here and in atomic-social). Then the Page id goes in atomic-social's
+      `src/projects/homerehab.ts`.
 - [ ] Have the specialists read the Russian and English condition page copy and the home-page
       condition copy (children's physiotherapy, flat feet) in all 3 languages.
 - [ ] Create the production admin at www.homerehab.ge/admin if not done yet (the first account on
@@ -183,8 +204,8 @@ _Last updated: 2026-12-25_
 **Next for an agent**
 - [ ] ~2026-12-27 and monthly: compare a new Search Console export (Georgia) with the numbers
       above, especially CTR for "ფიზიოთერაპია გამოძახებით" after the new titles.
-- [ ] More condition pages (arthrosis, children's physiotherapy…) only when the owner asks or the
-      specialists supply reviewed copy. The structure is in `app/lib/rehabilitation.ts`; add all 3
+- [ ] More condition pages only when the owner asks or the specialists supply reviewed copy
+      (17 exist as of 2026-12-25). The structure is in `app/lib/rehabilitation.ts`; add all 3
       languages and link them from the home page.
 - [ ] The visitor journeys don't cover the blog pages yet; add a check once staging has posts in
       a fixture or the test seeds one.

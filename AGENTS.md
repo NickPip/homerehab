@@ -139,6 +139,15 @@ _Last updated: 2026-12-25_
   `TOP_GE_SITE_ID` in `app/lib/site.ts` is set (site ID 119299, registered by the owner on
   2026-12-25; Top.ge moderates new sites for up to a week). Added on `claude/top-ge-counter`. TOP.GE rules: the
   badge must stay visible and unchanged, one per page, no iframes, only on the registered site.
+- Condition pages (`app/lib/rehabilitation.ts`, rendered by `app/components/RehabilitationPage.tsx`):
+  stroke, knee/hip replacement and, since 2026-12-25, flat feet in children (`/rehabilitacia/brtqelterpianoba`).
+  Each has an explanation of the condition, what home rehab works on, why at home, a caution box
+  (when to see a doctor or call 112), three FAQs (also as FAQPage JSON-LD), and links to the other
+  condition pages. Added on `claude/diagnosis-pages` to bring in diagnosis searches. Copy follows
+  the claims already on the site and SEO.md's "Claims deliberately not made"; a therapist should
+  read it before it goes live. Next candidates: Parkinson's, hip fracture, back pain, scoliosis.
+  A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
+  what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):

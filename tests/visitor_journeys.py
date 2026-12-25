@@ -22,7 +22,7 @@ from playwright.sync_api import expect, sync_playwright
 BASE_URL = os.getenv("BASE_URL", "http://127.0.0.1:3000")
 CANONICAL_HOME = "https://www.homerehab.ge"
 CHECK_ANALYTICS = os.getenv("CHECK_ANALYTICS") == "1"
-REHABILITATION_SLUGS = ("insultis-shemdeg", "endoprotezirebis-shemdeg")
+REHABILITATION_SLUGS = ("insultis-shemdeg", "endoprotezirebis-shemdeg", "brtqelterpianoba")
 # The callback API is intercepted so the journeys never write to the database or notify the owner.
 CALLBACK_API = {"fail": False, "requests": []}
 

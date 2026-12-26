@@ -18,6 +18,8 @@ export const notifySocialOnPublish: CollectionAfterChangeHook = async ({ doc, pr
   const url = process.env.SOCIAL_WEBHOOK_URL;
   const secret = process.env.SOCIAL_WEBHOOK_SECRET;
   if (!url || !secret) return doc;
+  // Daily articles published from Telegram (app/api/social/articles): the agent posts them itself.
+  if (req.context?.skipSocialNotify) return doc;
   if (doc?._status !== "published" || previousDoc?._status === "published") return doc;
   // A draft edit of a live post is re-published from "draft" too; only the first publish counts.
   const published = await req.payload.findVersions({

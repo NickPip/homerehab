@@ -51,7 +51,12 @@ export async function blogPostMetadata(locale: SiteLocale, slug: string): Promis
       siteName: "HomeRehab",
       publishedTime: post.publishedAt ?? undefined,
       modifiedTime: post.updatedAt,
-      images: image?.url ? [{ url: image.url, alt: image.alt }] : undefined,
+      // No picture of its own: the branded HomeRehab card (Georgian titles only, the card's font).
+      images: image?.url
+        ? [{ url: image.url, alt: image.alt }]
+        : locale === "ka"
+          ? [{ url: `${SITE_URL}/api/social/card?slug=${encodeURIComponent(slug)}`, width: 1200, height: 630, alt: post.title }]
+          : undefined,
     },
   };
 }

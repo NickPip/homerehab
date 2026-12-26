@@ -7,8 +7,14 @@ Humans: see [README.md](README.md), [DEPLOYMENT.md](DEPLOYMENT.md) and [DOCKER.m
 
 1. **`main` is production** (www.homerehab.ge). Never push, merge or open an auto-merge into `main`
    without the owner's explicit OK for that specific change.
-2. **Branch flow:** feature branch → PR into `staging` → verify on staging.homerehab.ge → PR
-   `staging` → `main`. Never commit directly to `staging` or `main`.
+2. **Branch flow (owner's choice, 2026-12-26):** the site is small, so staging is only for
+   database changes. A change with a new migration in `cms/migrations/` (or any change to
+   `cms/collections/*.ts` that needs one) goes feature branch → PR into `staging` → verify on
+   staging.homerehab.ge → release PR to `main`. Every other change (text, pages, design, code
+   without a migration) goes feature branch → PR straight into `main`, after the checks below
+   pass locally and with the owner's OK (rule 1). Never commit directly to `staging` or `main`.
+   After a direct-to-`main` change, merge `main` into `staging` with a small PR so the two stay
+   in step.
 3. **Secrets:** the owner types every password, secret, token and verification code. Never
    generate, paste, print, commit or ask for one in chat. `.env*.local` stays out of git.
 4. **Vercel and Neon:** use them freely to *check* (deployments, build logs, runtime errors, env var
@@ -78,9 +84,10 @@ migrations. Always commit the migration together with the collection change.
 - Vercel builds every push. Build command: `npm run vercel-build` = `payload migrate && next build`,
   so migrations run on that environment's database before the build. A failed migration fails the
   deploy and leaves the live site untouched.
-- Push / merge into `staging` → staging.homerehab.ge. Check the changed pages (phone width too)
-  and the Vercel build log before proposing the `staging` → `main` PR.
-- Merge `staging` → `main` (owner's OK only) → www.homerehab.ge, same migrations on production.
+- Database changes: push / merge into `staging` → staging.homerehab.ge. Check the changed pages
+  (phone width too) and the Vercel build log before proposing the release PR to `main`.
+- Everything else: PR straight into `main` (rule 2). Merge into `main` (owner's OK only) →
+  www.homerehab.ge, with the same migrations on production. Then check the changed pages live.
 - Feature branches get `*.vercel.app` previews with their own Neon branch.
 
 ## Conventions
@@ -100,12 +107,14 @@ migrations. Always commit the migration together with the collection change.
 _Last updated: 2026-12-26_
 
 **State**
-- **Daily articles (live since 2026-12-26, PR 41 on staging, PR 42 release to `main`, owner's OK):** `ARTICLE-WRITER.md` is the
+- **Daily articles (live since 2026-12-26, PR 41 on staging, PR 42 release to `main`; doctors' wording and no email in PR 44 on staging, PR 45 release to `main`; owner's OK):** `ARTICLE-WRITER.md` is the
   writing guide for a daily scheduled Claude task that pushes 3 Georgian articles to an
   `article-options/<date>` branch (Vercel skips those branches, see `vercel.json`). atomic-social
   sends them to Telegram at 10:00 Tbilisi with branded cards (`app/api/social/card`); a tap calls
-  `app/api/social/articles`, which publishes the post as "Written by AI" with "Reviewed in Telegram
-  by" set to whoever tapped (field `reviewedInTelegramBy`, migration `20261226_203703_telegram_reviewer`), and atomic-social posts it to Facebook. Posts without a picture get the branded
+  `app/api/social/articles`, which publishes the post as "Written by AI" with "Approved by (doctor)"
+  set to whoever tapped (field `reviewedInTelegramBy`, migration `20261226_203703_telegram_reviewer`).
+  That name stays in the admin: the article page and card show only "Reviewed by HomeRehab doctors"
+  (owner's wish, 2026-12-26; schema.org `reviewedBy` is the HomeRehab organization). atomic-social posts it to Facebook. Posts without a picture get the branded
   card as their Facebook/Google preview image. Does nothing until `CRON_SECRET` and
   `TELEGRAM_CHAT_ID_HOMEREHAB` are set in atomic-social. No email setting: the owner asked for
   Telegram only (2026-12-26).

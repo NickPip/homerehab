@@ -70,10 +70,11 @@ export const Posts: CollectionConfig = {
         {
           name: "reviewedInTelegramBy",
           type: "text",
-          label: "Reviewed in Telegram by",
+          label: "Approved by (doctor)",
           admin: {
             readOnly: true,
-            description: "Daily AI articles: who picked and published it in the Home Rehab Telegram chat.",
+            description:
+              "Daily AI articles: the doctor who picked and published it. Admin only; the site shows “Reviewed by HomeRehab doctors” with no name.",
           },
         },
       ],

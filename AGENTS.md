@@ -100,14 +100,14 @@ migrations. Always commit the migration together with the collection change.
 _Last updated: 2026-12-26_
 
 **State**
-- **Daily articles (built 2026-12-26, on staging only, not live):** `ARTICLE-WRITER.md` is the
+- **Daily articles (live since 2026-12-26, PR 41 on staging, PR 42 release to `main`, owner's OK):** `ARTICLE-WRITER.md` is the
   writing guide for a daily scheduled Claude task that pushes 3 Georgian articles to an
   `article-options/<date>` branch (Vercel skips those branches, see `vercel.json`). atomic-social
   sends them to Telegram at 10:00 Tbilisi with branded cards (`app/api/social/card`); a tap calls
   `app/api/social/articles`, which publishes the post as "Written by AI" with `SOCIAL_REVIEWER_EMAIL`
   as reviewer, and atomic-social posts it to Facebook. Posts without a picture get the branded
-  card as their Facebook/Google preview image. Needs on production: `SOCIAL_REVIEWER_EMAIL`, and the
-  owner's yes to release.
+  card as their Facebook/Google preview image. Does nothing until `SOCIAL_REVIEWER_EMAIL` is set on
+  production (and `CRON_SECRET` + `TELEGRAM_CHAT_ID_HOMEREHAB` in atomic-social).
 - **Facebook posting (live since 2026-12-25, PR 35 on staging, PR 39 release to `main`):** posts get a "Facebook post
   (Georgian)" field (`facebookPost`, migration `20261225_183901_facebook_post`), and
   `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)
@@ -191,8 +191,9 @@ _Last updated: 2026-12-26_
 `CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
 
 **To-dos for the owner (only they can do these)**
-- [ ] Daily articles: say yes to the release, then add `SOCIAL_REVIEWER_EMAIL` (your admin email)
-      on production and `CRON_SECRET` in atomic-social. The daily writer task is then scheduled.
+- [ ] Daily articles: add `SOCIAL_REVIEWER_EMAIL` (your admin email) on production, and in
+      atomic-social `CRON_SECRET` and `TELEGRAM_CHAT_ID_HOMEREHAB` (the specialists' group). Then
+      the daily writer task is scheduled.
 - [ ] Facebook posting: delete the unused `META_TOKEN_HOMEREHAB` env var from this Vercel project (it belongs to atomic-social, where it is set). The first real test is the next post published in the production admin.
 - [ ] Have the specialists read the Russian and English condition page copy and the home-page
       condition copy (children's physiotherapy, flat feet) in all 3 languages.

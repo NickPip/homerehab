@@ -8,7 +8,7 @@ import { SITE_URL } from "../../../lib/site";
 /**
  * Publishes one of the daily AI articles after the owner or a specialist picked it in the Home
  * Rehab Telegram chat. That tap is the medical review: the post is saved as "Written by AI" with
- * "Reviewed in Telegram by" set to the name of whoever tapped, so the Posts rule (no AI post goes
+ * "Approved by (doctor)" (field reviewedInTelegramBy) set to whoever tapped, so the Posts rule (no AI post goes
  * live without a reviewer) still holds.
  *
  * Only the social media agent (atomic-social) can call this: the body is signed with the shared

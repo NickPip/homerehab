@@ -88,6 +88,9 @@ export default async function BlogPost({ locale, slug }: { locale: SiteLocale; s
   const image = mediaOf(post.heroImage);
   const author = authorOf(post.author);
   const reviewer = authorOf(post.reviewedBy ?? null);
+  // Daily articles a doctor picked in Telegram: the site says "reviewed by HomeRehab doctors", no name
+  // (owner's wish, 2026-12-26). The name saved in reviewedInTelegramBy stays in the admin only.
+  const reviewedByDoctors = !reviewer?.name && Boolean(post.reviewedInTelegramBy);
   const categories = categoriesOf(post);
   const headings = headingsOf(post.content);
   const minutes = readingMinutes(post.content);
@@ -111,7 +114,9 @@ export default async function BlogPost({ locale, slug }: { locale: SiteLocale; s
     // WebPage property, so it sits on the page the post lives on).
     isPartOf: reviewer
       ? { "@type": "WebPage", "@id": url, reviewedBy: { "@type": "Person", name: reviewer.name, jobTitle: reviewer.title ?? undefined } }
-      : undefined,
+      : reviewedByDoctors
+        ? { "@type": "WebPage", "@id": url, reviewedBy: { "@type": "Organization", name: "HomeRehab", url: SITE_URL } }
+        : undefined,
     publisher: {
       "@type": "Organization",
       name: "HomeRehab",
@@ -197,6 +202,12 @@ export default async function BlogPost({ locale, slug }: { locale: SiteLocale; s
                   · {copy.reviewedBy}: {reviewer.name}
                   {reviewer.title ? `, ${reviewer.title}` : ""}
                 </span>
+              </p>
+            )}
+            {reviewedByDoctors && (
+              <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#4A9D5F]/30 bg-[#4A9D5F]/10 py-1.5 pl-2 pr-4 text-sm text-[#1b6038]">
+                <ShieldCheck className="h-5 w-5 shrink-0" aria-hidden="true" />
+                <span className="font-semibold">{copy.reviewedByDoctors}</span>
               </p>
             )}
           </div>

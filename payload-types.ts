@@ -207,7 +207,7 @@ export interface Post {
   reviewedBy?: (number | null) | User;
   reviewedAt?: string | null;
   /**
-   * Daily AI articles: who picked and published it in the Home Rehab Telegram chat.
+   * Daily AI articles: the doctor who picked and published it. Admin only; the site shows “Reviewed by HomeRehab doctors” with no name.
    */
   reviewedInTelegramBy?: string | null;
   /**

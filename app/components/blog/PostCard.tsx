@@ -19,7 +19,9 @@ export default function PostCard({
   const image = mediaOf(post.heroImage);
   const href = blogPath(locale, post.slug);
   const category = categoriesOf(post)[0];
-  const reviewed = Boolean(post.reviewedBy);
+  // A specialist set in the admin, or a daily article a doctor picked in Telegram (shown without a name).
+  const reviewed = Boolean(post.reviewedBy || post.reviewedInTelegramBy);
+  const reviewedLabel = post.reviewedBy ? copy.reviewedBadge : copy.reviewedByDoctors;
 
   return (
     <article
@@ -62,9 +64,9 @@ export default function PostCard({
           <span aria-hidden="true">·</span>
           <span>{copy.minRead(readingMinutes(post.content))}</span>
           {reviewed && (
-            <span className="inline-flex items-center gap-1 text-[#227243]" title={copy.reviewedBadge}>
+            <span className="inline-flex items-center gap-1 text-[#227243]" title={reviewedLabel}>
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span className="sr-only">{copy.reviewedBadge}</span>
+              <span className="sr-only">{reviewedLabel}</span>
             </span>
           )}
           {featured && (

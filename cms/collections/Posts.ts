@@ -67,6 +67,15 @@ export const Posts: CollectionConfig = {
           label: "Reviewed by specialist",
         },
         { name: "reviewedAt", type: "date" },
+        {
+          name: "reviewedInTelegramBy",
+          type: "text",
+          label: "Reviewed in Telegram by",
+          admin: {
+            readOnly: true,
+            description: "Daily AI articles: who picked and published it in the Home Rehab Telegram chat.",
+          },
+        },
       ],
     },
 
@@ -91,8 +100,10 @@ export const Posts: CollectionConfig = {
   hooks: {
     afterChange: [notifySocialOnPublish],
     beforeChange: [
-      ({ data }) => {
-        if (data._status === "published" && data.aiGenerated && !data.reviewedBy) {
+      ({ data, originalDoc }) => {
+        const reviewed =
+          data.reviewedBy || data.reviewedInTelegramBy || originalDoc?.reviewedInTelegramBy;
+        if (data._status === "published" && data.aiGenerated && !reviewed) {
           throw new APIError(
             "This post was written by AI. A specialist must review it and be set in “Reviewed by specialist” before it can be published.",
             400,

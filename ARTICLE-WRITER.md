@@ -1,0 +1,93 @@
+# Daily article writer
+
+A scheduled Claude task runs this every morning. It writes **3 Georgian blog articles** for
+homerehab.ge, each with its own Facebook text, and pushes them to a branch. It publishes nothing.
+
+At 10:00 Tbilisi time the social media agent (NickPip/atomic-social) reads the branch and sends the
+3 options, each with its branded card, to the Home Rehab Telegram chat. The owner and the
+specialists read them there. One tap publishes the chosen article on the blog and posts it to the
+HomeRehab Facebook Page. That tap is the medical review, so write every article as if a
+physiotherapist will check it, because one will.
+
+## What the task does
+
+1. Read this file, `app/lib/rehabilitation.ts` (the condition pages and their slugs) and
+   `app/lib/site.ts` (the phone number: use `PHONE_DISPLAY` exactly, never type one yourself).
+2. See what already exists, so nothing repeats:
+   - published posts: `https://www.homerehab.ge/api/posts?locale=ka&limit=100&depth=0`
+     (`title` and `slug`);
+   - the options of the last 14 days: branches `article-options/*`.
+3. Pick 3 topics from the list below. Each one a different condition, and if possible a different
+   reader (a parent, an older person, a family member caring for someone, someone after surgery).
+4. Write the 3 articles and the manifest (formats below).
+5. Create the branch `article-options/<YYYY-MM-DD>` (today in Tbilisi) from `origin/main`, commit
+   only the files under `article-options/`, push it. If today's branch already exists, stop.
+6. Delete `article-options/*` branches older than 14 days.
+
+Never: open a pull request, push to `main` or `staging`, change any other file, write to a
+database, or put a token or password anywhere. If something is unclear, push fewer options rather
+than guess.
+
+## Files on the branch
+
+`article-options/manifest.json`
+
+```json
+{
+  "date": "2026-12-27",
+  "options": [
+    {
+      "slug": "brtqelterpianoba-skolis-asakshi",
+      "title": "ბრტყელტერფიანობა სკოლის ასაკში: როდის უნდა შეწუხდეს მშობელი",
+      "excerpt": "1–2 sentences, at most 300 characters, shown on the blog list and in Google.",
+      "facebook": "The Facebook text (see below).",
+      "condition": "brtqelterpianoba",
+      "reader": "parents"
+    }
+  ]
+}
+```
+
+- `slug`: Latin letters, digits and hyphens, at most 80 characters, transliterated like the existing
+  pages (`zurgis-tkivili`). Must not match a published post's slug.
+- `condition`: the slug of the matching page in `app/lib/rehabilitation.ts`.
+- `article-options/<slug>.md`: the article body in Markdown, **without** the title (it comes from
+  the manifest).
+
+## The article
+
+- Georgian, 600 to 900 words, plain words a patient's family understands. Explain any medical term
+  the first time it appears.
+- Open with the reader's situation in 2–3 sentences, then `##` sections (3 to 5), short paragraphs,
+  a bullet list where it helps. No `#` heading.
+- Facts only where a reputable source supports them (WHO, NHS, Mayo Clinic, professional
+  associations, peer-reviewed reviews). No made-up numbers. End with `## წყაროები` and 2–4 links.
+- No doses, no medicines, no diagnosis, no promise of a cure or of a time to recover. Include a short
+  "when to see a doctor straight away" part when the condition has warning signs.
+- Link once to the matching condition page, e.g. `[ბრტყელტერფიანობა ბავშვებში](/rehabilitacia/brtqelterpianoba)`.
+- End with `## როგორ შეგვიძლია დაგეხმაროთ`: what a home visit by a HomeRehab physiotherapist looks
+  like, and `დაგვირეკეთ: <PHONE_DISPLAY>` to book a specialist.
+
+## The Facebook text
+
+It is what makes people stop scrolling and open the article. 3 to 5 short lines, at most 600
+characters:
+
+1. A hook aimed at the people who need it, a question or a surprising fact
+   ("თქვენი შვილი ხშირად იღლება სიარულისას?" for flat feet, aimed at parents).
+2. One line that raises the question the article answers, without giving the whole answer away.
+3. `სრული სტატია ბმულზე 👇` (the link and its card are added automatically, never paste a URL).
+4. `ჩასაწერად დაგვირეკეთ: <PHONE_DISPLAY>`
+
+At most 2 emoji. No fear-mongering, nothing untrue, no "100%" or "guaranteed", no hashtags walls
+(0–2 hashtags).
+
+## Topics
+
+Rotate through the conditions in `app/lib/rehabilitation.ts` (stroke, knee and hip replacement, hip
+fracture, back pain, Parkinson's, flat feet, scoliosis, arthrosis, physiotherapy for babies,
+multiple sclerosis, fractures, cruciate ligament, shoulder, neck, breathing rehabilitation…). Good
+angles: first signs and when to act, what helps at home, common mistakes, what to expect in the
+first weeks after surgery, how a family member can help, exercises a physiotherapist usually starts
+with (described in general, never as a prescription), myths. Prefer what Georgians search for:
+the Search Console queries in `SEO.md`, when listed there.

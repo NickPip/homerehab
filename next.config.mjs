@@ -4,6 +4,10 @@ import { withPayload } from "@payloadcms/next/withPayload";
 const nextConfig = {
   // Emit a self-contained server in .next/standalone for the Docker image. Vercel ignores this.
   output: "standalone",
+  // The share card reads its font and the logo from disk; make sure they ship with the function.
+  outputFileTracingIncludes: {
+    "/api/social/card": ["./app/api/social/card/*.ttf", "./public/logo.png"],
+  },
   // Serve modern formats for the next/image-optimized assets.
   images: {
     formats: ["image/avif", "image/webp"],

@@ -15,7 +15,10 @@ Humans: see [README.md](README.md), [DEPLOYMENT.md](DEPLOYMENT.md) and [DOCKER.m
    names, branches, tables, read-only SQL). Any delete, reset, env var change, promote, rollback or
    data write needs the owner's OK first.
 5. **Production data:** never write to the production database or the `homerehab-production` Blob
-   store from a script. Content for production is entered in the production admin.
+   store from a script. Content for production is entered in the production admin. One exception,
+   agreed by the owner on 2026-12-26: `app/api/social/articles` may create a new Georgian post when
+   the owner or a specialist taps it in the Home Rehab Telegram chat (signed call from
+   atomic-social). It creates only; it never edits or deletes.
 6. Reply to the owner in the language they write in. Keep reports short: what was done, how it was
    verified, what is left for them.
 7. **This file is the handoff doc.** Read "Where we left off" below before starting. At the end of
@@ -94,9 +97,17 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-25_
+_Last updated: 2026-12-26_
 
 **State**
+- **Daily articles (built 2026-12-26, on staging only, not live):** `ARTICLE-WRITER.md` is the
+  writing guide for a daily scheduled Claude task that pushes 3 Georgian articles to an
+  `article-options/<date>` branch (Vercel skips those branches, see `vercel.json`). atomic-social
+  sends them to Telegram at 10:00 Tbilisi with branded cards (`app/api/social/card`); a tap calls
+  `app/api/social/articles`, which publishes the post as "Written by AI" with `SOCIAL_REVIEWER_EMAIL`
+  as reviewer, and atomic-social posts it to Facebook. Posts without a picture get the branded
+  card as their Facebook/Google preview image. Needs on production: `SOCIAL_REVIEWER_EMAIL`, and the
+  owner's yes to release.
 - **Facebook posting (live since 2026-12-25, PR 35 on staging, PR 39 release to `main`):** posts get a "Facebook post
   (Georgian)" field (`facebookPost`, migration `20261225_183901_facebook_post`), and
   `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)
@@ -180,6 +191,8 @@ _Last updated: 2026-12-25_
 `CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
 
 **To-dos for the owner (only they can do these)**
+- [ ] Daily articles: say yes to the release, then add `SOCIAL_REVIEWER_EMAIL` (your admin email)
+      on production and `CRON_SECRET` in atomic-social. The daily writer task is then scheduled.
 - [ ] Facebook posting: delete the unused `META_TOKEN_HOMEREHAB` env var from this Vercel project (it belongs to atomic-social, where it is set). The first real test is the next post published in the production admin.
 - [ ] Have the specialists read the Russian and English condition page copy and the home-page
       condition copy (children's physiotherapy, flat feet) in all 3 languages.

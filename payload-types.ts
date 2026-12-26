@@ -207,6 +207,10 @@ export interface Post {
   reviewedBy?: (number | null) | User;
   reviewedAt?: string | null;
   /**
+   * Daily AI articles: the doctor who picked and published it. Admin only; the site shows “Reviewed by HomeRehab doctors” with no name.
+   */
+  reviewedInTelegramBy?: string | null;
+  /**
    * 2–4 lines in Georgian: a hook, the main point, an invitation to read. The article link and its picture are added automatically. Empty = the excerpt is used. After publishing you get it in Telegram and choose whether to post it.
    */
   facebookPost?: string | null;
@@ -553,6 +557,7 @@ export interface PostsSelect<T extends boolean = true> {
   aiGenerated?: T;
   reviewedBy?: T;
   reviewedAt?: T;
+  reviewedInTelegramBy?: T;
   facebookPost?: T;
   meta?:
     | T

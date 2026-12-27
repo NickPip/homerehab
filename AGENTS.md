@@ -118,6 +118,10 @@ _Last updated: 2026-12-26_
   card as their Facebook/Google preview image. Does nothing until `CRON_SECRET` and
   `TELEGRAM_CHAT_ID_HOMEREHAB` are set in atomic-social. No email setting: the owner asked for
   Telegram only (2026-12-26).
+  2026-12-27: `ARTICLE-WRITER.md` got a "Georgian that reads naturally" section (style rules, a
+  glossary of the site's own terms, and an editing pass before pushing), because the owner wants
+  more natural Georgian. Owner can send the day's options on demand by typing /options to
+  @atomic_impact_bot (atomic-social PR 12).
 - **Facebook posting (live since 2026-12-25, PR 35 on staging, PR 39 release to `main`):** posts get a "Facebook post
   (Georgian)" field (`facebookPost`, migration `20261225_183901_facebook_post`), and
   `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)

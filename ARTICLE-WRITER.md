@@ -19,7 +19,9 @@ physiotherapist will check it, because one will.
    - the options of the last 14 days: branches `article-options/*`.
 3. Pick 3 topics from the list below. Each one a different condition, and if possible a different
    reader (a parent, an older person, a family member caring for someone, someone after surgery).
-4. Write the 3 articles and the manifest (formats below).
+4. Write the 3 articles and the manifest (formats below), following "Georgian that reads naturally".
+   Then do a separate editing pass on every article, title, excerpt and Facebook text, as the
+   checklist at the end of that section says. Rewrite; don't just mark problems.
 5. Create the branch `article-options/<YYYY-MM-DD>` (today in Tbilisi) from `origin/main`, commit
    only the files under `article-options/`, push it. If today's branch already exists, stop.
 6. Delete `article-options/*` branches older than 14 days.
@@ -67,6 +69,61 @@ than guess.
 - Link once to the matching condition page, e.g. `[ბრტყელტერფიანობა ბავშვებში](/rehabilitacia/brtqelterpianoba)`.
 - End with `## როგორ შეგვიძლია დაგეხმაროთ`: what a home visit by a HomeRehab physiotherapist looks
   like, and `დაგვირეკეთ: <PHONE_DISPLAY>` to book a specialist.
+
+## Georgian that reads naturally
+
+The owner wants articles that read as if a Georgian physiotherapist wrote them for a family, not
+as a translation. Think in Georgian from the first sentence; never draft in English and translate.
+
+- **Address the reader as „თქვენ" throughout** (გტკივათ, მიმართეთ, შეგიძლიათ). Never switch to
+  „შენ", and don't mix polite and casual forms in one article.
+- **Short sentences, one idea each**, about 20 words at most. Split chains of „რომელიც…, რაც…".
+- **Verbs, not noun chains.** „ტკივილი მცირდება", not „ხდება ტკივილის შემცირება"; „ვჭიმავთ
+  კუნთებს", not „კუნთების გაჭიმვა ხორციელდება". Avoid „ხორციელდება", „წარმოადგენს", „აღნიშნული",
+  „მოცემული" and other office words.
+- **No English calques.** Not „ეს არის მნიშვნელოვანი აღინიშნოს", „მიიღეთ ზომები", „დარწმუნდით,
+  რომ…" at every turn, „გააკეთეთ ვარჯიში" (say „ივარჯიშეთ"), „ამ სტატიაში ჩვენ განვიხილავთ"
+  (start with the reader's situation instead).
+- **Only real words.** If you are not sure a verb form exists or sounds natural, use a simpler
+  sentence. Never coin words. (A past draft wrote „გიხევდებათ" for "stiff"; the site says
+  „ხისტია".)
+- **Same words as the site.** Use the glossary below, which comes from the condition pages in
+  `app/lib/rehabilitation.ts`. When a term isn't listed, use the word those pages use.
+- **Headings in plain sentence form**, no Title Case, no colon-heavy English patterns.
+- **Georgian punctuation:** „…" for quotes, an en dash for ranges (3–10 წელი), no exclamation marks
+  in the article body.
+
+### Glossary
+
+| English | Georgian on homerehab.ge |
+| --- | --- |
+| flat feet | ბრტყელტერფიანობა |
+| arch of the foot | ტერფის შიდა თაღი (not „შიგნითა") |
+| insoles | ორთოპედიული ჩასადები (სტელკები) |
+| stiff (foot, joint) | ხისტი |
+| swelling | შეშუპება |
+| limping | კოჭლობა |
+| ankle / lower leg | კოჭი / წვივი |
+| tendon | მყესი |
+| balance and coordination | წონასწორობა და კოორდინაცია |
+| session | სეანსი |
+| home exercise programme | სახლის პროგრამა, ვარჯიშები ვიზიტებს შორის |
+| doctor's report | ექიმის დასკვნა |
+| the treating doctor | მკურნალი ექიმი |
+| the doctor makes the diagnosis | დიაგნოზს ექიმი სვამს |
+| see a doctor | მიმართეთ ექიმს (ორთოპედს, პედიატრს, ნევროლოგს) |
+| emergency number | 112 |
+
+### Editing pass (do it on every option before pushing)
+
+Read each text again as a Georgian editor, sentence by sentence, and rewrite whatever fails:
+
+1. Does it sound like natural spoken Georgian, or like a translation? Rewrite translated ones.
+2. Any word you're unsure exists, or a term that differs from the glossary? Replace it.
+3. Polite „თქვენ" form everywhere, verbs agreeing with it?
+4. Any sentence over ~20 words or with a noun chain? Split it, use a verb.
+5. Title and Facebook text: would a Georgian parent or patient stop scrolling for it?
+6. Facts still match the sources, and the phone number is exactly `PHONE_DISPLAY`?
 
 ## The Facebook text
 

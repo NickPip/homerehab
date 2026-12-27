@@ -122,6 +122,9 @@ _Last updated: 2026-12-26_
   glossary of the site's own terms, and an editing pass before pushing), because the owner wants
   more natural Georgian. Owner can send the day's options on demand by typing /options to
   @atomic_impact_bot (atomic-social PR 12).
+  2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
+  because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode
+  its Facebook posts are visible only to app roles). Keep it in step with what the site collects.
 - **Facebook posting (live since 2026-12-25, PR 35 on staging, PR 39 release to `main`):** posts get a "Facebook post
   (Georgian)" field (`facebookPost`, migration `20261225_183901_facebook_post`), and
   `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)

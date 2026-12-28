@@ -124,7 +124,10 @@ _Last updated: 2026-12-28_
   @atomic_impact_bot (atomic-social PR 12).
   2026-12-28: `ARTICLE-WRITER.md` step 3 now requires three different conditions, none with a post
   in the last 60 days and none offered in the last 14 days' options, because the 2026-12-27 options
-  were all on flat feet, close to the 2026-12-09 post (atomic-social Jira AS-29).
+  were all on flat feet, close to the 2026-12-09 post (atomic-social Jira AS-29). Later the same
+  day the editing pass got step 7 (count words, 600 to 900, and `##` headings, at most 7) because two
+  2026-12-27 options were just under 600 words and one had 9 headings; atomic-social now flags both
+  in Telegram (AS-21).
   2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
   because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode
   its Facebook posts are visible only to app roles). Keep it in step with what the site collects.

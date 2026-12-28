@@ -17,8 +17,16 @@ physiotherapist will check it, because one will.
    - published posts: `https://www.homerehab.ge/api/posts?locale=ka&limit=100&depth=0`
      (`title` and `slug`);
    - the options of the last 14 days: branches `article-options/*`.
-3. Pick 3 topics from the list below. Each one a different condition, and if possible a different
-   reader (a parent, an older person, a family member caring for someone, someone after surgery).
+3. Pick 3 topics from the list below:
+   - **three different conditions**: never two options on the same `condition`, even for
+     different readers or angles (2026-12-27 had three on flat feet; owner, 2026-12-28);
+   - **no condition published in the last 60 days**: match the published posts' titles and slugs
+     against the condition pages; if a condition had a post in that time, pick another;
+   - **no condition offered in the last 14 days' options**, unless every condition has been;
+   - if possible, a different reader for each (a parent, an older person, a family member caring
+     for someone, someone after surgery).
+   Before pushing, check the manifest: three different `condition` values. If you can't find three
+   conditions that pass, push fewer options rather than repeat one.
 4. Write the 3 articles and the manifest (formats below), following "Georgian that reads naturally".
    Then do a separate editing pass on every article, title, excerpt and Facebook text, as the
    checklist at the end of that section says. Rewrite; don't just mark problems.

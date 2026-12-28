@@ -128,6 +128,11 @@ _Last updated: 2026-12-28_
   day the editing pass got step 7 (count words, 600 to 900, and `##` headings, at most 7) because two
   2026-12-27 options were just under 600 words and one had 9 headings; atomic-social now flags both
   in Telegram (AS-21).
+  2026-12-28 (open PR, AS-31): `.github/workflows/generate-options.yml` lets the owner start an
+  extra batch from Telegram (`/generate` in atomic-social). It runs the writer in GitHub Actions,
+  pushes `article-options/<date>-<batch>` and tells atomic-social, which sends the options. Needs the
+  repository secret `ANTHROPIC_API_KEY` (owner types it). `ARTICLE-WRITER.md` has an "Extra batch"
+  section for that run.
   2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
   because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode
   its Facebook posts are visible only to app roles). Keep it in step with what the site collects.

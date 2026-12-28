@@ -38,6 +38,26 @@ Never: open a pull request, push to `main` or `staging`, change any other file, 
 database, or put a token or password anywhere. If something is unclear, push fewer options rather
 than guess.
 
+## Extra batch, started on demand
+
+The owner can ask for more options outside the daily run, from Telegram (`/generate`,
+NickPip/atomic-social, Jira AS-31). That run is `.github/workflows/generate-options.yml` in GitHub
+Actions, and its prompt gives you `DATE` (today in Tbilisi) and `BATCH` (2 to 9). Everything above
+applies, with these changes:
+
+- The branch is `article-options/$DATE-$BATCH`. Step 5 checks that branch, not today's daily one.
+- Today's daily options and any earlier extra batch count as offered in the last 14 days (step 3),
+  so pick other conditions.
+- The manifest has `"batch": <BATCH>` (a number) next to `"date"`. The daily run leaves it out.
+- Don't create the branch, commit, push or delete old branches (steps 5 and 6). Leave the files
+  under `article-options/` in the working tree: the workflow checks them and pushes the branch,
+  and it refuses any other changed file.
+- There is no access to the remote: every branch is already fetched, so use `git branch -r` and
+  `git show origin/<branch>:<file>` to read the last 14 days' options.
+
+Each batch allows one pick, so an extra batch can put a second article on the blog that day
+(owner's decision, 2026-12-28).
+
 ## Files on the branch
 
 `article-options/manifest.json`

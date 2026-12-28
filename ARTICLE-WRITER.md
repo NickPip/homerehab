@@ -132,6 +132,11 @@ Read each text again as a Georgian editor, sentence by sentence, and rewrite wha
 4. Any sentence over ~20 words or with a noun chain? Split it, use a verb.
 5. Title and Facebook text: would a Georgian parent or patient stop scrolling for it?
 6. Facts still match the sources, and the phone number is exactly `PHONE_DISPLAY`?
+7. Count before pushing, and fix any option that is off: the text after the front matter has
+   600 to 900 words (`awk 'f>=2; /^---$/{f++}' article-options/<slug>.md | wc -w`), and it has at
+   most 7 `##` headings in all: 3 to 5 sections, then `## წყაროები` and
+   `## როგორ შეგვიძლია დაგეხმაროთ` (`grep -c '^## ' article-options/<slug>.md`). atomic-social
+   checks the same numbers and flags an option that breaks them in Telegram.
 
 ## The Facebook text
 

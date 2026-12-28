@@ -104,7 +104,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-26_
+_Last updated: 2026-12-28_
 
 **State**
 - **Daily articles (live since 2026-12-26, PR 41 on staging, release PR to `main`, owner's OK):** `ARTICLE-WRITER.md` is the
@@ -122,6 +122,9 @@ _Last updated: 2026-12-26_
   glossary of the site's own terms, and an editing pass before pushing), because the owner wants
   more natural Georgian. Owner can send the day's options on demand by typing /options to
   @atomic_impact_bot (atomic-social PR 12).
+  2026-12-28: `ARTICLE-WRITER.md` step 3 now requires three different conditions, none with a post
+  in the last 60 days and none offered in the last 14 days' options, because the 2026-12-27 options
+  were all on flat feet, close to the 2026-12-09 post (atomic-social Jira AS-29).
   2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
   because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode
   its Facebook posts are visible only to app roles). Keep it in step with what the site collects.

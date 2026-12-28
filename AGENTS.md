@@ -107,6 +107,14 @@ migrations. Always commit the migration together with the collection change.
 _Last updated: 2026-12-28_
 
 **State**
+- **Preview databases (2026-12-28):** previews on new branches failed from 2026-12-27 with "Resource
+  provisioning failed" because homerehab-db (Neon free plan) had all 10 branches used: main,
+  preview/staging and 8 old `preview/<branch>` copies. The owner OK'd deleting those 8, and previews
+  build again. The Vercel-managed Neon integration only removes a preview branch when Vercel deletes
+  its last deployment (months), so `.github/workflows/neon-preview-cleanup.yml` deletes
+  `preview/<branch>` when its PR is merged or closed (never `staging`, `main` or the default branch).
+  It does nothing until the owner sets `NEON_PROJECT_ID` and `NEON_API_KEY` (to-do below). Branches
+  pushed without a PR still need deleting by hand in Neon.
 - **Daily articles (live since 2026-12-26, PR 41 on staging, release PR to `main`, owner's OK):** `ARTICLE-WRITER.md` is the
   writing guide for a daily scheduled Claude task that pushes 3 Georgian articles to an
   `article-options/<date>` branch (Vercel skips those branches, see `vercel.json`). atomic-social
@@ -214,6 +222,9 @@ _Last updated: 2026-12-28_
 `CHROMIUM_EXECUTABLE=/opt/pw-browsers/chromium python3 tests/visitor_journeys.py`.
 
 **To-dos for the owner (only they can do these)**
+- [ ] Preview database cleanup: in GitHub > Settings > Secrets and variables > Actions, add the
+      variable `NEON_PROJECT_ID` = `fancy-sunset-74849975` (homerehab-db) and the secret `NEON_API_KEY`
+      (Neon Console > Account settings > API keys).
 - [ ] Daily articles: add `CRON_SECRET` and `TELEGRAM_CHAT_ID_HOMEREHAB` (the specialists' group)
       in atomic-social. Then the daily writer task is scheduled.
 - [ ] Facebook posting: delete the unused `META_TOKEN_HOMEREHAB` env var from this Vercel project (it belongs to atomic-social, where it is set). The first real test is the next post published in the production admin.

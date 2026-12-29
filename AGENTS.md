@@ -104,7 +104,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-28_
+_Last updated: 2026-12-29_
 
 **State**
 - **Daily articles (live since 2026-12-26, PR 41 on staging, PR 42 release to `main`; doctors' wording and no email in PR 44 on staging, PR 45 release to `main`; owner's OK):** `ARTICLE-WRITER.md` is the
@@ -133,6 +133,12 @@ _Last updated: 2026-12-28_
   pushes `article-options/<date>-<batch>` and tells atomic-social, which sends the options. Needs the
   repository secret `ANTHROPIC_API_KEY` (owner types it). `ARTICLE-WRITER.md` has an "Extra batch"
   section for that run.
+  2026-12-29 (open PR, atomic-social AS-39, owner's choice: no paid Claude API): the daily writer
+  sends its options to atomic-social (`node scripts/atomic-social.mjs send article <date>`, POST
+  /api/v1/posts as the day's batch) instead of pushing a branch, and reads what was offered in the
+  last 14 days with `recent article`. Needs `INTAKE_KEY_HOMEREHAB` in the writer's cloud environment,
+  the same value as in atomic-social's Vercel (owner types both). Without it,
+  or when atomic-social can't be reached, the writer pushes the branch as before.
   2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
   because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode
   its Facebook posts are visible only to app roles). Keep it in step with what the site collects.

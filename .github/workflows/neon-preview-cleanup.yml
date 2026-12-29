@@ -1,0 +1,71 @@
+# Deletes a pull request's preview database once the PR is merged or closed.
+#
+# Vercel makes a Neon branch named "preview/<git branch>" in homerehab-db for every git branch
+# that gets a preview. Neon's free plan allows 10 branches per project, and the Vercel-managed
+# integration only removes a preview branch when Vercel deletes its last deployment, which can
+# take months. Once the 10 are used up, every preview on a new branch fails with "Resource
+# provisioning failed" (that happened on 2026-12-27). This removes the branch as soon as its PR
+# is done instead.
+#
+# Never touches main (production) or preview/staging (staging.homerehab.ge): PRs from `staging`
+# and `main` are skipped, and only branches named "preview/..." are ever deleted.
+#
+# Needs, set by the owner in GitHub > Settings > Secrets and variables > Actions:
+#   - variable NEON_PROJECT_ID: homerehab-db's project id
+#   - secret   NEON_API_KEY:    a Neon API key
+# Without them the job says so and stops without failing.
+name: Clean up preview database
+
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  delete-preview-branch:
+    name: Delete preview database branch
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Only PRs from this repository (forks get no preview here) and never the long-lived branches.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref != 'staging' &&
+      github.head_ref != 'main'
+    steps:
+      - name: Delete preview/${{ github.head_ref }}
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+          GIT_BRANCH: ${{ github.head_ref }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NEON_API_KEY:-}" ] || [ -z "${NEON_PROJECT_ID:-}" ]; then
+            echo "::notice::NEON_API_KEY or NEON_PROJECT_ID is not set, so nothing was cleaned up."
+            exit 0
+          fi
+
+          name="preview/${GIT_BRANCH}"
+          case "$name" in
+            preview/staging|preview/main|preview/) echo "::error::Refusing to delete $name"; exit 1 ;;
+          esac
+
+          api="https://console.neon.tech/api/v2/projects/${NEON_PROJECT_ID}/branches"
+          branches=$(curl -fsS -G "$api" \
+            -H "Authorization: Bearer ${NEON_API_KEY}" -H "Accept: application/json" \
+            --data-urlencode "search=${name}")
+
+          # Exact name match only, and never the project's default branch.
+          id=$(jq -r --arg n "$name" \
+            '[.branches[] | select(.name == $n and (.default | not))] | first | .id // empty' \
+            <<<"$branches")
+
+          if [ -z "$id" ]; then
+            echo "No Neon branch named $name, nothing to delete."
+            exit 0
+          fi
+
+          curl -fsS -X DELETE "$api/$id" \
+            -H "Authorization: Bearer ${NEON_API_KEY}" -H "Accept: application/json" >/dev/null
+          echo "Deleted Neon branch $name ($id)."

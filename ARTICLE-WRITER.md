@@ -1,10 +1,11 @@
 # Daily article writer
 
 A scheduled Claude task runs this every morning. It writes **3 Georgian blog articles** for
-homerehab.ge, each with its own Facebook text, and pushes them to a branch. It publishes nothing.
+homerehab.ge, each with its own Facebook text, and sends them to the social media agent
+(NickPip/atomic-social). It publishes nothing.
 
-At 10:00 Tbilisi time the social media agent (NickPip/atomic-social) reads the branch and sends the
-3 options, each with its branded card, to the Home Rehab Telegram chat. The owner and the
+atomic-social checks them and sends the 3 options at once, each with its branded card, to the Home
+Rehab Telegram chat. The owner and the
 specialists read them there. One tap publishes the chosen article on the blog and posts it to the
 HomeRehab Facebook Page. That tap is the medical review, so write every article as if a
 physiotherapist will check it, because one will.
@@ -16,7 +17,9 @@ physiotherapist will check it, because one will.
 2. See what already exists, so nothing repeats:
    - published posts: `https://www.homerehab.ge/api/posts?locale=ka&limit=100&depth=0`
      (`title` and `slug`);
-   - the options of the last 14 days: branches `article-options/*`.
+   - the options of the last 14 days: `node scripts/atomic-social.mjs recent article` (what was
+     sent to atomic-social, with each option's `condition` and whether it was picked), and the
+     branches `article-options/*` (from before the switch, and any day that fell back to one).
 3. Pick 3 topics from the list below:
    - **three different conditions**: never two options on the same `condition`, even for
      different readers or angles (2026-12-27 had three on flat feet; owner, 2026-12-28);
@@ -30,12 +33,20 @@ physiotherapist will check it, because one will.
 4. Write the 3 articles and the manifest (formats below), following "Georgian that reads naturally".
    Then do a separate editing pass on every article, title, excerpt and Facebook text, as the
    checklist at the end of that section says. Rewrite; don't just mark problems.
-5. Create the branch `article-options/<YYYY-MM-DD>` (today in Tbilisi) from `origin/main`, commit
-   only the files under `article-options/`, push it. If today's branch already exists, stop.
+5. Send them to atomic-social: `node scripts/atomic-social.mjs send article <YYYY-MM-DD>` (today in
+   Tbilisi). It reads the files under `article-options/` (formats below); don't commit them.
+   - **"Sent" or "Already sent" (exit 0):** done. No branch, no commit, no push.
+   - **"refused" (exit 3):** the problems follow, one per field. Fix the articles or the manifest
+     and send again, twice at most. If it still refuses, fall back to the branch and say why.
+   - **"nothing was sent" (exit 2):** the key isn't set (`INTAKE_KEY_HOMEREHAB`) or atomic-social
+     can't be reached. Fall back to the branch: create `article-options/<YYYY-MM-DD>` from
+     `origin/main`, commit only the files under `article-options/`, push it, and atomic-social
+     sends it at 10:00 Tbilisi time. If today's branch already exists, stop.
 6. Delete `article-options/*` branches older than 14 days.
 
 Never: open a pull request, push to `main` or `staging`, change any other file, write to a
-database, or put a token or password anywhere. If something is unclear, push fewer options rather
+database, send the options anywhere but atomic-social, or put a token or password anywhere
+(`INTAKE_KEY_HOMEREHAB` stays in the environment and is never printed). If something is unclear, push fewer options rather
 than guess.
 
 ## Extra batch, started on demand
@@ -49,7 +60,8 @@ applies, with these changes:
 - Today's daily options and any earlier extra batch count as offered in the last 14 days (step 3),
   so pick other conditions.
 - The manifest has `"batch": <BATCH>` (a number) next to `"date"`. The daily run leaves it out.
-- Don't create the branch, commit, push or delete old branches (steps 5 and 6). Leave the files
+- Don't run `scripts/atomic-social.mjs send`, create the branch, commit, push or delete old
+  branches (steps 5 and 6). Leave the files
   under `article-options/` in the working tree: the workflow checks them and pushes the branch,
   and it refuses any other changed file.
 - There is no access to the remote: every branch is already fetched, so use `git branch -r` and
@@ -58,7 +70,7 @@ applies, with these changes:
 Each batch allows one pick, so an extra batch can put a second article on the blog that day
 (owner's decision, 2026-12-28).
 
-## Files on the branch
+## The options files
 
 `article-options/manifest.json`
 

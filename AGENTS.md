@@ -136,8 +136,8 @@ _Last updated: 2026-12-29_
   2026-12-29 (open PR, atomic-social AS-39, owner's choice: no paid Claude API): the daily writer
   sends its options to atomic-social (`node scripts/atomic-social.mjs send article <date>`, POST
   /api/v1/posts as the day's batch) instead of pushing a branch, and reads what was offered in the
-  last 14 days with `recent article`. Needs `ATOMIC_SOCIAL_KEY` in the scheduled task's environment,
-  the same value as `INTAKE_KEY_HOMEREHAB` in atomic-social's Vercel (owner types both). Without it,
+  last 14 days with `recent article`. Needs `INTAKE_KEY_HOMEREHAB` in the writer's cloud environment,
+  the same value as in atomic-social's Vercel (owner types both). Without it,
   or when atomic-social can't be reached, the writer pushes the branch as before.
   2026-12-27: privacy policy at /konfidencialuroba (ka, ru, en; `app/components/PrivacyPage.tsx`),
   because Meta needs a Privacy Policy URL before the posting app can go Live (in Development mode

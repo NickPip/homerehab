@@ -8,7 +8,7 @@
  *
  * `send` reads article-options/manifest.json and each option's article-options/<slug>.md, and posts them
  * to POST /api/v1/posts as the day's batch ("daily": true), instead of pushing an options branch.
- * The key is the environment variable ATOMIC_SOCIAL_KEY, which the owner types into the scheduled
+ * The key is the environment variable INTAKE_KEY_HOMEREHAB, which the owner types into the scheduled
  * task's environment; it is never written to a file or printed. Exit codes: 0 done (or already
  * sent today), 2 nothing sent because the key isn't set or atomic-social can't be reached (push
  * the branch as before), 3 atomic-social refused the batch (the problems are printed).
@@ -21,12 +21,12 @@ if (!["recent", "send"].includes(command) || kind !== "article" || (command === 
   console.error(usage);
   process.exit(1);
 }
-const key = process.env.ATOMIC_SOCIAL_KEY ?? "";
+const key = process.env.INTAKE_KEY_HOMEREHAB ?? "";
 const url = process.env.ATOMIC_SOCIAL_URL || "https://atomic-social-alpha.vercel.app/api/v1/posts";
 
 if (command === "recent") {
   if (!key) {
-    console.error("ATOMIC_SOCIAL_KEY is not set: the options sent to atomic-social can't be listed.");
+    console.error("INTAKE_KEY_HOMEREHAB is not set: the options sent to atomic-social can't be listed.");
     process.exit(2);
   }
   try {
@@ -74,7 +74,7 @@ if (options.length === 0) {
   process.exit(3);
 }
 if (!key) {
-  console.error("ATOMIC_SOCIAL_KEY is not set: nothing was sent.");
+  console.error("INTAKE_KEY_HOMEREHAB is not set: nothing was sent.");
   process.exit(2);
 }
 

@@ -38,7 +38,7 @@ physiotherapist will check it, because one will.
    - **"Sent" or "Already sent" (exit 0):** done. No branch, no commit, no push.
    - **"refused" (exit 3):** the problems follow, one per field. Fix the articles or the manifest
      and send again, twice at most. If it still refuses, fall back to the branch and say why.
-   - **"nothing was sent" (exit 2):** the key isn't set (`ATOMIC_SOCIAL_KEY`) or atomic-social
+   - **"nothing was sent" (exit 2):** the key isn't set (`INTAKE_KEY_HOMEREHAB`) or atomic-social
      can't be reached. Fall back to the branch: create `article-options/<YYYY-MM-DD>` from
      `origin/main`, commit only the files under `article-options/`, push it, and atomic-social
      sends it at 10:00 Tbilisi time. If today's branch already exists, stop.
@@ -46,7 +46,7 @@ physiotherapist will check it, because one will.
 
 Never: open a pull request, push to `main` or `staging`, change any other file, write to a
 database, send the options anywhere but atomic-social, or put a token or password anywhere
-(`ATOMIC_SOCIAL_KEY` stays in the environment and is never printed). If something is unclear, push fewer options rather
+(`INTAKE_KEY_HOMEREHAB` stays in the environment and is never printed). If something is unclear, push fewer options rather
 than guess.
 
 ## Extra batch, started on demand

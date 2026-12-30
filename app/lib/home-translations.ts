@@ -446,6 +446,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "Easing neck pain and tension, getting the neck moving and adjusting the posture and workplace habits that keep it coming back.",
         },
         {
+          group: "spine",
+          title: "Back and neck pain from desk work",
+          description:
+            "Easing back, neck and shoulder pain from long hours at a computer or behind the wheel, setting up your workspace and short exercises for the working day.",
+        },
+        {
           group: "neuro",
           title: "Parkinson's disease and neurological conditions",
           description:
@@ -916,6 +922,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
           title: "კისრის ტკივილი და კისრის ოსტეოქონდროზი",
           description:
             "კისრის ტკივილისა და დაჭიმულობის შემცირება, მოძრაობის აღდგენა და იმ ტანადობისა და სამუშაო ჩვევების კორექცია, რომლებიც ტკივილს აბრუნებს.",
+        },
+        {
+          group: "spine",
+          title: "ზურგისა და კისრის ტკივილი მჯდომარე სამუშაოს დროს",
+          description:
+            "კომპიუტერთან ან საჭესთან ხანგრძლივი ჯდომით გამოწვეული ზურგის, კისრისა და მხრების ტკივილის შემსუბუქება, სამუშაო ადგილის მოწყობა და მოკლე ვარჯიშები სამუშაო დღისთვის.",
         },
         {
           group: "neuro",

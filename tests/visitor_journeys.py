@@ -37,6 +37,7 @@ REHABILITATION_SLUGS = (
     "jvaredini-iogi",
     "mkhris-tkivili",
     "kisris-tkivili",
+    "mjdomare-samushao",
     "suntkviti-reabilitatsia",
     "khandazmulebi",
     "tsoliti-patsienti",

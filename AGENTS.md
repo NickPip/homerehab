@@ -104,7 +104,7 @@ migrations. Always commit the migration together with the collection change.
 
 ## Where we left off / სად გავჩერდით
 
-_Last updated: 2026-12-29_
+_Last updated: 2026-12-30_
 
 **State**
 - **Preview databases (2026-12-28):** previews on new branches failed from 2026-12-27 with "Resource
@@ -222,6 +222,11 @@ _Last updated: 2026-12-29_
   (orthopedic, post-injury, neurological, respiratory, seniors). The homepage Conditions section
   got a fifth group, `older` ("Older people and after illness"), for the last three.
   Not made on purpose: cerebral palsy and spinal cord injury (the site claims neither).
+  2026-12-30 (open PR, `claude/desk-work-back-neck-pain`, owner chose a separate page over a
+  section on the back and neck pages): back and neck pain from desk work (`mjdomare-samushao`),
+  for office workers and others who sit all day, in the homepage `spine` group. It keeps to
+  workspace setup, breaks and exercise at work, and its FAQ sends disc herniation and
+  osteochondrosis to `zurgis-tkivili` and `kisris-tkivili`, so the three don't compete in search.
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.

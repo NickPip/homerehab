@@ -22,6 +22,8 @@ type ConditionCopy = {
   /** When to see a doctor or call 112 instead. */
   caution: string;
   faq: readonly Faq[];
+  /** A blog post on the same subject, linked from the page. Only for languages the post exists in. */
+  article?: { slug: string; title: string };
 };
 
 /**
@@ -860,15 +862,156 @@ export const rehabilitationPages = [
     },
   },
   {
+    slug: "bavshvis-tanadoba",
+    copy: {
+      ka: {
+        conditionTitle: "ტანადობა და სკოლიოზი სკოლის ასაკის ბავშვებში",
+        title: "ბავშვის ტანადობა და სკოლიოზი 6-დან 17 წლამდე: ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "სკოლის ასაკის ბავშვისა და მოზარდის ტანადობის დარღვევა და სკოლიოზი: რას უნდა მიაქციოს მშობელმა ყურადღება და როგორ ეხმარება ფიზიოთერაპია ბინაზე, თბილისში.",
+        focus:
+          "6-დან 17 წლამდე ბავშვებთან ფიზიოთერაპევტი მუშაობს ზურგისა და მუცლის კუნთების ძალაზე, ტანადობასა და სხეულის სიმეტრიაზე, ასევე სასკოლო ჩვევებზე: როგორ ზის ბავშვი მერხთან და გაკვეთილების მომზადებისას, როგორ ატარებს ზურგჩანთას და რამდენ ხანს ზის ეკრანთან. ვარჯიშებს ბავშვის ასაკსა და ინტერესებს ვარგებთ, მშობელი კი სწავლობს, როგორ დაეხმაროს მას ვიზიტებს შორის.",
+        aboutHeading: "რას უნდა მიაქციოს მშობელმა ყურადღება",
+        about: [
+          "სკოლის ასაკში ბავშვი სწრაფად იზრდება და დღის დიდ ნაწილს ჯდომაში ატარებს: სკოლაში, გაკვეთილების მომზადებისას და ეკრანთან. ამ დროს ხშირია მოხრილი ზურგი და წინ წამოწეული მხრები. ეს ტანადობის დარღვევაა, რომელიც ხშირად კუნთების სისუსტესა და ჩვევებს უკავშირდება და სკოლიოზი არ არის.",
+          "სკოლიოზის დროს ხერხემალი გვერდზეა გამრუდებული. შეიძლება შეამჩნიოთ, რომ ერთი მხარი ან ბეჭი მეორეზე მაღლაა, წელის ხაზი ორივე მხარეს ერთნაირი არ არის, ან წინ დახრისას ზურგის ერთი მხარე უფრო ამოწეულია. ასეთ შემთხვევაში ბავშვი ორთოპედს აჩვენეთ. დიაგნოზს ორთოპედი სვამს, ჩვეულებრივ რენტგენის სურათის მიხედვით. ის აკვირდება გამრუდებას ზრდის პერიოდში და წყვეტს, საჭიროა თუ არა კორსეტი ან სხვა მკურნალობა.",
+        ],
+        helps: [
+          "ზურგის, მუცლისა და დუნდულის კუნთების გაძლიერება",
+          "ტანადობა და სხეულის სიმეტრიის შეგრძნება",
+          "სპეციალური ვარჯიშები ორთოპედის რეკომენდაციების გათვალისწინებით",
+          "სუნთქვითი ვარჯიშები",
+          "სწორი ჯდომა მერხთან და გაკვეთილების მომზადებისას, ზურგჩანთის ტარება და შესვენებები ეკრანთან",
+          "ვარჯიშების მოკლე კომპლექსი, რომელსაც ბავშვი ვიზიტებს შორის მშობლის დახმარებით გააკეთებს",
+        ],
+        home:
+          "სახლში ფიზიოთერაპევტი ხედავს მაგიდას, სკამსა და ზურგჩანთას, რომლებსაც ბავშვი ყოველდღე იყენებს, და იქვე გირჩევთ, რა შეცვალოთ. სკოლისა და წრეების შემდეგ კლინიკაში სიარული აღარ გიწევთ, ხოლო ვარჯიშს, რომელიც ბავშვმა საკუთარ ოთახში ისწავლა, მარტოც უფრო ადვილად აგრძელებს. მშობელს შეუძლია სეანსს დაესწროს და ისწავლოს, როგორ დაეხმაროს შვილს.",
+        plan:
+          "თუ გაქვთ ორთოპედის ან პედიატრის დასკვნა ან რენტგენის სურათი, პირველი ვიზიტისთვის მოამზადეთ. ფიზიოთერაპევტი აფასებს ბავშვის ტანადობას, მოძრაობასა და კუნთების ძალას და ვარჯიშებს ექიმის რეკომენდაციებზე დაყრდნობით გეგმავს. სკოლიოზის დროს გამრუდებას ზრდის პერიოდში ორთოპედი აკვირდება.",
+        caution:
+          "ვარჯიშების გაგრძელებამდე ექიმს მიმართეთ, თუ ბავშვს ზურგი ძლიერ სტკივა ან ტკივილი ღამით აღვიძებს, ფეხებში დაბუჟება ან სისუსტე გაჩნდა, ან ზურგის ფორმა სწრაფად და შესამჩნევად იცვლება.",
+        faq: [
+          {
+            question: "რა ასაკის ბავშვებთან მუშაობთ ტანადობისა და სკოლიოზის დროს?",
+            answer:
+              "ამ გვერდზე აღწერილ ვარჯიშებს 6-დან 17 წლამდე ბავშვებთან ვატარებთ. ჩვილებთან და 6 წლამდე ბავშვებთან თამაშზე დაფუძნებული ვარჯიშებით ვმუშაობთ, რომლებიც ბავშვის ფიზიოთერაპიის გვერდზეა აღწერილი.",
+          },
+          {
+            question: "შეიძლება თუ არა ვარჯიშებით ხერხემლის გასწორება?",
+            answer:
+              "ეს ინდივიდუალურია და გამრუდების გასწორებას წინასწარ ვერ დაგპირდებით. გამრუდებას ორთოპედი ზომავს და აკვირდება, ის განსაზღვრავს მკურნალობის გეგმასაც. ვარჯიშები ამ გეგმის ნაწილია და კუნთებზე, ტანადობასა და ყოველდღიურ კომფორტზე მუშაობს.",
+          },
+          {
+            question: "შეუძლია თუ არა სკოლიოზიან ბავშვს სპორტზე სიარული?",
+            answer:
+              "ეს გამრუდების ხარისხსა და ორთოპედის რეკომენდაციებზეა დამოკიდებული. რომელი სპორტი და რა დატვირთვაა მისაღები, ორთოპედი გეტყვით, ფიზიოთერაპევტი კი ვარჯიშებს ბავშვის სპორტულ დატვირთვას არგებს.",
+          },
+        ],
+        article: {
+          slug: "mozardis-zurgi-da-poza",
+          title: "მოზარდის ხერხემალი და პოზა: როგორ ეხმარება ფიზიოთერაპია",
+        },
+      },
+      ru: {
+        conditionTitle: "Осанка и сколиоз у детей школьного возраста",
+        title: "Осанка и сколиоз у детей от 6 до 17 лет: физиотерапия на дому в Тбилиси",
+        description:
+          "Нарушения осанки и сколиоз у школьников и подростков: на что обратить внимание родителям и как помогает физиотерапия на дому в Тбилиси.",
+        focus:
+          "С детьми от 6 до 17 лет физиотерапевт работает над силой мышц спины и живота, осанкой и симметрией тела, а также над школьными привычками: как ребёнок сидит за партой и за уроками, как носит рюкзак и сколько времени проводит у экрана. Упражнения подбираем по возрасту и интересам ребёнка, а родитель учится помогать ему между визитами.",
+        aboutHeading: "На что обратить внимание родителям",
+        about: [
+          "В школьном возрасте ребёнок быстро растёт и проводит большую часть дня сидя: в школе, за уроками и у экрана. В это время часто появляются сутулость и выдвинутые вперёд плечи. Это нарушение осанки, которое часто связано со слабостью мышц и привычками и сколиозом не является.",
+          "При сколиозе позвоночник искривлён в сторону. Можно заметить, что одно плечо или лопатка выше другой, линия талии с двух сторон разная или при наклоне вперёд одна сторона спины выступает сильнее. В этом случае покажите ребёнка ортопеду. Диагноз ставит ортопед, обычно по рентгеновскому снимку. Он наблюдает за искривлением в период роста и решает, нужен ли корсет или другое лечение.",
+        ],
+        helps: [
+          "Укрепление мышц спины, живота и ягодиц",
+          "Осанка и ощущение симметрии тела",
+          "Специальные упражнения с учётом рекомендаций ортопеда",
+          "Дыхательные упражнения",
+          "Как правильно сидеть за партой и за уроками, носить рюкзак и делать перерывы у экрана",
+          "Короткий комплекс упражнений, который ребёнок выполняет между визитами с помощью родителя",
+        ],
+        home:
+          "Дома физиотерапевт видит стол, стул и рюкзак, которыми ребёнок пользуется каждый день, и сразу подсказывает, что изменить. После школы и кружков не нужно ехать в клинику, а упражнение, выученное в своей комнате, ребёнку проще продолжать самостоятельно. Родитель может присутствовать на занятии и научиться помогать.",
+        plan:
+          "Если есть заключение ортопеда или педиатра или рентгеновский снимок, подготовьте их к первому визиту. Физиотерапевт оценивает осанку, движения и силу мышц ребёнка и планирует упражнения по рекомендациям врача. При сколиозе за искривлением в период роста наблюдает ортопед.",
+        caution:
+          "Обратитесь к врачу, прежде чем продолжать упражнения, если у ребёнка сильно болит спина или боль будит его ночью, появилось онемение или слабость в ногах или форма спины быстро и заметно меняется.",
+        faq: [
+          {
+            question: "С детьми какого возраста вы работаете при нарушениях осанки и сколиозе?",
+            answer:
+              "Упражнения, описанные на этой странице, мы проводим с детьми от 6 до 17 лет. С малышами и детьми до 6 лет работаем игровыми упражнениями, которые описаны на странице детской физиотерапии.",
+          },
+          {
+            question: "Можно ли выпрямить позвоночник упражнениями?",
+            answer:
+              "Это индивидуально, и заранее обещать исправление искривления мы не можем. Искривление измеряет и наблюдает ортопед, он же определяет план лечения. Упражнения являются частью этого плана и работают над мышцами, осанкой и повседневным комфортом.",
+          },
+          {
+            question: "Можно ли ребёнку со сколиозом заниматься спортом?",
+            answer:
+              "Это зависит от степени искривления и рекомендаций ортопеда. Какой спорт и какая нагрузка допустимы, скажет ортопед, а физиотерапевт подстраивает упражнения под спортивную нагрузку ребёнка.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Posture and scoliosis in school-age children",
+        title: "Posture and Scoliosis in Children Aged 6 to 17: Physiotherapy at Home in Tbilisi",
+        description:
+          "Posture problems and scoliosis in school-age children and teenagers: what parents should look out for, and how physiotherapy at home in Tbilisi helps.",
+        focus:
+          "With children aged 6 to 17, the physiotherapist works on back and abdominal muscle strength, posture and body symmetry, and on school habits: how the child sits at a desk and over homework, how they carry a school bag and how long they spend at a screen. We fit the exercises to the child's age and interests, and the parent learns how to help between visits.",
+        aboutHeading: "What parents should look out for",
+        about: [
+          "School-age children grow fast and spend much of the day sitting: at school, over homework and at a screen. A rounded back and shoulders that sit forward are common at this age. That is a posture problem, often linked to weak muscles and habits, and it isn't scoliosis.",
+          "With scoliosis the spine curves to the side. You may notice that one shoulder or shoulder blade sits higher than the other, the waistline differs between the two sides, or one side of the back sticks out more when bending forward. If so, have your child seen by an orthopaedist. An orthopaedist makes the diagnosis, usually from an X-ray. They watch the curve while the child is still growing and decide whether a brace or other treatment is needed.",
+        ],
+        helps: [
+          "Strengthening the back, abdominal and gluteal muscles",
+          "Posture and a sense of body symmetry",
+          "Specific exercises that follow the orthopaedist's recommendations",
+          "Breathing exercises",
+          "Sitting well at a desk and over homework, carrying a school bag, and screen breaks",
+          "A short set of exercises the child does between visits, with a parent's help",
+        ],
+        home:
+          "At home the physiotherapist sees the desk, chair and school bag the child uses every day, and suggests changes on the spot. There is no trip to a clinic after school and clubs, and an exercise learned in the child's own room is easier to keep doing on their own. A parent can attend the session and learn how to help.",
+        plan:
+          "If you have the orthopaedist's or paediatrician's conclusion or an X-ray, have it ready for the first visit. The physiotherapist assesses the child's posture, movement and muscle strength, and plans the exercises from the doctor's recommendations. With scoliosis, the orthopaedist monitors the curve while the child grows.",
+        caution:
+          "See a doctor before carrying on with the exercises if the child's back pain is severe or wakes them at night, numbness or weakness appears in the legs, or the shape of the back changes quickly and noticeably.",
+        faq: [
+          {
+            question: "What ages do you work with for posture problems and scoliosis?",
+            answer:
+              "The exercises on this page are for children aged 6 to 17. With babies and children under 6 we use play-based exercise, described on the children's physiotherapy page.",
+          },
+          {
+            question: "Can exercises straighten the spine?",
+            answer:
+              "It differs from child to child, and we can't promise in advance that the curve will be corrected. The orthopaedist measures and monitors the curve and sets the treatment plan. Exercises are part of that plan and work on the muscles, posture and everyday comfort.",
+          },
+          {
+            question: "Can a child with scoliosis do sport?",
+            answer:
+              "It depends on the curve and on the orthopaedist's recommendations. The orthopaedist will tell you which sports and how much load are fine, and the physiotherapist fits the exercises around the child's sport.",
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: "skoliozi",
     copy: {
       ka: {
-        conditionTitle: "ტანადობის დარღვევა და სკოლიოზი",
-        title: "სკოლიოზი და ტანადობის დარღვევა: ფიზიოთერაპია სახლში, თბილისში",
+        conditionTitle: "ტანადობის დარღვევა და სკოლიოზი ზრდასრულებში",
+        title: "სკოლიოზი და ტანადობის დარღვევა ზრდასრულებში: ფიზიოთერაპია სახლში, თბილისში",
         description:
-          "სკოლიოზი და ტანადობის დარღვევა მოზარდებსა და ზრდასრულებში: რას აკეთებს ფიზიოთერაპია ბინაზე, თბილისში, და რა როლი აქვს ორთოპედს.",
+          "სკოლიოზი და ტანადობის დარღვევა ზრდასრულებში: რას აკეთებს ფიზიოთერაპია ბინაზე, თბილისში, და რა როლი აქვს ორთოპედს.",
         focus:
-          "სკოლიოზისა და ტანადობის დარღვევის დროს ფიზიოთერაპევტი მუშაობს ზურგის კუნთების ძალაზე, ტანადობასა და სხეულის სიმეტრიაზე, ასევე იმ ყოველდღიურ ჩვევებზე, რომლებიც ზურგს ტვირთავს, მაგალითად ჯდომასა და ჩანთის ტარებაზე. ვმუშაობთ მოზარდებთან და ზრდასრულებთან.",
+          "სკოლიოზისა და ტანადობის დარღვევის დროს ფიზიოთერაპევტი მუშაობს ზურგის კუნთების ძალაზე, ტანადობასა და სხეულის სიმეტრიაზე, ასევე იმ ყოველდღიურ ჩვევებზე, რომლებიც ზურგს ტვირთავს, მაგალითად ჯდომასა და ჩანთის ტარებაზე. ეს გვერდი ზრდასრულებისთვისაა, 6-დან 17 წლამდე ბავშვებისთვის ცალკე გვერდი გვაქვს.",
         aboutHeading: "რა არის სკოლიოზი",
         about: [
           "სკოლიოზის დროს ხერხემალი გვერდზეა გამრუდებული და ხშირად საკუთარი ღერძის გარშემოც არის შემობრუნებული. შეიძლება შეამჩნიოთ, რომ ერთი მხარი ან ბეჭი მეორეზე მაღლაა, ან წინ დახრისას ზურგის ერთი მხარე უფრო ამოწეულია. ტანადობის დარღვევა, მაგალითად მოხრილი ზურგი, ხშირად კუნთების სისუსტესა და ჩვევებს უკავშირდება და სკოლიოზი არ არის.",
@@ -883,7 +1026,7 @@ export const rehabilitationPages = [
           "ვარჯიშები, რომლებსაც ვიზიტებს შორის დამოუკიდებლად გააგრძელებთ",
         ],
         home:
-          "ტანადობაზე დიდ გავლენას ყოველდღიური ჩვევები ახდენს. სახლში ფიზიოთერაპევტი ხედავს მაგიდას, სკამსა და საწოლს, სადაც პაციენტი სწავლობს ან მუშაობს, და ვარჯიშებს ისე არჩევს, რომ ისინი დღის რიტმში ჩაჯდეს. მოზარდის სეანსს შეიძლება მშობელიც დაესწროს და ისწავლოს, როგორ დაეხმაროს შვილს ვარჯიშებში.",
+          "ტანადობაზე დიდ გავლენას ყოველდღიური ჩვევები ახდენს. სახლში ფიზიოთერაპევტი ხედავს მაგიდას, სკამსა და საწოლს, სადაც პაციენტი სწავლობს ან მუშაობს, და ვარჯიშებს ისე არჩევს, რომ ისინი დღის რიტმში ჩაჯდეს.",
         plan:
           "თუ გაქვთ ორთოპედის დასკვნა ან რენტგენის სურათი, პირველი ვიზიტისთვის მოამზადეთ. ფიზიოთერაპევტი აფასებს ტანადობას, მოძრაობასა და კუნთების ძალას და ვარჯიშებს ექიმის რეკომენდაციებზე დაყრდნობით გეგმავს.",
         caution:
@@ -907,12 +1050,12 @@ export const rehabilitationPages = [
         ],
       },
       ru: {
-        conditionTitle: "Нарушения осанки и сколиоз",
-        title: "Сколиоз и нарушения осанки: физиотерапия на дому в Тбилиси",
+        conditionTitle: "Нарушения осанки и сколиоз у взрослых",
+        title: "Сколиоз и нарушения осанки у взрослых: физиотерапия на дому в Тбилиси",
         description:
-          "Сколиоз и нарушения осанки у подростков и взрослых: что делает физиотерапия на дому в Тбилиси и какую роль играет ортопед.",
+          "Сколиоз и нарушения осанки у взрослых: что делает физиотерапия на дому в Тбилиси и какую роль играет ортопед.",
         focus:
-          "При сколиозе и нарушениях осанки физиотерапевт работает над силой мышц спины, осанкой и симметрией тела, а также над повседневными привычками, которые нагружают спину, например над тем, как сидеть и носить сумку. Мы работаем с подростками и взрослыми.",
+          "При сколиозе и нарушениях осанки физиотерапевт работает над силой мышц спины, осанкой и симметрией тела, а также над повседневными привычками, которые нагружают спину, например над тем, как сидеть и носить сумку. Эта страница для взрослых, для детей от 6 до 17 лет есть отдельная страница.",
         aboutHeading: "Что такое сколиоз",
         about: [
           "При сколиозе позвоночник искривлён в сторону и часто повёрнут вокруг своей оси. Можно заметить, что одно плечо или лопатка выше другой или при наклоне вперёд одна сторона спины выступает сильнее. Нарушение осанки, например сутулость, часто связано со слабостью мышц и привычками и сколиозом не является.",
@@ -927,7 +1070,7 @@ export const rehabilitationPages = [
           "Упражнения, которые вы продолжаете самостоятельно между визитами",
         ],
         home:
-          "На осанку сильно влияют повседневные привычки. Дома физиотерапевт видит стол, стул и кровать, где пациент учится или работает, и подбирает упражнения так, чтобы они вписались в распорядок дня. На занятии подростка может присутствовать родитель и научиться помогать с упражнениями.",
+          "На осанку сильно влияют повседневные привычки. Дома физиотерапевт видит стол, стул и кровать, где пациент учится или работает, и подбирает упражнения так, чтобы они вписались в распорядок дня.",
         plan:
           "Если есть заключение ортопеда или рентгеновский снимок, подготовьте их к первому визиту. Физиотерапевт оценивает осанку, движения и силу мышц и планирует упражнения по рекомендациям врача.",
         caution:
@@ -951,12 +1094,12 @@ export const rehabilitationPages = [
         ],
       },
       en: {
-        conditionTitle: "Posture problems and scoliosis",
-        title: "Scoliosis and Posture Problems: Physiotherapy at Home in Tbilisi",
+        conditionTitle: "Posture problems and scoliosis in adults",
+        title: "Scoliosis and Posture Problems in Adults: Physiotherapy at Home in Tbilisi",
         description:
-          "Scoliosis and posture problems in teenagers and adults: what physiotherapy at home in Tbilisi does, and the orthopaedist's role.",
+          "Scoliosis and posture problems in adults: what physiotherapy at home in Tbilisi does, and the orthopaedist's role.",
         focus:
-          "With scoliosis and posture problems, the physiotherapist works on back muscle strength, posture and body symmetry, and on everyday habits that load the back, such as how you sit and carry a bag. We work with teenagers and adults.",
+          "With scoliosis and posture problems, the physiotherapist works on back muscle strength, posture and body symmetry, and on everyday habits that load the back, such as how you sit and carry a bag. This page is for adults; children aged 6 to 17 have a page of their own.",
         aboutHeading: "What scoliosis is",
         about: [
           "With scoliosis the spine curves to the side and is often rotated as well. You may notice that one shoulder or shoulder blade sits higher than the other, or that one side of the back sticks out more when bending forward. A posture problem, such as a rounded back, is often linked to weak muscles and habits and isn't scoliosis.",
@@ -971,7 +1114,7 @@ export const rehabilitationPages = [
           "Exercises you continue on your own between visits",
         ],
         home:
-          "Everyday habits have a big effect on posture. At home the physiotherapist sees the desk, chair and bed where the patient studies or works, and chooses exercises that fit into the day. A parent can attend a teenager's session and learn how to help with the exercises.",
+          "Everyday habits have a big effect on posture. At home the physiotherapist sees the desk, chair and bed where the patient studies or works, and chooses exercises that fit into the day.",
         plan:
           "If you have the orthopaedist's conclusion or an X-ray, have it ready for the first visit. The physiotherapist assesses posture, movement and muscle strength, and plans the exercises from the doctor's recommendations.",
         caution:
@@ -2381,6 +2524,7 @@ export const rehabilitationLabels = {
     cautionLabel: "მნიშვნელოვანია",
     faqHeading: "ხშირი კითხვები",
     relatedHeading: "სხვა მიმართულებები",
+    readAlsoLabel: "ასევე წაიკითხეთ",
     homeLabel: "მთავარი",
     prepareHeading: "როგორ მოვემზადოთ პირველი ვიზიტისთვის",
     prepare:
@@ -2398,6 +2542,7 @@ export const rehabilitationLabels = {
     cautionLabel: "Важно",
     faqHeading: "Частые вопросы",
     relatedHeading: "Другие направления",
+    readAlsoLabel: "Читайте также",
     homeLabel: "Главная",
     prepareHeading: "Как подготовиться к первому визиту",
     prepare:
@@ -2415,6 +2560,7 @@ export const rehabilitationLabels = {
     cautionLabel: "Important",
     faqHeading: "Common questions",
     relatedHeading: "Other conditions we work with",
+    readAlsoLabel: "Read also",
     homeLabel: "Home",
     prepareHeading: "How to prepare for the first visit",
     prepare:

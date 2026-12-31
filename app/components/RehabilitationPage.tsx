@@ -6,7 +6,7 @@ import TrackedContactLink from "./TrackedContactLink";
 import { Providers } from "../providers";
 import { homeTranslations } from "../lib/home-translations";
 import { russianHome } from "../lib/home-ru";
-import { landingPaths, landingUrl, siteLocales, type SiteLocale } from "../lib/locales";
+import { blogPath, landingPaths, landingUrl, siteLocales, type SiteLocale } from "../lib/locales";
 import {
   conditionsSectionPath,
   rehabilitationLabels,
@@ -129,6 +129,14 @@ export default function RehabilitationPage({ slug, locale }: { slug: Rehabilitat
             <section className="mt-8">
               <h2 className="text-2xl font-bold">{labels.planHeading}</h2>
               <p className="mt-3 leading-relaxed">{copy.plan}</p>
+              {"article" in copy && copy.article ? (
+                <p className="mt-3 leading-relaxed">
+                  {labels.readAlsoLabel}:{" "}
+                  <Link href={blogPath(locale, copy.article.slug)} className="font-semibold text-[#2C6B8E] underline">
+                    {copy.article.title}
+                  </Link>
+                </p>
+              ) : null}
             </section>
 
             <aside className="mt-8 flex items-start gap-3 rounded-2xl border border-amber-200 bg-amber-50 p-5">

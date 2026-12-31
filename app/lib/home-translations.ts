@@ -446,6 +446,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "Easing neck pain and tension, getting the neck moving and adjusting the posture and workplace habits that keep it coming back.",
         },
         {
+          group: "spine",
+          title: "Posture problems and scoliosis in adults",
+          description:
+            "Corrective exercise for postural problems and scoliosis in adults, together with the daily habits that hold the correction in place.",
+        },
+        {
           group: "neuro",
           title: "Parkinson's disease and neurological conditions",
           description:
@@ -471,9 +477,9 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         },
         {
           group: "kids",
-          title: "Posture problems and scoliosis",
+          title: "Posture and scoliosis in school-age children",
           description:
-            "Corrective exercise for postural problems and scoliosis in teenagers and adults, together with the daily habits that hold the correction in place.",
+            "For children aged 6 to 17: exercise for the back and abdominal muscles, posture and body symmetry, plus the desk, school bag and screen habits that load the back. An orthopaedist makes the diagnosis; we work from their recommendations and show parents how to help.",
         },
         {
           group: "older",
@@ -918,6 +924,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
             "კისრის ტკივილისა და დაჭიმულობის შემცირება, მოძრაობის აღდგენა და იმ ტანადობისა და სამუშაო ჩვევების კორექცია, რომლებიც ტკივილს აბრუნებს.",
         },
         {
+          group: "spine",
+          title: "ტანადობის დარღვევა და სკოლიოზი ზრდასრულებში",
+          description:
+            "მაკორექტირებელი ვარჯიშები ზრდასრულებში ტანადობის დარღვევისა და სკოლიოზის დროს, იმ ყოველდღიურ ჩვევებთან ერთად, რომლებიც შედეგს ინარჩუნებს.",
+        },
+        {
           group: "neuro",
           title: "პარკინსონის დაავადება და ნევროლოგიური დაავადებები",
           description:
@@ -943,9 +955,9 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         },
         {
           group: "kids",
-          title: "ტანადობის დარღვევა და სკოლიოზი",
+          title: "ტანადობა და სკოლიოზი სკოლის ასაკის ბავშვებში",
           description:
-            "მაკორექტირებელი ვარჯიშები მოზარდებსა და ზრდასრულებში ტანადობის დარღვევისა და სკოლიოზის დროს, იმ ყოველდღიურ ჩვევებთან ერთად, რომლებიც შედეგს ინარჩუნებს.",
+            "6-დან 17 წლამდე ბავშვებისთვის: ზურგისა და მუცლის კუნთების ვარჯიში, ტანადობა და სხეულის სიმეტრია, ასევე მერხთან ჯდომის, ზურგჩანთისა და ეკრანის ჩვევები, რომლებიც ზურგს ტვირთავს. დიაგნოზს ორთოპედი სვამს, ჩვენ კი მის რეკომენდაციებზე დაყრდნობით ვმუშაობთ და მშობელს ვასწავლით, როგორ დაეხმაროს ბავშვს.",
         },
         {
           group: "older",

@@ -2099,6 +2099,143 @@ export const rehabilitationPages = [
     },
   },
   {
+    slug: "mjdomare-samushao",
+    copy: {
+      ka: {
+        conditionTitle: "ზურგისა და კისრის ტკივილი მჯდომარე სამუშაოს დროს",
+        title: "ზურგისა და კისრის ტკივილი მჯდომარე სამუშაოსგან: ფიზიოთერაპია სახლში, თბილისში",
+        description:
+          "კომპიუტერთან დიდხანს ჯდომისგან ზურგი, კისერი ან მხრები გტკივათ? ფიზიოთერაპია ბინაზე, თბილისში: ვარჯიშები, სამუშაო ადგილის მოწყობა და ყოველდღიური ჩვევები.",
+        focus:
+          "თუ დღის დიდ ნაწილს კომპიუტერთან ან საჭესთან ჯდომაში ატარებთ და ზურგი, კისერი ან მხრები გტკივათ, ფიზიოთერაპევტი თქვენთან ერთად მუშაობს ტკივილის შემსუბუქებაზე, მოძრაობის აღდგენაზე და იმ კუნთების გაძლიერებაზე, რომლებიც ჯდომისას ხერხემალს იჭერს. დიდი ყურადღება ეთმობა სამუშაო დღეს: სკამს, მონიტორს და შესვენებებს.",
+        aboutHeading: "რატომ სტკივა ზურგი და კისერი ჯდომისგან",
+        about: [
+          "დიდხანს ერთ პოზაში ჯდომა თავისთავად დაავადება არ არის, მაგრამ ხშირად უკავშირდება კისრის, მხრებისა და წელის დაჭიმულობასა და ტკივილს. ეკრანისკენ წინ გაწეული თავი, ძალიან დაბალი ან მაღალი მონიტორი, ლეპტოპი მუხლებზე და ტელეფონზე დიდხანს დახრილი კისერი ამ კუნთებს დამატებით ტვირთავს.",
+          "ჯდომის ერთი სწორი პოზა არ არსებობს. ხშირად უფრო მნიშვნელოვანია, რომ დღის განმავლობაში პოზა შეიცვალოთ, ადგეთ და იმოძრაოთ. თუ ტკივილი ფეხში ან ხელში ვრცელდება, ან დაბუჟება და სისუსტე გაქვთ, მიზეზს ჯერ ექიმი ადგენს.",
+        ],
+        helps: [
+          "კისრის, მხრებისა და წელის კუნთების დაჭიმულობის შემცირება",
+          "ხერხემლის მოძრაობის აღდგენა",
+          "ზურგისა და მუცლის ღრმა კუნთების, ასევე ზედა ზურგის კუნთების გაძლიერება",
+          "სამუშაო ადგილის მოწყობა: სკამის სიმაღლე, მონიტორი, კლავიატურა და ლეპტოპი",
+          "მოკლე ვარჯიშები შესვენებებისთვის, რომლებიც სამსახურშიც შეგიძლიათ შეასრულოთ",
+          "ტკივილის შემსუბუქება ვარჯიშით, მასაჟითა და მანუალური ტექნიკებით",
+        ],
+        home:
+          "თუ სახლიდან მუშაობთ, ფიზიოთერაპევტი ხედავს თქვენს სკამს, მაგიდასა და ლეპტოპს და იქვე გაჩვენებთ, რა შეცვალოთ. თუ ოფისში მუშაობთ, ვიზიტისთვის სამუშაო ადგილის ფოტო მოამზადეთ, და ვარჯიშებს ისე შეგირჩევთ, რომ სამსახურშიც შეძლოთ მათი გაკეთება. კლინიკამდე მგზავრობაზე დროს კი არ ხარჯავთ.",
+        plan:
+          "პირველ ვიზიტზე ფიზიოთერაპევტი გეკითხებათ, სად და როდის გტკივათ, როგორ გადის თქვენი სამუშაო დღე და რამდენ ხანს ზიხართ, ეცნობა ექიმის დასკვნასა და გამოკვლევის შედეგებს, თუ გაქვთ, და აფასებს მოძრაობასა და ტანადობას. ამის მიხედვით გირჩევთ ვარჯიშებსა და ცვლილებებს სამუშაო დღეში, რომლებიც თქვენს მდგომარეობას ერგება.",
+        caution:
+          "ვარჯიშების დაწყებამდე ექიმს მიმართეთ, თუ ტკივილი ტრავმის, მაგალითად ავარიის ან დაცემის შემდეგ დაიწყო, ხელში ან ფეხში დაბუჟება და სისუსტე გაქვთ, ტკივილს სიცხე ან აუხსნელი წონის კლება ახლავს, ან ღამით, მოსვენებულ მდგომარეობაშიც ძლიერდება. თუ საზარდულის ან შორისის არეში დაბუჟება იგრძენით, შარდის ან განავლის შეკავება გაგიძნელდათ, ან ფეხის სისუსტე სწრაფად მატულობს, დაუყოვნებლივ დარეკეთ 112-ზე.",
+        faq: [
+          {
+            question: "საკმარისია თუ არა ერგონომიული სკამი?",
+            answer:
+              "კარგად მორგებული სკამი და მონიტორი გეხმარებათ, მაგრამ მხოლოდ ავეჯი ტკივილს იშვიათად აქრობს. ხშირად უფრო მნიშვნელოვანია დღის განმავლობაში მოძრაობა და კუნთების ვარჯიში. ფიზიოთერაპევტი გეტყვით, რა ღირს შეცვლა თქვენს სამუშაო ადგილზე. ახალი ავეჯის ყიდვა ყოველთვის საჭირო არ არის.",
+          },
+          {
+            question: "ექიმმა თიაქარი ან ოსტეოქონდროზი დამისვა. ეს გვერდი ჩემთვისაა?",
+            answer:
+              "ამ დიაგნოზებზე უფრო დაწვრილებით წერია ჩვენს გვერდებზე ზურგის ტკივილისა და კისრის ტკივილის შესახებ, ბმულები ქვემოთაა. ფიზიოთერაპევტი ორივე შემთხვევაში გაითვალისწინებს, როგორ მუშაობთ და რამდენ ხანს ზიხართ.",
+          },
+          {
+            question: "როგორ ვივარჯიშო სამსახურში?",
+            answer:
+              "ფიზიოთერაპევტი გირჩევთ მოკლე, მარტივ მოძრაობებს, რომლებიც სკამზე ან მაგიდასთან სრულდება და სპეციალურ აღჭურვილობას არ საჭიროებს. ვიზიტებს შორის სახლში შესასრულებელ ვარჯიშებსაც გაჩვენებთ.",
+          },
+        ],
+      },
+      ru: {
+        conditionTitle: "Боль в спине и шее при сидячей работе",
+        title: "Боль в спине и шее от сидячей работы: физиотерапия на дому в Тбилиси",
+        description:
+          "Болят спина, шея или плечи от долгой работы за компьютером? Физиотерапия на дому в Тбилиси: упражнения, настройка рабочего места и повседневные привычки.",
+        focus:
+          "Если вы проводите большую часть дня сидя за компьютером или за рулём и у вас болят спина, шея или плечи, физиотерапевт работает с вами над облегчением боли, восстановлением подвижности и укреплением мышц, которые держат позвоночник, когда вы сидите. Большое внимание уделяется рабочему дню: стулу, монитору и перерывам.",
+        aboutHeading: "Почему спина и шея болят от сидения",
+        about: [
+          "Долгое сидение в одной позе само по себе не болезнь, но часто связано с напряжением и болью в шее, плечах и пояснице. Голова, вытянутая вперёд к экрану, слишком низкий или высокий монитор, ноутбук на коленях и долго наклонённая к телефону шея дополнительно нагружают эти мышцы.",
+          "Одной правильной позы для сидения не существует. Часто важнее менять позу в течение дня, вставать и двигаться. Если боль отдаёт в ногу или руку, или есть онемение и слабость, сначала причину устанавливает врач.",
+        ],
+        helps: [
+          "Уменьшение напряжения мышц шеи, плеч и поясницы",
+          "Восстановление подвижности позвоночника",
+          "Укрепление глубоких мышц спины и живота, а также мышц верхней части спины",
+          "Настройка рабочего места: высота стула, монитор, клавиатура и ноутбук",
+          "Короткие упражнения для перерывов, которые можно делать и на работе",
+          "Облегчение боли с помощью упражнений, массажа и мануальных техник",
+        ],
+        home:
+          "Если вы работаете из дома, физиотерапевт видит ваш стул, стол и ноутбук и сразу показывает, что изменить. Если вы работаете в офисе, подготовьте к визиту фото рабочего места, а упражнения вам подберут так, чтобы их можно было делать и на работе. И время на дорогу до клиники тратить не нужно.",
+        plan:
+          "На первом визите физиотерапевт спросит, где и когда болит, как проходит ваш рабочий день и сколько вы сидите, познакомится с заключением врача и результатами обследований, если они есть, и оценит подвижность и осанку. Затем порекомендует упражнения и изменения в рабочем дне, которые подходят вашему состоянию.",
+        caution:
+          "Перед началом упражнений обратитесь к врачу, если боль началась после травмы, например аварии или падения, есть онемение и слабость в руке или ноге, боль сопровождается температурой или необъяснимой потерей веса, или усиливается ночью, даже в покое. Если появилось онемение в области паха или промежности, стало трудно удерживать мочу или стул, или слабость в ноге быстро нарастает, немедленно звоните 112.",
+        faq: [
+          {
+            question: "Достаточно ли эргономичного стула?",
+            answer:
+              "Хорошо настроенные стул и монитор помогают, но одна мебель редко убирает боль. Часто важнее двигаться в течение дня и тренировать мышцы. Физиотерапевт подскажет, что стоит изменить на вашем рабочем месте. Покупать новую мебель нужно не всегда.",
+          },
+          {
+            question: "Врач поставил грыжу или остеохондроз. Эта страница для меня?",
+            answer:
+              "Об этих диагнозах подробнее написано на наших страницах о боли в спине и боли в шее, ссылки ниже. В обоих случаях физиотерапевт учтёт, как вы работаете и сколько сидите.",
+          },
+          {
+            question: "Как заниматься на работе?",
+            answer:
+              "Физиотерапевт порекомендует короткие простые движения, которые выполняются на стуле или у стола и не требуют специального оборудования. Покажет и упражнения, которые можно делать дома между визитами.",
+          },
+        ],
+      },
+      en: {
+        conditionTitle: "Back and neck pain from desk work",
+        title: "Back and Neck Pain from Desk Work: Physiotherapy at Home in Tbilisi",
+        description:
+          "Back, neck or shoulders hurting from long hours at a computer? Physiotherapy at home in Tbilisi: exercise, setting up your workspace and everyday habits.",
+        focus:
+          "If you spend most of the day sitting at a computer or behind the wheel and your back, neck or shoulders hurt, the physiotherapist works with you on easing pain, getting you moving and strengthening the muscles that support your spine while you sit. A lot of attention goes to your working day: your chair, your screen and your breaks.",
+        aboutHeading: "Why sitting makes your back and neck hurt",
+        about: [
+          "Sitting in one position for a long time is not an illness in itself, but it is often linked to tension and pain in the neck, shoulders and lower back. A head pushed forward towards the screen, a screen that is too low or too high, a laptop on your knees and a neck bent over a phone for long periods all add load to these muscles.",
+          "There is no single correct way to sit. Changing position during the day, getting up and moving often matter more. If the pain spreads into a leg or an arm, or you have numbness and weakness, a doctor should find the cause first.",
+        ],
+        helps: [
+          "Reducing tension in the neck, shoulder and lower-back muscles",
+          "Getting the spine moving again",
+          "Strengthening the deep back and stomach muscles and the upper-back muscles",
+          "Setting up your workspace: chair height, screen, keyboard and laptop",
+          "Short exercises for breaks that you can also do at work",
+          "Easing pain with exercise, massage and hands-on techniques",
+        ],
+        home:
+          "If you work from home, the physiotherapist sees your chair, desk and laptop and shows you there and then what to change. If you work in an office, have a photo of your desk ready for the visit, and the exercises are chosen so that you can do them at work too. You also don't spend time travelling to a clinic.",
+        plan:
+          "At the first visit the physiotherapist asks where and when it hurts, what your working day looks like and how long you sit, reads any doctor's report and test results, and assesses movement and posture. They then suggest exercises and changes to your working day that suit your condition.",
+        caution:
+          "See a doctor before starting exercise if the pain started after an injury, such as a car accident or a fall, you have numbness and weakness in an arm or a leg, the pain comes with fever or unexplained weight loss, or it gets worse at night, even at rest. If you notice numbness in the groin or between the legs, find it hard to hold urine or stool, or weakness in a leg is quickly getting worse, call 112 straight away.",
+        faq: [
+          {
+            question: "Is an ergonomic chair enough?",
+            answer:
+              "A well-adjusted chair and screen help, but furniture alone rarely makes the pain go away. Moving during the day and exercising the muscles often matter more. The physiotherapist tells you what is worth changing at your desk. You don't always need to buy new furniture.",
+          },
+          {
+            question: "My doctor diagnosed a herniated disc or osteochondrosis. Is this page for me?",
+            answer:
+              "Those diagnoses are covered in more detail on our back pain and neck pain pages, linked below. Either way, the physiotherapist takes into account how you work and how long you sit.",
+          },
+          {
+            question: "How do I exercise at work?",
+            answer:
+              "The physiotherapist suggests short, simple movements done in your chair or at your desk that need no special equipment. They also show you exercises to do at home between visits.",
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: "suntkviti-reabilitatsia",
     copy: {
       ka: {

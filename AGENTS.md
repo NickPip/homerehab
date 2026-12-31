@@ -222,13 +222,24 @@ _Last updated: 2026-12-30_
   (orthopedic, post-injury, neurological, respiratory, seniors). The homepage Conditions section
   got a fifth group, `older` ("Older people and after illness"), for the last three.
   Not made on purpose: cerebral palsy and spinal cord injury (the site claims neither).
-  2026-12-30 (open PR, `claude/desk-work-back-neck-pain`, owner chose a separate page over a
+  2026-12-30 (live since 2026-12-31, PR 60 straight into `main`, owner's OK; owner chose a separate page over a
   section on the back and neck pages): back and neck pain from desk work (`mjdomare-samushao`),
   for office workers and others who sit all day, in the homepage `spine` group. It keeps to
   workspace setup, breaks and exercise at work, and its FAQ sends disc herniation and
   osteochondrosis to `zurgis-tkivili` and `kisris-tkivili`, so the three don't compete in search.
   A new page needs its `conditionTitle` to match the homepage Conditions item exactly, which is
   what links it from the homepage, and its slug added to `REHABILITATION_SLUGS` in the tests.
+- **Children 6 to 17, posture and scoliosis (2026-12-30, branch `claude/children-posture-scoliosis`,
+  PR into `main`, not merged):** new condition page `/rehabilitacia/bavshvis-tanadoba` in ka, ru,
+  en, in the homepage "Children and teenagers" group, written for parents (school desk, school bag,
+  screens, sport). The existing `skoliozi` page was narrowed to adults (title, description, intro
+  and homepage item, now in the "Spine and joints" group) so the two pages don't compete for the
+  same searches. Condition pages can now link one blog post (`article`, per language); the ka page
+  links `/blog/mozardis-zurgi-da-poza`, which exists only in Georgian and only in production.
+  Tbilisi search on 2026-12-30: children's scoliosis is offered in clinics (Symmetry, Bubnovsky
+  centre, New Hospitals' spine centre, KW Clinic); none found offering it at home. Hardly anyone
+  publishes prices; one Saburtalo clinic lists exercise therapy at 40 GEL for 20 min and 80 GEL for
+  40 min. No price on the page. A specialist should read the copy in all 3 languages.
 - `main` is protected (set by the owner): both CI checks must pass, no bypass, admins included.
 
 **Run the visitor journeys locally** (no Docker needed in a cloud session):

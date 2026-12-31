@@ -29,6 +29,7 @@ REHABILITATION_SLUGS = (
     "zurgis-tkivili",
     "parkinsonis-daavadeba",
     "brtqelterpianoba",
+    "bavshvis-tanadoba",
     "skoliozi",
     "artrozi",
     "bavshvis-fizioterapia",

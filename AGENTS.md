@@ -115,7 +115,7 @@ _Last updated: 2026-12-30_
   `preview/<branch>` when its PR is merged or closed (never `staging`, `main` or the default branch).
   It does nothing until the owner sets `NEON_PROJECT_ID` and `NEON_API_KEY` (to-do below). Branches
   pushed without a PR still need deleting by hand in Neon.
-- **Daily articles (live since 2026-12-26, PR 41 on staging, release PR to `main`, owner's OK):** `ARTICLE-WRITER.md` is the
+- **Daily articles (live since 2026-12-26, PR 41 on staging, PR 42 release to `main`; doctors' wording and no email in PR 44 on staging, PR 45 release to `main`; owner's OK):** `ARTICLE-WRITER.md` is the
   writing guide for a daily scheduled Claude task that pushes 3 Georgian articles to an
   `article-options/<date>` branch (Vercel skips those branches, see `vercel.json`). atomic-social
   sends them to Telegram at 10:00 Tbilisi with branded cards (`app/api/social/card`); a tap calls
@@ -155,7 +155,7 @@ _Last updated: 2026-12-30_
   `cms/hooks/notifySocial.ts` tells atomic-social (NickPip/atomic-social, project `homerehab`)
   the first time a post is published. The owner then gets it in Telegram with "Post to Facebook /
   Skip"; nothing is posted without that tap. Off until `SOCIAL_WEBHOOK_URL` and
-  `SOCIAL_WEBHOOK_SECRET` are set (production only). Tested locally: first publish sends one
+  `SOCIAL_WEBHOOK_SECRET` are set (they are, on production only). Tested locally: first publish sends one
   signed call, re-publishing after an edit sends none, AI posts without a reviewer stay blocked.
 - **Everything is live.** PR 14 (`staging` → `main`) was merged on 2026-12-09, so www.homerehab.ge
   runs the Payload CMS + blog, callback form with Telegram alerts, click alerts, the header

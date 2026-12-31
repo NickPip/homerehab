@@ -447,6 +447,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
         },
         {
           group: "spine",
+          title: "Back and neck pain from desk work",
+          description:
+            "Easing back, neck and shoulder pain from long hours at a computer or behind the wheel, setting up your workspace and short exercises for the working day.",
+        },
+        {
+          group: "spine",
           title: "Posture problems and scoliosis in adults",
           description:
             "Corrective exercise for postural problems and scoliosis in adults, together with the daily habits that hold the correction in place.",
@@ -922,6 +928,12 @@ export const homeTranslations: Record<"en" | "ka", Translations> = {
           title: "კისრის ტკივილი და კისრის ოსტეოქონდროზი",
           description:
             "კისრის ტკივილისა და დაჭიმულობის შემცირება, მოძრაობის აღდგენა და იმ ტანადობისა და სამუშაო ჩვევების კორექცია, რომლებიც ტკივილს აბრუნებს.",
+        },
+        {
+          group: "spine",
+          title: "ზურგისა და კისრის ტკივილი მჯდომარე სამუშაოს დროს",
+          description:
+            "კომპიუტერთან ან საჭესთან ხანგრძლივი ჯდომით გამოწვეული ზურგის, კისრისა და მხრების ტკივილის შემსუბუქება, სამუშაო ადგილის მოწყობა და მოკლე ვარჯიშები სამუშაო დღისთვის.",
         },
         {
           group: "spine",
